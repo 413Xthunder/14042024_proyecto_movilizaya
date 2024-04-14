@@ -1,0 +1,9 @@
+RewriteEngine On
+
+RewriteRule ^([-a-zA-Z0-9]+)&id=([0-9]+)&pag=([0-9]+)$ index.php?module=$1&id=$2&pag=$3 [L]
+
+RewriteRule ^([-a-zA-Z0-9]+)&pag=([0-9]+)$ index.php?module=$1&pag=$2 [L]
+
+RewriteRule ^([-a-zA-Z0-9]+)&id=([0-9]+)$ index.php?module=$1&id=$2 [L]
+
+RewriteRule ^([-a-zA-Z0-9]+)$ index.php?module=$1 [L]
