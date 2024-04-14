@@ -15,14 +15,15 @@
             <nav id="menu" class="nav-main" role="navigation">
 
                 <ul class="nav nav-main">
-                    <li>
+                    <li class="nav-active">
                         <a href="layouts-default.html">
                             <i class="fa fa-home" aria-hidden="true"></i>
                             <span>Dashboard</span>
                         </a>
                     </li>
-
-                    <li class="nav-parent nav-expanded nav-active">
+                    
+                    <!-- <li class="nav-parent nav-expanded nav-active"> -->
+                    <li class="nav-parent">
                         <a href="#">
                             <i class="fa fa-columns" aria-hidden="true"></i>
                             <span>Layouts</span>
@@ -34,7 +35,7 @@
                                     Left Sidebar Collapsed
                                 </a>
                             </li>
-                            
+
                             <li>
                                 <a href="layouts-left-sidebar-scroll.html">
                                     Left Sidebar Scroll
