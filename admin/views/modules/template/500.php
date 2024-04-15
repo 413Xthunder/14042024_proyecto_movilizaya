@@ -5,7 +5,7 @@
       <div class="container-fluid">
         <div class="row mb-2">
           <div class="col-sm-6">
-            <h1>404 Error Page</h1>
+            <h1 class="headline text-warning">500 Error Page</h1>
       </div><!-- /.container-fluid -->
     </section>
 
@@ -14,14 +14,14 @@
       <div class="error-page">
 
         <div class="error-content">
-          <h3><i class="fas fa-exclamation-triangle text-warning"></i> Oops! Página no encontrada.</h3>
+          <h3><i class="fas fa-exclamation-triangle text-warning"></i> Oops! Algo salió mal.</h3>
+
 
           <p>
-            No pudimos encontrar la página que estabas buscando.
-            Mientras tanto, podrías <a href="inicio">volver a inicio</a>.
+            Hubo un error en el servidor.<br>
+            Error: <?php echo ErrorController::$ultimo_error; ?><br>
+            Contacta con el administrador para más información.
           </p>
-
-          
         </div>
         <!-- /.error-content -->
       </div>

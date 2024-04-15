@@ -8,6 +8,8 @@
 <body>
 
 	<h1>Index Público</h1>
+
+	<a href="admin">Ir a administración</a>
 	
 </body>
 </html>

@@ -22,7 +22,7 @@
         }
         else { //Si lo que me ha llegado no coincide con ninguna página...
 
-            $modulo = "404";
+            ErrorController::ctrManejarError404();
 
         }
 

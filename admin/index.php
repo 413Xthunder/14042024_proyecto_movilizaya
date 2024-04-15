@@ -1,7 +1,17 @@
 <?php
 
-    // CONFIGURACIÓN
-    include 'config.php';
+// CONFIGURACIÓN
+include 'config.php';
+
+// CONTROLADOR DE LA PLANTILLA
+include_once 'controllers/TemplateController.php';
+
+// CONTROLADOR QUE MANEJA LOS ERRORES DEL SERVIDOR
+include_once 'controllers/ErrorController.php';
+
+$errorController = new ErrorController();
+
+ErrorController::ctrManejarError500(function () {
 
     //CONEXIÓN
     include_once 'models/ConexionModel.php';
@@ -16,8 +26,8 @@
     // CONTROLADORES
     include_once 'controllers/UsuarioController.php';
     include_once 'controllers/PaginacionController.php';
-    include_once 'controllers/TemplateController.php';
     include_once 'controllers/ArchivoController.php';
 
     $template = new TemplateController;
-    $template->ctrGoTemplate();
+    return $template->ctrGoTemplate();
+}, true);
