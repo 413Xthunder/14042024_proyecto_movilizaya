@@ -77,4 +77,38 @@
 
         }
 
+        public static function ctrPrintBreadcrumbs($breadcrumbs, $separacion = "/") {
+
+
+            $breadcrumbsHTML = '<ol class="breadcrumbs">';
+
+            foreach ($breadcrumbs as $breadcumb => $enlace) {
+
+                $breadcrumbsHTML .= "<li>";
+                if ($enlace) {
+                    $breadcrumbsHTML .= "<a href='". $enlace ."'>";
+                }
+                else {
+                    $breadcrumbsHTML .= "<span>";
+                }
+
+                $breadcrumbsHTML .= $breadcumb;
+
+                if ($enlace) {
+                    $breadcrumbsHTML .= "</a>";
+                }
+                else {
+                    $breadcrumbsHTML .= "</span>";
+                }
+
+                $breadcrumbsHTML .= "</li>";
+
+            }
+
+            $breadcrumbsHTML .= '</ol>';
+
+            return $breadcrumbsHTML;
+
+        }
+
     }
