@@ -16,7 +16,7 @@
 
                 <ul class="nav nav-main">
                     <li class="nav-active">
-                        <a href="layouts-default.html">
+                        <a href="inicio">
                             <i class="fa fa-home" aria-hidden="true"></i>
                             <span>Dashboard</span>
                         </a>
@@ -31,7 +31,7 @@
                         <ul class="nav nav-children">
 
                             <li class="nav-active">
-                                <a href="layouts-left-sidebar-collapsed.html">
+                                <a href="layouts">
                                     Left Sidebar Collapsed
                                 </a>
                             </li>
@@ -46,7 +46,7 @@
                     </li>
 
                     <li>
-                        <a href="mailbox-folder.html">
+                        <a href="mailbox">
                             <span class="pull-right label label-primary">182</span>
                             <i class="fa fa-envelope" aria-hidden="true"></i>
                             <span>Mailbox</span>
