@@ -7,7 +7,7 @@
         define('HOST', 'localhost');
         define('USUARIO', 'root');
         define('PASSWORD', '');
-        define('BDNOMBRE', 'bd_neptuno'); //Nombre de la base de datos
+        define('BDNOMBRE', '14042024_proyecto_movilizaya'); //Nombre de la base de datos
 
     # DEFINICIÓN DE RUTAS
 

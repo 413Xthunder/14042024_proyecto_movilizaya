@@ -219,5 +219,12 @@
                 }
 
         }
+
+        public function ctrGetUsuariosPorMes() {
+
+            $respuesta = UsuarioModel::mdlGetUsuariosPorMes();
+            return $respuesta;
+
+        }
         
     }

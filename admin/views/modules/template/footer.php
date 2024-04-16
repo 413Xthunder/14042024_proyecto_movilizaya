@@ -97,13 +97,8 @@
 <script src="views/assets/vendor/liquid-meter/liquid.meter.js"></script>
 <script src="views/assets/vendor/jqvmap/jquery.vmap.js"></script>
 <script src="views/assets/vendor/jqvmap/data/jquery.vmap.sampledata.js"></script>
-<script src="views/assets/vendor/jqvmap/maps/jquery.vmap.world.js"></script>
-<script src="views/assets/vendor/jqvmap/maps/continents/jquery.vmap.africa.js"></script>
-<script src="views/assets/vendor/jqvmap/maps/continents/jquery.vmap.asia.js"></script>
-<script src="views/assets/vendor/jqvmap/maps/continents/jquery.vmap.australia.js"></script>
-<script src="views/assets/vendor/jqvmap/maps/continents/jquery.vmap.europe.js"></script>
-<script src="views/assets/vendor/jqvmap/maps/continents/jquery.vmap.north-america.js"></script>
-<script src="views/assets/vendor/jqvmap/maps/continents/jquery.vmap.south-america.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+<script src="views/js/apexchart.js"></script>
 
 <!-- Theme Base, Components and Settings -->
 <script src="views/assets/javascripts/theme.js"></script>

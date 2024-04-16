@@ -31,7 +31,6 @@ class ErrorController
         http_response_code(404);
         include PUBLIC_TEMPLATE . "/header.php";
         include PUBLIC_TEMPLATE . "/sidebar.php";
-        include PUBLIC_TEMPLATE . "/breadcrumbs.php";
         include PUBLIC_TEMPLATE . "/404.php";
         include PUBLIC_TEMPLATE . "/footer.php";
         die();
@@ -58,7 +57,6 @@ class ErrorController
         http_response_code(500);
         include PUBLIC_TEMPLATE . "/header.php";
         include PUBLIC_TEMPLATE . "/sidebar.php";
-        include PUBLIC_TEMPLATE . "/breadcrumbs.php";
         include PUBLIC_TEMPLATE . "/500.php";
         include PUBLIC_TEMPLATE . "/footer.php";
 
@@ -86,7 +84,6 @@ class ErrorController
         http_response_code(500);
         include PUBLIC_TEMPLATE . "/header.php";
         include PUBLIC_TEMPLATE . "/sidebar.php";
-        include PUBLIC_TEMPLATE . "/breadcrumbs.php";
         include PUBLIC_TEMPLATE . "/500.php";
         include PUBLIC_TEMPLATE . "/footer.php";
         exit();
