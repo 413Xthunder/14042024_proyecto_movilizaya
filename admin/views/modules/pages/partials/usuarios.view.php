@@ -82,25 +82,25 @@
                     <div class="form-group mt-lg">
                         <label class="col-sm-3 control-label">Usuario</label>
                         <div class="col-sm-9">
-                            <input type="text" name="usuario" class="form-control" placeholder="Nombre" required />
+                            <input value="hgf" type="text" name="usuario" class="form-control" placeholder="Nombre" required />
                         </div>
                     </div>
                     <div class="form-group mt-lg">
                         <label class="col-sm-3 control-label">Contraseña</label>
                         <div class="col-sm-9">
-                            <input type="text" name="password" class="form-control" placeholder="Contraseña" required />
+                            <input value="123" type="text" name="password" class="form-control" placeholder="Contraseña" required />
                         </div>
                     </div>
                     <div class="form-group mt-lg">
                         <label class="col-sm-3 control-label">Email</label>
                         <div class="col-sm-9">
-                            <input type="email" name="email" class="form-control" placeholder="Email" required />
+                            <input value="hgf@g.com" type="email" name="email" class="form-control" placeholder="Email" required />
                         </div>
                     </div>
                     <div class="form-group mt-lg">
                         <label class="col-sm-3 control-label">Tlf</label>
                         <div class="col-sm-9">
-                            <input type="tel" name="tlf" class="form-control" min="9" max="9" placeholder="Tlf" required />
+                            <input value="543876453" type="tel" name="tlf" class="form-control" min="9" max="9" placeholder="Tlf" required />
                         </div>
                     </div>
 
@@ -169,7 +169,7 @@
 
 
     <!-- Menu contextual -->
-    <div id="context-menu" class="dropdown clearfix">
+    <div id="context-menu" style="float:left" class="dropdown clearfix">
         <ul class="dropdown-menu" role="menu" aria-labelledby="dropdownMenu" style="display:block;position:static;">
             <li id="view" role="presentation"><a role="menuitem" tabindex="-1" href="#" class="hover-bg-secondary">Ver</a></li>
             <li id="edit" role="presentation"><a role="menuitem" tabindex="-1" href="#" class="hover-bg-primary">Editar</a></li>

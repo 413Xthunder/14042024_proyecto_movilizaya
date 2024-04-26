@@ -218,6 +218,11 @@ $(document).ready(function () {
       tlf: $("input[name=tlf]").val(),
     };
 
+    $("input[name=usuario]").val("");
+    $("input[name=password]").val("");
+    $("input[name=email]").val("");
+    $("input[name=tlf]").val("");
+
     var formDataJSON = JSON.stringify(formData);
 
     // console.log(formData);
@@ -266,7 +271,14 @@ function ActualizarTablaUsuarios(id_tabla, fichero_consulta) {
       // Por ejemplo, si estás utilizando DataTables:
       // console.log(data);
       // Destruir el DataTable existente
+      // Variable para recuperar la página activa y no vuelva a la primera
+      var paginaActiva = 0;
+
+      // Obtengo la tabla
       var tabla = $("#" + id_tabla).DataTable();
+      // Obtengo la página activa de la tabla antigua
+      paginaActiva = tabla.page();
+      // Borro la tabla
       tabla.destroy();
 
       // Crear nuevamente el DataTable con los nuevos datos
@@ -322,6 +334,21 @@ function ActualizarTablaUsuarios(id_tabla, fichero_consulta) {
         ],
         language: language.spanish,
       });
+
+      // Obtengo los registros por páginas (igual que en la antigua) y los registros totales de la nueva tabla
+      var newtabla = $("#" + id_tabla).DataTable();
+      var registrosPorPagina = newtabla.page.info().length;
+      var registrosTotales = newtabla.page.info().recordsTotal;
+
+      // console.log(registrosTotales + " <= " + paginaActiva + " * " + registrosPorPagina);
+
+      // Si la página actual no era la primera, y si los registros totales son insuficientes para ocupar la antigua página activa 
+      // Se va a la página anterior.
+      if (paginaActiva > 0 && registrosTotales <= paginaActiva * registrosPorPagina) {
+        paginaActiva -= 1;
+      }
+      console.log(paginaActiva);
+      $("#" + id_tabla).DataTable().page(paginaActiva).draw(false);
     },
     error: function (error) {
       Swal.fire({
@@ -350,13 +377,20 @@ $(document).ready(function () {
     // Evitar el menú contextual del navegador
     e.preventDefault();
 
+    // Obtener la posición del click en relación con la tabla
+    var relativeX = e.pageX
+    var relativeY = e.pageY
+
+    // Ajustar la posición vertical del menú contextual en función de la altura de la tabla
+    var tableHeight = $("#datatable_usuarios").outerHeight();
+
     // Mostrar el menú contextual en la posición del click
     // Como el menú contextual está abajo de la página tengo que compensar quitandole una cantidad fija a las coordenadas
     // console.log(e.pageY);
     $("#context-menu")
       .css({
-        top: e.pageY - 725,
-        left: e.pageX - 400,
+        top: relativeY - tableHeight - 280,
+        left: relativeX - 420,
         "z-index": 9999, // Me aseguro de que se encuantra por encima de la tabla y de todo
       })
       .show();
