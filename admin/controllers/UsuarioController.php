@@ -219,8 +219,6 @@ class UsuarioController
         return $respuesta;
     }
 
-    // Métodos que se utilizan solamente con ajax
-
     public function ctrGetTotalDeAdministradores()
     {
 
@@ -236,6 +234,18 @@ class UsuarioController
     public function ctrInsert($value)
     {
         $respuesta = (new UsuarioModel)->mdlInsert($value);
+        return $respuesta;
+    }
+
+    public function ctrGetWhere($where)
+    {
+        $respuesta = (new UsuarioModel)->mdlGetWhere($where);
+        return $respuesta;
+    }
+
+    public function ctrDestroy($where)
+    {
+        $respuesta = (new UsuarioModel)->mdlDestroy($where);
         return $respuesta;
     }
 }

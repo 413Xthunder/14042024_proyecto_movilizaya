@@ -21,6 +21,7 @@ var language = {
   },
 };
 
+// DATATABLES ADMIN/USUARIO --->
 function AlternarAdmin(id) {
   // Obtengo el valor actual de la columna (true o false)
   // el cual está en un input hidden, ya que este debe actualizarse con el fin de no tener que recargar la página
@@ -61,7 +62,9 @@ function AlternarAdmin(id) {
           // Si hay al menos 2...
         } else {
           // Se cambia el texto del botón pulsado a rojo, lo cual indica que el usuario deja de ser admin.
-          $("#usuarios-adminbutton-" + id).text("🔴");
+          $("#usuarios-adminbutton-" + id).html(
+            "<i class='fa-solid fa-circle' style='color: #ff0000;'></i>"
+          );
 
           premium_buttom.removeClass("d-none").addClass("d-inline");
           premium_disabled_buttom.removeClass("d-inline").addClass("d-none");
@@ -73,7 +76,9 @@ function AlternarAdmin(id) {
         }
       } else {
         if (data.update) {
-          $("#usuarios-adminbutton-" + id).text("🟢");
+          $("#usuarios-adminbutton-" + id).html(
+            "<i class='fa-solid fa-circle' style='color: #00ff00;'></i>"
+          );
           premium_buttom.removeClass("d-inline").addClass("d-none");
           premium_disabled_buttom.removeClass("d-none").addClass("d-inline");
           activo_buttom.removeClass("d-inline").addClass("d-none");
@@ -90,7 +95,11 @@ function AlternarAdmin(id) {
       }
     },
     error: function (error) {
-      console.error("Error al obtener el número de usuarios admin = 0:", error);
+      Swal.fire({
+        title: "Error",
+        text: "No se pudo cambiar el estado",
+        icon: "error",
+      });
       console.log("Error completo:", error);
     },
   });
@@ -117,16 +126,24 @@ function AlternarPremium(id) {
       // console.log("conteo: " + data.count);
       if (data.update) {
         if (valor_actual == 0) {
-          $("#usuarios-premiumbutton-" + id).text("🔴");
+          $("#usuarios-premiumbutton-" + id).html(
+            "<i class='fa-solid fa-circle' style='color: #ff0000;'></i>"
+          );
           $("#usuarios-premium-" + id).val("1");
         } else {
-          $("#usuarios-premiumbutton-" + id).text("🟢");
+          $("#usuarios-premiumbutton-" + id).html(
+            "<i class='fa-solid fa-circle' style='color: #00ff00;'></i>"
+          );
           $("#usuarios-premium-" + id).val("0");
         }
       }
     },
     error: function (error) {
-      console.error("Error al obtener el número de usuarios admin = 0:", error);
+      Swal.fire({
+        title: "Error",
+        text: "No se pudo cambiar el estado",
+        icon: "error",
+      });
       console.log("Error completo:", error);
     },
   });
@@ -156,15 +173,19 @@ function AlternarActivo(id) {
       // console.log("conteo: " + data.count);
       if (data.update) {
         if (valor_actual == 0) {
-          console.log(data);
-          $("#usuarios-activobutton-" + id).text("🔴");
+          // console.log(data);
+          $("#usuarios-activobutton-" + id).html(
+            "<i class='fa-solid fa-circle' style='color: #ff0000;'></i>"
+          );
           $("#usuarios-activo-" + id).val("1");
           premium_buttom.removeClass("d-inline").addClass("d-none");
           premium_disabled_buttom.removeClass("d-none").addClass("d-inline");
           admin_buttom.removeClass("d-inline").addClass("d-none");
           admin_disabled_buttom.removeClass("d-none").addClass("d-inline");
         } else {
-          $("#usuarios-activobutton-" + id).text("🟢");
+          $("#usuarios-activobutton-" + id).html(
+            "<i class='fa-solid fa-circle' style='color: #00ff00;'></i>"
+          );
           $("#usuarios-activo-" + id).val("0");
           premium_buttom.removeClass("d-none").addClass("d-inline");
           premium_disabled_buttom.removeClass("d-inline").addClass("d-none");
@@ -174,12 +195,17 @@ function AlternarActivo(id) {
       }
     },
     error: function (error) {
-      console.error("Error al obtener el número de usuarios admin = 0:", error);
+      Swal.fire({
+        title: "Error",
+        text: "No se pudo cambiar el estado",
+        icon: "error",
+      });
       console.log("Error completo:", error);
     },
   });
 }
 
+// Insertar un usuario desde la administración
 $(document).ready(function () {
   $("#newUserForm").submit(function (e) {
     e.preventDefault(); // Prevenir el envío del formulario
@@ -194,7 +220,7 @@ $(document).ready(function () {
 
     var formDataJSON = JSON.stringify(formData);
 
-    console.log(formData);
+    // console.log(formData);
 
     // Enviar datos mediante AJAX
     $.ajax({
@@ -203,18 +229,34 @@ $(document).ready(function () {
       type: "POST",
       data: formDataJSON,
       success: function (response) {
-        alert(response.insert); // Mostrar mensaje de éxito
-        ActualizarTabla("datatable_usuarios", "GetAllUsers.php");
+        // alert(response.insert); // Mostrar mensaje de éxito
+        // Cierro el modal
+        $.magnificPopup.close();
+        // Función que "Actualiza" el datatable de usuarios
+        ActualizarTablaUsuarios(
+          "datatable_usuarios",
+          "ActualizarTablaUsuario.php"
+        );
+        Swal.fire({
+          title: "Éxito",
+          text: "Usuario añadido",
+          icon: "success",
+        });
       },
       error: function (error) {
+        Swal.fire({
+          title: "Error",
+          text: "No se pudo añadir el usuario",
+          icon: "error",
+        });
         console.log("Error completo:", error);
-        alert("Error al enviar datos");
       },
     });
   });
 });
 
-function ActualizarTabla(id_tabla, fichero_consulta) {
+// Ver si puedo generalizar esta función
+function ActualizarTablaUsuarios(id_tabla, fichero_consulta) {
   $.ajax({
     type: "GET",
     url: "views/ajax/" + fichero_consulta, // Ruta al archivo PHP que obtiene los datos
@@ -222,7 +264,7 @@ function ActualizarTabla(id_tabla, fichero_consulta) {
     success: function (data) {
       // Aquí puedes actualizar la tabla con los datos recibidos
       // Por ejemplo, si estás utilizando DataTables:
-      console.log(data);
+      // console.log(data);
       // Destruir el DataTable existente
       var tabla = $("#" + id_tabla).DataTable();
       tabla.destroy();
@@ -243,7 +285,7 @@ function ActualizarTabla(id_tabla, fichero_consulta) {
           // Agrega aquí las demás columnas si es necesario
         ],
         bLengthChange: false,
-        dom: 'Bfrtip',
+        dom: "Bfrtip",
         buttons: [
           {
             text: '<span style="font-size: 1.5em"><i class="fas fa-file-excel"></i></span>',
@@ -267,7 +309,7 @@ function ActualizarTabla(id_tabla, fichero_consulta) {
           {
             text: '<span><i class="fas fa-plus"></i></span>',
             action: function (e, dt, node, config) {
-              console.log("Botón de modal clickeado");
+              // console.log("Botón de modal clickeado");
               $.magnificPopup.open({
                 items: {
                   src: "#newUserFormModal",
@@ -282,8 +324,202 @@ function ActualizarTabla(id_tabla, fichero_consulta) {
       });
     },
     error: function (error) {
+      Swal.fire({
+        title: "Error",
+        text: "No se pudo recargar la tabla",
+        icon: "error",
+      });
       console.log("Error al obtener datos", error);
     },
   });
-
 }
+// FIN DATATABLES ADMIN/USUARIO --->
+
+// MENÚ CONTEXTUAL (VIEW/EDIT/DELETE) ADMIN/USUARIO
+$(document).ready(function () {
+  // Ocultar el menú contextual al iniciar la página
+  $(".dropdown").hide();
+
+  // Cierra el menú contextual al hacer click izquierdo en una fila (por defecto se cierra también cuando haces click fuera de la tabla)
+  $("#datatable_usuarios tbody").on("click", "tr", function (e) {
+    $(".dropdown").hide();
+  });
+
+  // Mostrar menú contextual al hacer clic derecho en una fila
+  $("#datatable_usuarios tbody").on("contextmenu", "tr", function (e) {
+    // Evitar el menú contextual del navegador
+    e.preventDefault();
+
+    // Mostrar el menú contextual en la posición del click
+    // Como el menú contextual está abajo de la página tengo que compensar quitandole una cantidad fija a las coordenadas
+    // console.log(e.pageY);
+    $("#context-menu")
+      .css({
+        top: e.pageY - 725,
+        left: e.pageX - 400,
+        "z-index": 9999, // Me aseguro de que se encuantra por encima de la tabla y de todo
+      })
+      .show();
+
+    // Guardar la fila seleccionada
+    // var selectedRow = $(this);
+
+    // Guardar el id de la fila seleccionada
+    var selectId = $(this).find("td:eq(0)").text();
+    // console.log(selectId);
+
+    // Ver carnet de un usuario...
+    $("#view").on("click", function () {
+      // Ocultar el menú contextual
+      $(".dropdown").hide();
+    });
+
+    // editar...
+    $("#edit").on("click", function () {
+      // Construyo un objeto por el cual cada valor va a tener una clave
+      var formData = {
+        id: selectId,
+      };
+
+      // Lo paso a formato JSON
+      var formDataJSON = JSON.stringify(formData);
+
+      // Recuperar datos mediante AJAX
+      $.ajax({
+        url: "views/ajax/GetUserById.php",
+        contentType: "application/json; charset=utf-8",
+        type: "POST",
+        data: formDataJSON,
+        success: function (response) {
+          var user = response.user[0];
+          // console.log(user);
+
+          // Relleno cada input con la información recuperada
+          $("input[name=usuario]").val(user.usuario);
+          $("input[name=password]").val(user.password);
+          $("input[name=email]").val(user.email);
+          $("input[name=tlf]").val(user.tlf);
+          $("input[name=id]").val(user.id);
+
+          // Abro el modal de edición
+          $.magnificPopup.open({
+            items: {
+              src: "#editUserFormModal",
+              type: "inline",
+            },
+          });
+        },
+        error: function (error) {
+          Swal.fire({
+            title: "Error",
+            text: "No se pudo editar el usuario",
+            icon: "error",
+          });
+          console.log("Error completo:", error);
+        },
+      });
+
+      // Ocultar el menú contextual
+      $(".dropdown").hide();
+    });
+
+    // eliminar...
+    $("#delete").on("click", function () {
+      // Construyo un objeto por el cual cada valor va a tener una clave
+      var formData = {
+        id: selectId,
+      };
+
+      // Lo paso a formato JSON
+      var formDataJSON = JSON.stringify(formData);
+
+      // Recuperar datos mediante AJAX
+      $.ajax({
+        url: "views/ajax/DeleteUser.php",
+        contentType: "application/json; charset=utf-8",
+        type: "POST",
+        data: formDataJSON,
+        success: function (response) {
+          // console.log(response);
+
+          // Función que "Actualiza" el datatable de usuarios
+          ActualizarTablaUsuarios(
+            "datatable_usuarios",
+            "ActualizarTablaUsuario.php"
+          );
+        },
+        error: function (error) {
+          Swal.fire({
+            title: "Error",
+            text: "No se pudo editar el usuario",
+            icon: "error",
+          });
+          console.log("Error completo:", error);
+        },
+      });
+
+      // Ocultar el menú contextual
+      $(".dropdown").hide();
+    });
+  });
+
+  // Ocultar el menú contextual al hacer clic fuera de él
+  $(document).on("click", function (e) {
+    if (
+      !$(e.target).closest(".dropdown").length &&
+      !$(e.target).closest("tr").length
+    ) {
+      $(".dropdown").hide();
+    }
+  });
+});
+
+$(document).ready(function () {
+  $("#editUserForm").submit(function (e) {
+    e.preventDefault(); // Prevenir el envío del formulario
+
+    // Obtener datos del formulario
+    var formData = {
+      id: $("input[name=id]").val(),
+      usuario: $("input[name=usuario]").val(),
+      password: $("input[name=password]").val(),
+      email: $("input[name=email]").val(),
+      tlf: $("input[name=tlf]").val(),
+    };
+
+    var formDataJSON = JSON.stringify(formData);
+
+    // console.log(formData);
+
+    // Enviar datos mediante AJAX
+    $.ajax({
+      url: "views/ajax/UpdateUser.php",
+      contentType: "application/json; charset=utf-8",
+      type: "POST",
+      data: formDataJSON,
+      success: function (response) {
+        // Cierro el modal
+        $.magnificPopup.close();
+        // Función que "Actualiza" el datatable de usuarios
+        ActualizarTablaUsuarios(
+          "datatable_usuarios",
+          "ActualizarTablaUsuario.php"
+        );
+        Swal.fire({
+          title: "Éxito",
+          text: "Usuario editado",
+          icon: "success",
+        });
+      },
+      error: function (error) {
+        Swal.fire({
+          title: "Error",
+          text: "No se pudo editar el usuario",
+          icon: "error",
+        });
+        console.log("Error completo:", error);
+      },
+    });
+  });
+});
+// FIN MENÚ CONTEXTUAL (VIEW/EDIT/DELETE) ADMIN/USUARIO

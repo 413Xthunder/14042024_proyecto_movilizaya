@@ -1,3 +1,5 @@
+/* BOOTSTRAP */
+
 .bg-primary {
     color: rgb(0, 0, 0) !important;
     background: #fce2af  !important;
@@ -22,6 +24,8 @@
 .table-striped>tbody>tr:nth-of-type(odd)>* {
     --bs-table-bg-type: #fff2d7
 }
+
+/* DATATABLES */
 
 /* Botones de la paginación del datatable */
 .dataTables_wrapper .dataTables_paginate .paginate_button {
@@ -77,4 +81,25 @@
     border-radius: 10px;
     width: 100%;
     color: #78B49C;
+}
+
+#datatable_usuarios i {
+    font-size: 1.4em;
+}
+
+/* MENU CONTEXTUAL */
+
+.hover-bg-primary:hover {
+    color: rgb(0, 0, 0) !important;
+    background: #fce2af  !important;
+}
+
+.hover-bg-secondary:hover {
+    color: rgb(0, 0, 0) !important;
+    background: #78B49C  !important;
+}
+
+.hover-bg-danger:hover {
+    color: rgb(255, 255, 255) !important;
+    background: #ff0000  !important;
 }

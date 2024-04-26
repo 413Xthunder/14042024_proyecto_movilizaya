@@ -13,9 +13,9 @@ $usuarios = new UsuarioController();
 $data = json_decode(file_get_contents("php://input"));
 
 $usuario = $data->usuario;
-    $password = $data->password;
-    $email = $data->email;
-    $tlf = $data->tlf;
+$password = $data->password;
+$email = $data->email;
+$tlf = $data->tlf;
 
 $value = array(
     "usuario" => $usuario,
