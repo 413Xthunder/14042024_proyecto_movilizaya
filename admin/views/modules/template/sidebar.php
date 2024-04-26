@@ -15,15 +15,25 @@
             <nav id="menu" class="nav-main" role="navigation">
 
                 <ul class="nav nav-main">
-                    <li class="nav-active">
+                    <li class="nav-active col-12">
                         <a href="inicio">
                             <i class="fa fa-home" aria-hidden="true"></i>
                             <span>Dashboard</span>
                         </a>
                     </li>
+
+                    <li class="nav-active col-12">
+                        <a href="usuarios">
+                            <i class="fa fa-user" aria-hidden="true"></i>
+                            <span>Usuarios</span>
+                        </a>
+                    </li>
+
+
+                    <!-- BORRAR CUANDO TERMINE LA ADMINISTRACIÓN -->
                     
                     <!-- <li class="nav-parent nav-expanded nav-active"> -->
-                    <li class="nav-parent">
+                    <li class="nav-parent col-12">
                         <a href="#">
                             <i class="fa fa-columns" aria-hidden="true"></i>
                             <span>Layouts</span>
@@ -45,8 +55,8 @@
                         </ul>
                     </li>
 
-                    <li>
-                        <a href="mailbox">
+                    <li class="nav-active col-12">
+                        <a href="mailbox ">
                             <span class="pull-right label label-primary">182</span>
                             <i class="fa fa-envelope" aria-hidden="true"></i>
                             <span>Mailbox</span>

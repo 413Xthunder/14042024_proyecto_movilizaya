@@ -9,22 +9,23 @@ class ErrorController
     public function __construct()
     {
         self::$ultimo_error = "";
+        self::$modo_desarrollador = true;
 
         set_error_handler(array($this, 'ctrErrorHandler'));
         set_exception_handler(array($this, 'ctrExceptionHandler'));
     }
 
-    public static function ctrManejarError500($codigo, $modo_desarrollador = false)
-    {
-        self::$modo_desarrollador = $modo_desarrollador;
+    // public static function ctrManejarError500($codigo, $modo_desarrollador = false)
+    // {
+    //     self::$modo_desarrollador = $modo_desarrollador;
         
-        try {
-            return $codigo();
-        } catch (Exception $e) {
-            self::ctrExceptionHandler($e);
-            die();
-        }
-    }
+    //     try {
+    //         return $codigo();
+    //     } catch (Exception $e) {
+    //         self::ctrExceptionHandler($e);
+    //         die();
+    //     }
+    // }
 
     public static function ctrManejarError404()
     {

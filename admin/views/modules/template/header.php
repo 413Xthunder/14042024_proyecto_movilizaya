@@ -5,7 +5,7 @@
     <!-- Required meta tags -->
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <title>CitArboleda 1.0</title>
+    <title><?= $modulo ?></title>
 
     <!-- CSS -->
     <!-- Contenido adicional de la plantilla (Se configura desde config.php) -->
@@ -18,14 +18,6 @@
     <link rel="stylesheet" href="views/assets/vendor/bootstrap/css/bootstrap.css" />
 
     <link rel="stylesheet" href="views/assets/vendor/font-awesome/css/font-awesome.css" />
-    <link rel="stylesheet" href="views/assets/vendor/magnific-popup/magnific-popup.css" />
-    <link rel="stylesheet" href="views/assets/vendor/bootstrap-datepicker/css/bootstrap-datepicker3.css" />
-
-    <!-- Specific Page Vendor CSS -->
-    <link rel="stylesheet" href="views/assets/vendor/jquery-ui/jquery-ui.css" />
-    <link rel="stylesheet" href="views/assets/vendor/jquery-ui/jquery-ui.theme.css" />
-    <link rel="stylesheet" href="views/assets/vendor/bootstrap-multiselect/bootstrap-multiselect.css" />
-    <link rel="stylesheet" href="views/assets/vendor/morris.js/morris.css" />
 
     <!-- Theme CSS -->
     <link rel="stylesheet" href="views/assets/stylesheets/theme.css" />
@@ -33,11 +25,20 @@
     <!-- Skin CSS -->
     <link rel="stylesheet" href="views/assets/stylesheets/skins/default.css" />
 
-    <!-- Theme Custom CSS -->
-    <link rel="stylesheet" href="views/assets/stylesheets/theme-custom.css">
+    <!-- Modales plantilla -->
+	<link rel="stylesheet" href="views/assets/vendor/magnific-popup/magnific-popup.css" />
 
     <!-- Head Libs -->
     <script src="views/assets/vendor/modernizr/modernizr.js"></script>
+
+
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.11.5/css/jquery.dataTables.css">
+
+
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/buttons/2.2.2/css/buttons.dataTables.min.css">
+
+    <link rel="stylesheet" href="views/css/styles.css">
+
 
 </head>
 

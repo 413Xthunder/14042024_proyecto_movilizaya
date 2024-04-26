@@ -9,9 +9,7 @@ include_once 'controllers/TemplateController.php';
 // CONTROLADOR QUE MANEJA LOS ERRORES DEL SERVIDOR
 include_once 'controllers/ErrorController.php';
 
-$errorController = new ErrorController();
-
-ErrorController::ctrManejarError500(function () {
+// $errorController = new ErrorController();
 
     //CONEXIÓN
     include_once 'models/ConexionModel.php';
@@ -30,4 +28,3 @@ ErrorController::ctrManejarError500(function () {
 
     $template = new TemplateController;
     return $template->ctrGoTemplate();
-}, true);

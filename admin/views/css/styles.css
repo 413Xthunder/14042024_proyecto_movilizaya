@@ -1,0 +1,80 @@
+.bg-primary {
+    color: rgb(0, 0, 0) !important;
+    background: #fce2af  !important;
+}
+
+.bg-secondary {
+    color: white !important;
+    background: #78B49C  !important;
+}
+
+.table-primary th {
+    background-color: #ffd685  !important;
+    color: white  !important;
+}
+
+/* Color principal de la tabla (Par) */
+.table-primary td {
+    background-color: #fce2af  !important;
+}
+
+/* Color secundario de la tabla (Impar) (si lo tiene) */
+.table-striped>tbody>tr:nth-of-type(odd)>* {
+    --bs-table-bg-type: #fff2d7
+}
+
+/* Botones de la paginación del datatable */
+.dataTables_wrapper .dataTables_paginate .paginate_button {
+    color: white !important;
+    border: 1px solid #78B49C !important;
+    background: #78B49C !important;
+    border-radius: 4px;
+}
+
+/* Botones de la paginación del datatable (hover) */
+.dataTables_wrapper .dataTables_paginate .paginate_button:hover {
+    background-image: linear-gradient(to bottom, #46685a, #78B49C) !important;
+}
+
+/* Botones "Anterior" "Siguiente" de la paginación del datatable */
+.dataTables_wrapper .dataTables_paginate .paginate_button.disabled,
+.dataTables_wrapper .dataTables_paginate .paginate_button.disabled:active {
+    color: #78B49C !important;
+    border: 1px solid #78B49C !important;
+    border-radius: 8px !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+/* Botones "Anterior" "Siguiente" de la paginación del datatable (hover) */
+.dataTables_wrapper .dataTables_paginate .paginate_button.disabled:hover {
+    background: white !important;
+    cursor:not-allowed;
+}
+
+/* Botones activo actual de la paginación del datatable */
+.dataTables_wrapper .dataTables_paginate .paginate_button.current {
+    color: white !important;
+    font-weight: 600 !important;
+    border: 1px solid #78B49C !important;
+    background-color: #588573 !important;
+}
+
+/* Botones activo actual de la paginación del datatable (hover) */
+.dataTables_wrapper .dataTables_paginate .paginate_button.current:hover {
+    background: #588573 !important;
+    color: white !important;
+}
+
+/* Poner a la izquierda el serachbox */
+.dataTables_wrapper .dataTables_filter {
+    width:25%;
+}
+
+/* estilos serachbox */
+.dataTables_wrapper .dataTables_filter input {
+    border: 1px #78B49C solid;
+    border-radius: 10px;
+    width: 100%;
+    color: #78B49C;
+}

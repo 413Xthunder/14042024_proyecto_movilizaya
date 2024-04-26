@@ -3,8 +3,6 @@
 class UsuarioModel extends TablaModel
 {
 
-
-
     public function __construct($tabla = null)
     {
         parent::__construct($tabla);
@@ -35,7 +33,7 @@ class UsuarioModel extends TablaModel
             $sql .= "
                 select '$mes' as mes, COUNT(*) as total_usuarios
                 from usuarios
-                where MONTH(Fecha_inicio) = " .$numero_mes +1 . " 
+                where MONTH(Fecha_inicio) = " . $numero_mes + 1 . " 
                 AND YEAR(Fecha_inicio) = YEAR(CURRENT_DATE()) 
                 AND admin = 0 
             ";
@@ -43,7 +41,6 @@ class UsuarioModel extends TablaModel
             if ($mes != "Diciembre") {
                 $sql .= " union ";
             }
-
         }
 
         // echo "<br><br>" . $sql . "<br><br>";

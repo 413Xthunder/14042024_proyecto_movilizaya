@@ -16,7 +16,7 @@
 
             if (DATATABLE) {
 
-                $plugin = "<link rel='stylesheet' href='https://cdn.datatables.net/1.13.8/css/jquery.dataTables.min.css'>";
+                $plugin = "<link rel='stylesheet' type='text/css' href='https://cdn.datatables.net/1.11.5/css/jquery.dataTables.css'>";
             }
 
             if (SWEET_ALERT) {
@@ -40,26 +40,9 @@
 
             if (DATATABLE) {
 
-                $plugin .= "<script src='https://code.jquery.com/jquery-3.7.0.js'></script>";
-                $plugin .= "<script src='https://cdn.datatables.net/1.13.8/js/jquery.dataTables.min.js'></script>";
 
-                //Esta parte es la traducción. No debería de tener que tocarla
-                $plugin .= "<script> new DataTable('.dttable', {
-                                    language: {
-                                        info: 'Mostrando página _PAGE_ de _PAGES_',
-                                        infoEmpty: 'No hay registros disponibles',
-                                        infoFiltered: '(filtrando un total de _MAX_ registros)',
-                                        lengthMenu: 'Mostrando _MENU_ registros por página',
-                                        zeroRecords: 'Ningún resultado encontrado - lo sentimos',
-                                        paginate: {
-                                            next: 'Siguiente',
-                                            previous: 'Anterior'
-                                        },
-                                        search: 'Buscar:'
-                                    }
-                                });</script>";
-
-                $plugin .= "<script> $('.dttable').DataTable() </script>";
+                $plugin .= "<script src='https://code.jquery.com/jquery-3.6.0.min.js'></script>";
+                $plugin .= "<script type='text/javascript' charset='utf8' src='https://cdn.datatables.net/1.11.5/js/jquery.dataTables.js'></script>";
             }
 
             if (FONT_AWESOME) {
@@ -101,14 +84,21 @@
             return $breadcrumbsHTML;
         }
 
-        public static function ctrIncludeSelfPartial($file, $variables)
+        public static function ctrIncludeSelfPartial($file, $variables = [])
         {
-
-
 
             extract($variables);
 
-            include PUBLIC_PAGES . "/partials/" . basename($file);
+            include PUBLIC_PAGES . "/partials/" . basename(str_replace('.', '.view.', $file));
             return;
+        }
+
+        public static function ctrPrintTableHead($array, $exclude)
+        {
+            foreach ($array[0] as $column => $dato) {
+                if (!in_array(str_replace('_', ' ', $column), $exclude)) {
+                    echo "<th class='text-center'>" . str_replace('_', ' ', $column) . "</th>";
+                }
+            }
         }
     }

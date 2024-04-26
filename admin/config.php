@@ -17,7 +17,7 @@
 
     # DEFINICIÓN DE CDNs
 
-        define('DATATABLE', false); //Tablas responsive prefabricadas. ( class = 'dttable')
+        define('DATATABLE', true); //Tablas responsive prefabricadas. ( class = 'dttable')
 
         //EJEPLO DE TABLA:
             // <table class="table table-bordered table-hover text-center dttable dt-responsive">
@@ -52,8 +52,8 @@
             //         }); </script>';
         //----------------------->
 
-        define('BOOTSTRAP', false); //Esto solo lo utilizo si la plantilla no incluye ya bootstrap
-        define('FONT_AWESOME', false); //Esto solo lo utilizo si la plantilla no incluye ya font awesome
+        define('BOOTSTRAP', true); //Esto solo lo utilizo si la plantilla no incluye ya bootstrap
+        define('FONT_AWESOME', true); //Esto solo lo utilizo si la plantilla no incluye ya font awesome
 
     # REGLAS ADICIONALES
 
