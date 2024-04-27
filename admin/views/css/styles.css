@@ -103,3 +103,9 @@
     color: rgb(255, 255, 255) !important;
     background: #ff0000  !important;
 }
+
+.bg-outline-secondary {
+    background: transparent;
+    border: #78B49C;
+    color: #78B49C !important;
+}

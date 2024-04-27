@@ -248,4 +248,10 @@ class UsuarioController
         $respuesta = (new UsuarioModel)->mdlDestroy($where);
         return $respuesta;
     }
+
+    public function ctrRaw($sql)
+    {
+        $respuesta = (new UsuarioModel)->mdlRaw($sql);
+        return $respuesta;
+    }
 }

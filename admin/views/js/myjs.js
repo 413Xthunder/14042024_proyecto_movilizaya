@@ -1,4 +1,5 @@
 // TRADUCCIÓN DATATABLE
+
 var language = {
   spanish: {
     processing: "Procesando...",
@@ -260,16 +261,24 @@ $(document).ready(function () {
   });
 });
 
-// Ver si puedo generalizar esta función
-function ActualizarTablaUsuarios(id_tabla, fichero_consulta) {
+// Ver si puedo generalizar esta función para que actualice cualquier tabla
+function ActualizarTablaUsuarios(
+  id_tabla,
+  fichero_consulta,
+  formData = {},
+  botones_adicionales_data = {columna: 'Ninguna', valor: 0}
+) {
+  var formDataJSON = JSON.stringify(formData);
+
   $.ajax({
-    type: "GET",
     url: "views/ajax/" + fichero_consulta, // Ruta al archivo PHP que obtiene los datos
-    dataType: "json",
+    contentType: "application/json; charset=utf-8",
+    type: "POST",
+    data: formDataJSON,
     success: function (data) {
       // Aquí puedes actualizar la tabla con los datos recibidos
       // Por ejemplo, si estás utilizando DataTables:
-      // console.log(data);
+      console.log(data);
       // Destruir el DataTable existente
       // Variable para recuperar la página activa y no vuelva a la primera
       var paginaActiva = 0;
@@ -294,7 +303,6 @@ function ActualizarTablaUsuarios(id_tabla, fichero_consulta) {
           { data: "admin" },
           { data: "premium" },
           { data: "activo" },
-          // Agrega aquí las demás columnas si es necesario
         ],
         bLengthChange: false,
         dom: "Bfrtip",
@@ -342,13 +350,22 @@ function ActualizarTablaUsuarios(id_tabla, fichero_consulta) {
 
       // console.log(registrosTotales + " <= " + paginaActiva + " * " + registrosPorPagina);
 
-      // Si la página actual no era la primera, y si los registros totales son insuficientes para ocupar la antigua página activa 
+      // Si la página actual no era la primera, y si los registros totales son insuficientes para ocupar la antigua página activa
       // Se va a la página anterior.
-      if (paginaActiva > 0 && registrosTotales <= paginaActiva * registrosPorPagina) {
+      if (
+        paginaActiva > 0 &&
+        registrosTotales <= paginaActiva * registrosPorPagina
+      ) {
         paginaActiva -= 1;
       }
       console.log(paginaActiva);
-      $("#" + id_tabla).DataTable().page(paginaActiva).draw(false);
+      $("#" + id_tabla)
+        .DataTable()
+        .page(paginaActiva)
+        .draw(false);
+
+      // Vuelvo a imprimir los botones adicionales pasandole la columna y el valor seleccionados para que persitan
+      ImprimirBotonesAdicionalesDatatableUsuarios(botones_adicionales_data);
     },
     error: function (error) {
       Swal.fire({
@@ -360,9 +377,12 @@ function ActualizarTablaUsuarios(id_tabla, fichero_consulta) {
     },
   });
 }
-// FIN DATATABLES ADMIN/USUARIO --->
 
-// MENÚ CONTEXTUAL (VIEW/EDIT/DELETE) ADMIN/USUARIO
+// FIN DATATABLES ADMIN/USUARIO <---
+
+// MENÚ CONTEXTUAL (VIEW/EDIT/DELETE) ADMIN/USUARIO --->
+
+// Función que me permite mostrar/ocultar el menú y ver,editar o borrar un usuario
 $(document).ready(function () {
   // Ocultar el menú contextual al iniciar la página
   $(".dropdown").hide();
@@ -378,8 +398,8 @@ $(document).ready(function () {
     e.preventDefault();
 
     // Obtener la posición del click en relación con la tabla
-    var relativeX = e.pageX
-    var relativeY = e.pageY
+    var relativeX = e.pageX;
+    var relativeY = e.pageY;
 
     // Ajustar la posición vertical del menú contextual en función de la altura de la tabla
     var tableHeight = $("#datatable_usuarios").outerHeight();
@@ -508,6 +528,7 @@ $(document).ready(function () {
   });
 });
 
+// Funció que recoge los datos del formulario de editar un usuario y los inserta en la BD
 $(document).ready(function () {
   $("#editUserForm").submit(function (e) {
     e.preventDefault(); // Prevenir el envío del formulario
@@ -556,4 +577,170 @@ $(document).ready(function () {
     });
   });
 });
-// FIN MENÚ CONTEXTUAL (VIEW/EDIT/DELETE) ADMIN/USUARIO
+
+// FIN MENÚ CONTEXTUAL (VIEW/EDIT/DELETE) ADMIN/USUARIO <---
+
+// FILTRADO ADICIONAL DE DATATABLE ADMIN/USUARIO --->
+
+function ImprimirBotonesAdicionalesDatatableUsuarios(
+  botones_adicionales_data = { columna: "Ninguna", valor: 0 }
+) {
+  // Obtengo los botones del datatable
+  var btns_datatable = $(".dt-buttons");
+  // console.log(btns_datatable);
+
+  // Pongo la primera letra de la columna en mayúsculas
+  botones_adicionales_data.columna =
+    botones_adicionales_data.columna.charAt(0).toUpperCase() +
+    botones_adicionales_data.columna.slice(1);
+  // Le pongo un estilo al botón en función del que tuvise anteriormente
+  botones_adicionales_data.estilo =
+    botones_adicionales_data.columna != "Ninguna"
+      ? "bg-secondary"
+      : "bg-outline-secondary";
+
+  // html del botón de seleccion de columna (su valor por defecto)
+  var btn_columna_html = `
+    <button id="btn_columna" class="dt-button  ms-5 ${botones_adicionales_data.estilo} rounded-4" tabindex="0" aria-controls="datatable_usuarios" type="button">
+    <span><span>${botones_adicionales_data.columna}</span></span>
+    </button>
+  `;
+
+  // html de los radios de valor de columna (su valor por defecto)
+  var btns_valor_columna_html = '<span id="btn_valor_columna"></span>';
+
+  // Si la columna es diferente de Ninguna se carga el valor antes de reimprimir los botones
+  if (botones_adicionales_data.columna != "Ninguna") {
+    btns_valor_columna_html = `
+        <span id="btn_valor_columna">
+          <input onclick="FiltrarPorColumna('${botones_adicionales_data.columna.toLowerCase()}',0)" type="radio" class="btn-check" name="valor_columna" id="success-outlined" autocomplete="off">
+          <label class="btn btn-${
+            botones_adicionales_data.valor != 0 ? "outline-success" : "success"
+          }" for="success-outlined">Activo</label>
+
+          <input onclick="FiltrarPorColumna('${botones_adicionales_data.columna.toLowerCase()}',1)" type="radio" class="btn-check" name="valor_columna" id="danger-outlined" autocomplete="off">
+          <label class="btn btn-${
+            botones_adicionales_data.valor != 1 ? "outline-danger" : "danger"
+          }" for="danger-outlined">Inactivo</label>
+
+          <input onclick="FiltrarPorColumna('${botones_adicionales_data.columna.toLowerCase()}',2)" type="radio" class="btn-check" name="valor_columna" id="warning-outlined" autocomplete="off">
+          <label class="btn btn-${
+            botones_adicionales_data.valor != 2 ? "outline-warning" : "warning"
+          }" for="warning-outlined">Deshabilitado</label>
+        </span>
+      `;
+  }
+
+  // Añado los botones
+  btns_datatable.append(btn_columna_html + btns_valor_columna_html);
+
+  // Elimino el evento en caso de que exista, y así no acumularlos
+  $(document).off("click", "#btn_columna");
+
+  // Cuando se hace click sobre el botón de selección de columna
+  $(document).on("click", "#btn_columna", function () {
+    // Selecciono el botón que acabo de crear
+    var btn_columna = $("#btn_columna");
+
+    // Creo un objeto para acceder a las partes variable de los botones (Van rotando)
+    var btns_columnas = {
+      Ninguna: {
+        txt: "Ninguna", // Texto del botón
+        color: "bg-outline-secondary", // Color del botón
+        next: "Admin", // Indice del siguiente botón
+      },
+      Admin: {
+        txt: "Admin",
+        color: "bg-secondary",
+        next: "Premium",
+      },
+      Premium: {
+        txt: "Premium",
+        color: "bg-secondary",
+        next: "Activo",
+      },
+      Activo: {
+        txt: "Activo",
+        color: "bg-secondary",
+        next: "Ninguna",
+      },
+    };
+
+    // Recojo el texto del botón actual
+    var columna_actual = btn_columna.text().trim();
+    // console.log(btns_columnas[columna_actual].next);
+
+    var columna_siguiente = btns_columnas[btns_columnas[columna_actual].next];
+    console.log(columna_siguiente);
+
+    // html del botón de seleccion de columna (su valor por defecto)
+    var btn_columna_html =
+      `
+      <button id="btn_columna" class="dt-button  ms-5 ` +
+      columna_siguiente.color +
+      ` rounded-4" tabindex="0" aria-controls="datatable_usuarios" type="button">
+      <span><span>` +
+      columna_siguiente.txt +
+      `</span></span>
+      </button>
+    `;
+
+    // html de los radios de valor de columna (su valor por defecto)
+    var btns_valor_columna_html = '<span id="btn_valor_columna"></span>';
+
+    // Si el objeto columna_siguiente es distinto del objeto btns_columnas.Ninguna...
+    if (columna_siguiente != btns_columnas.Ninguna) {
+      // Se machaca el html para que aparezcan los botones
+      btns_valor_columna_html = `
+        <span id="btn_valor_columna">
+          <input onclick="FiltrarPorColumna('${columna_siguiente.txt.toLowerCase()}',0)" type="radio" class="btn-check" name="valor_columna" id="success-outlined" autocomplete="off">
+          <label class="btn btn-outline-success" for="success-outlined">Activo</label>
+
+          <input onclick="FiltrarPorColumna('${columna_siguiente.txt.toLowerCase()}',1)" type="radio" class="btn-check" name="valor_columna" id="danger-outlined" autocomplete="off">
+          <label class="btn btn-outline-danger" for="danger-outlined">Inactivo</label>
+
+          <input onclick="FiltrarPorColumna('${columna_siguiente.txt.toLowerCase()}',2)" type="radio" class="btn-check" name="valor_columna" id="warning-outlined" autocomplete="off">
+          <label class="btn btn-outline-warning" for="warning-outlined">Deshabilitado</label>
+        </span>
+      `;
+    } else {
+      ActualizarTablaUsuarios(
+        "datatable_usuarios",
+        "ActualizarTablaUsuario.php"
+      );
+    }
+
+    btn_columna.replaceWith(btn_columna_html);
+    $("#btn_valor_columna").replaceWith(btns_valor_columna_html);
+  });
+}
+
+// Se encarga de inicializar los botones adicionales al datatable de admin/usuario
+$(document).ready(function () {
+  ImprimirBotonesAdicionalesDatatableUsuarios();
+});
+
+function FiltrarPorColumna(columna, valor) {
+  // console.log(columna,valor);
+
+  // Obtener datos del formulario
+  var formData = {
+    columna: columna,
+    valor: valor,
+  };
+  // console.log(formData);
+
+  var botones_adicionales_data = {
+    columna: columna,
+    valor: valor,
+  };
+
+  ActualizarTablaUsuarios(
+    "datatable_usuarios",
+    "GetUsuariosFiltradosPorColumna.php",
+    formData,
+    botones_adicionales_data
+  );
+}
+
+// FIN FILTRADO ADICIONAL DE DATATABLE ADMIN/USUARIO <---
