@@ -35,7 +35,7 @@ class UsuarioModel extends TablaModel
                 from usuarios
                 where MONTH(Fecha_inicio) = " . $numero_mes + 1 . " 
                 AND YEAR(Fecha_inicio) = YEAR(CURRENT_DATE()) 
-                AND admin = 0 
+                AND admin = 1 
             ";
 
             if ($mes != "Diciembre") {

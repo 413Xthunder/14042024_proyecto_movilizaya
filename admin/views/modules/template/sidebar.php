@@ -32,8 +32,7 @@
 
                     <!-- BORRAR CUANDO TERMINE LA ADMINISTRACIÓN -->
                     
-                    <!-- <li class="nav-parent nav-expanded nav-active"> -->
-                    <li class="nav-parent col-12">
+                    <!-- <li class="nav-parent col-12">
                         <a href="#">
                             <i class="fa fa-columns" aria-hidden="true"></i>
                             <span>Layouts</span>
@@ -53,20 +52,20 @@
                             </li>
 
                         </ul>
-                    </li>
+                    </li> -->
 
-                    <li class="nav-active col-12">
+                    <!-- <li class="nav-active col-12">
                         <a href="mailbox ">
                             <span class="pull-right label label-primary">182</span>
                             <i class="fa fa-envelope" aria-hidden="true"></i>
                             <span>Mailbox</span>
                         </a>
-                    </li>
+                    </li> -->
 
                 </ul>
             </nav>
 
-            <hr class="separator" />
+            <!-- <hr class="separator" />
 
             <div class="sidebar-widget widget-tasks">
                 <div class="widget-header">
@@ -121,7 +120,7 @@
                     </ul>
                 </div>
             </div>
-        </div>
+        </div> -->
 
         <script>
             // Maintain Scroll Position

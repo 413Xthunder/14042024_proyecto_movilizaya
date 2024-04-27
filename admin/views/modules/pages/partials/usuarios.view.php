@@ -6,8 +6,8 @@
 
             <?=
             TemplateController::ctrPrintBreadcrumbs([
-                '<i class="fa fa-home"></i>' => 'inicio',
-                'Layouts' => '',
+                '<i style="font-size: 1em" class="fa fa-home"></i>' => 'inicio',
+                'Usuarios' => '',
             ])
             ?>
 
