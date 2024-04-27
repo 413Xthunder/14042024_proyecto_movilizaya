@@ -1,5 +1,7 @@
 // SCRIPTS PARA LAS GRÁFICAS
 
+// GRÁFICA USUARIOS X MES DE ADMIN/INICIO --->
+
 if (document.querySelector("#datos_chart_usuarios_por_mes")) {
   var datos_usuarios_por_mes_JSON = document.querySelector(
     "#datos_chart_usuarios_por_mes"
@@ -64,3 +66,109 @@ if (document.querySelector("#datos_chart_usuarios_por_mes")) {
   );
   chart.render();
 }
+
+// FIN GRÁFICA USUARIOS X MES DE ADMIN/INICIO <---
+
+// GRÁFICA USUARIOS PREMIUM DE ADMIN/INICIO --->
+
+if (document.querySelector("#datos_chart_usuarios_normales_y_premium")) {
+  var datos_usuarios_normales_y_premium_JSON = document.querySelector(
+    "#datos_chart_usuarios_normales_y_premium"
+  ).value;
+
+  var datos_usuarios_normales_y_premium = JSON.parse(
+    datos_usuarios_normales_y_premium_JSON
+  );
+
+  // console.log(datos_usuarios_normales_y_premium_JSON);
+  // console.log(datos_usuarios_normales_y_premium);
+
+  var options = {
+    series: datos_usuarios_normales_y_premium.map(function (element) {
+      return element.cantidad;
+    }),
+    chart: {
+      width: "100%",
+      height: "200%",
+      type: "pie",
+    },
+    labels: datos_usuarios_normales_y_premium.map(function (element) {
+      return element.tipo_usuario;
+    }),
+    colors: ['#00FF00','#FF0000','#FFC107'],
+    title: {
+      text: "Usuarios Premium",
+      align: "center",
+    },
+    responsive: [
+      {
+        breakpoint: 480,
+        options: {
+          chart: {
+            width: 200,
+          },
+          legend: {
+            position: "bottom",
+          },
+        },
+      },
+    ],
+  };
+
+  var chart = new ApexCharts(document.querySelector("#chart_usuarios_normales_y_premium"), options);
+  chart.render();
+}
+
+// FIN GRÁFICA USUARIOS PREMIUM DE ADMIN/INICIO <---
+
+// GRÁFICA USUARIOS ACTIVOS DE ADMIN/INICIO --->
+
+if (document.querySelector("#datos_chart_usuarios_activos")) {
+  var datos_usuarios_normales_y_premium_JSON = document.querySelector(
+    "#datos_chart_usuarios_activos"
+  ).value;
+
+  var datos_usuarios_normales_y_premium = JSON.parse(
+    datos_usuarios_normales_y_premium_JSON
+  );
+
+  // console.log(datos_usuarios_normales_y_premium_JSON);
+  // console.log(datos_usuarios_normales_y_premium);
+
+  var options = {
+    series: datos_usuarios_normales_y_premium.map(function (element) {
+      return element.cantidad;
+    }),
+    chart: {
+      width: "100%",
+      height: "200%",
+      type: "pie",
+    },
+    labels: datos_usuarios_normales_y_premium.map(function (element) {
+      return element.tipo_usuario;
+    }),
+    colors: ['#00FF00','#FF0000','#FFC107'],
+    title: {
+      text: "Usuarios Activos",
+      align: "center",
+    },
+    responsive: [
+      {
+        breakpoint: 480,
+        options: {
+          chart: {
+            width: 200,
+          },
+          legend: {
+            position: "bottom",
+          },
+        },
+      },
+    ],
+  };
+
+  var chart = new ApexCharts(document.querySelector("#chart_usuarios_activos"), options);
+  chart.render();
+}
+
+// FIN GRÁFICA USUARIOS ACTIVOS DE ADMIN/INICIO <---
