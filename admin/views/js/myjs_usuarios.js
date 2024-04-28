@@ -278,7 +278,7 @@ function ActualizarTablaUsuarios(
     success: function (data) {
       // Aquí puedes actualizar la tabla con los datos recibidos
       // Por ejemplo, si estás utilizando DataTables:
-      console.log(data);
+      // console.log(data);
       // Destruir el DataTable existente
       // Variable para recuperar la página activa y no vuelva a la primera
       var paginaActiva = 0;
@@ -358,7 +358,7 @@ function ActualizarTablaUsuarios(
       ) {
         paginaActiva -= 1;
       }
-      console.log(paginaActiva);
+      // console.log(paginaActiva);
       $("#" + id_tabla)
         .DataTable()
         .page(paginaActiva)
@@ -671,7 +671,7 @@ function ImprimirBotonesAdicionalesDatatableUsuarios(
     // console.log(btns_columnas[columna_actual].next);
 
     var columna_siguiente = btns_columnas[btns_columnas[columna_actual].next];
-    console.log(columna_siguiente);
+    // console.log(columna_siguiente);
 
     // html del botón de seleccion de columna (su valor por defecto)
     var btn_columna_html =

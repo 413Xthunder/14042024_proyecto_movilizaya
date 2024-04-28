@@ -1,15 +1,30 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>Index público</title>
-</head>
-<body>
+<?php
 
-	<h1>Index Público</h1>
+// CONFIGURACIÓN
+include 'config.php';
 
-	<a href="admin">Ir a administración</a>
-	
-</body>
-</html>
+// CONTROLADOR DE LA PLANTILLA
+include_once 'controllers/TemplateController.php';
+
+// CONTROLADOR QUE MANEJA LOS ERRORES DEL SERVIDOR
+include_once 'controllers/ErrorController.php';
+
+// $errorController = new ErrorController();
+
+    //CONEXIÓN
+    include_once 'models/ConexionModel.php';
+
+    //CLASES DE METODOS GENERALES
+    include_once 'models/TablaModel.php';
+
+    // MODELOS
+    include_once 'models/UsuarioModel.php';
+    include_once 'models/PaginacionModel.php';
+
+    // CONTROLADORES
+    include_once 'controllers/UsuarioController.php';
+    include_once 'controllers/PaginacionController.php';
+    include_once 'controllers/ArchivoController.php';
+
+    $template = new TemplateController;
+    return $template->ctrGoTemplate();
