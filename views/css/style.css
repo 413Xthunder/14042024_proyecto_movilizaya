@@ -1,0 +1,47 @@
+.formulario-registro-login {
+    border: 2px #fce2af solid; 
+    border-radius: 10px;
+    border-top-left-radius: 0;
+}
+
+.formulario-registro-login h2 {
+    color: #e8a474;
+}
+
+.formulario-registro-login input {
+    border-top: transparent;
+    border-left: transparent;
+    border-right: transparent;
+    border-bottom: 1px #e8a474 solid;
+    -webkit-box-shadow: none;
+}
+
+.formulario-registro-login input:focus {
+    border-top: transparent;
+    border-left: transparent;
+    border-right: transparent;
+    border-bottom: 3px #e8a474 solid;
+    -webkit-box-shadow: none;
+}
+
+.pestaña-formulario-registro-login {
+    width: fit-content;
+    border: 2px #fce2af solid; 
+    border-bottom: 0; 
+}
+
+.bg-secondary {
+    color: white !important;
+    background: #78B49C  !important;
+}
+
+.hover-bg-secondary:hover {
+    color: rgb(0, 0, 0) !important;
+    background: #78B49C  !important;
+}
+
+.bg-outline-secondary {
+    background: transparent;
+    border: 1px #78B49C solid   ;
+    color: #78B49C !important;
+}

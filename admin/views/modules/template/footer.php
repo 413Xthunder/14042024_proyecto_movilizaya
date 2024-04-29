@@ -69,8 +69,8 @@
 </section>
 
 <!-- Añade el contenido automáticamente, según la configuración de config.php -->
-<!-- Vendor -->
 <?= TemplateController::ctrAddContentToFooter() ?>
+<!-- Vendor -->
 <!-- <script src="views/assets/vendor/bootstrap/js/bootstrap.js"></script> -->
 <!-- <script src="views/assets/vendor/nanoscroller/nanoscroller.js"></script> -->
 

@@ -1,4 +1,78 @@
 <div class="container" data-bs-target="#navbar-top" data-bs-spy="scroll" tabindex="0">
+
+    <section class="mb-9 mb-lg-10 mb-xxl-11 text-center text-lg-start mt-9">
+
+        <div id="carouselExampleAutoplaying" class="carousel slide" data-bs-ride="carousel">
+            <div class="carousel-inner">
+                <div class="carousel-item active" data-bs-interval="6000">
+                    <img style="width: 100%; height:70vh" src="https://www.copiamuseo.com/wp-content/uploads/2024/02/gatos.jpg" class="d-block w-100" alt="...">
+                </div>
+                <div class="carousel-item" data-bs-interval="6000">
+                    <img style="width: 100%; height:70vh" src="https://cdn.royalcanin-weshare-online.io/fSI-PmYBaxEApS7LXAYi/v1/ec34h-tips-for-training-your-kitten-hero-cat" class="d-block w-100" alt="...">
+                </div>
+                <div class="carousel-item" data-bs-interval="6000">
+                    <img style="width: 100%; height:70vh" src="https://s1.elespanol.com/2021/02/06/curiosidades/mascotas/556955529_172216847_1706x960.jpg" class="d-block w-100" alt="...">
+                </div>
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleAutoplaying" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Previous</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleAutoplaying" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Next</span>
+            </button>
+        </div>
+
+    </section>
+
+    <section class="mb-9 mb-lg-10 mb-xxl-11 text-center text-lg-start mt-9">
+
+        <div class="col-2 pestaña-formulario-registro-login p-1 d-flex justify-content-around">
+            <button onclick="MostrarFormulario(0)" id="btn_pestaña_0" class="btn rounded-0 bg-secondary">No tengo una cuenta</button>
+            <button onclick="MostrarFormulario(1)" id="btn_pestaña_1" class="btn rounded-0 bg-outline-secondary">¡Ya tengo una cuenta!</button>   
+        </div>      
+
+        <form class="p-5 formulario-registro-login" id="formularios_registro_y_login" action="#" method="post">
+
+        <div class="mb-3">
+                <h2>¡Registrate ya!</h2>
+            </div>
+
+            <div class="mb-3">
+                <label for="usuario" class="form-label">Usuario</label>
+                <input data-codigo="0" type="text" class="form-control" name="usuario" id="usuario">
+                <ul style="list-style-type: none" class="text-start mt-1 text-danger" data-para-el-codigo="0"></ul>
+            </div>
+
+            <div class="mb-3">
+                <label for="password" class="form-label">Password</label>
+                <input data-codigo="1" type="password" class="form-control" name="password" id="password" autocomplete="current-password">
+                <ul style="list-style-type: none" class="text-start mt-1 text-danger" data-para-el-codigo="1"></ul>
+            </div>
+
+            <div class="mb-3">
+                <label for="email" class="form-label">Email</label>
+                <input data-codigo="2" type="text" class="form-control" name="email" id="email" autocomplete="username">
+                <ul style="list-style-type: none" class="text-start mt-1 text-danger" data-para-el-codigo="2"></ul>
+            </div>
+
+            <div class="mb-3">
+                <label for="tlf" class="form-label">Teléfono</label>
+                <input data-codigo="3" type="text" class="form-control" name="tlf" id="tlf">
+                <ul style="list-style-type: none" class="text-start mt-1 text-danger" data-para-el-codigo="3"></ul>
+            </div>
+
+            <div class="mb-3">
+
+                <button type="button" id="btn-registrase" class="btn bg-secondary">Registrarse</button>
+
+            </div>
+
+        </form>
+
+    </section>
+
     <section class="mb-9 mb-lg-10 mb-xxl-11 text-center text-lg-start mt-9" id="home">
         <div>
             <div class="row g-4 g-lg-6 g-xl-7 mb-6 mb-lg-7 mb-xl-10 align-items-center">
@@ -27,6 +101,7 @@
             </div>
         </div>
     </section>
+
     <section class="mb-9 mb-lg-10 mb-xxl-11">
         <div class="row g-4">
             <div class="col-12 col-lg-4 text-center"><img class="mb-3" src="views/assets/img/icons/Counter_1.png" alt="" />

@@ -13,6 +13,9 @@
     <title>Aranyak | Landing Page Template</title>
 
 
+    <!-- Contenido adicional de la plantilla (Se configura desde config.php) -->
+    <?= TemplateController::ctrAddContentToHead() ?>
+    
     <!-- ===============================================-->
     <!--    Favicons-->
     <!-- ===============================================-->
@@ -37,6 +40,10 @@
     <link href="views/assets/css/user-rtl.css" rel="stylesheet" id="user-style-rtl">
     <link href="views/assets/css/user.css" rel="stylesheet" id="user-style-default">
     <link rel="stylesheet" href="https://unicons.iconscout.com/release/v4.0.8/css/line.css">
+
+    <!-- Mi css -->
+    <link rel="stylesheet" href="views/css/style.css">
+
 </head>
 
 

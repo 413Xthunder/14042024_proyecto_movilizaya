@@ -64,7 +64,8 @@
 <!-- ===============================================-->
 
 
-
+<!-- Añade el contenido automáticamente, según la configuración de config.php -->
+<?= TemplateController::ctrAddContentToFooter() ?>
 
 <!-- ===============================================-->
 <!--    JavaScripts-->
@@ -78,6 +79,12 @@
 <script src="https://polyfill.io/v3/polyfill.min.js?features=window.scroll"></script>
 <script src="views/vendors/list.js/list.min.js"></script>
 <script src="views/assets/js/theme.js"></script>
+
+<!-- Jquery -->
+<script src='https://code.jquery.com/jquery-3.6.0.min.js'></script>
+
+<!-- Mi script -->
+<script type="text/javascript" src="views/js/myjs_inicio.js"></script>
 
 </body>
 
