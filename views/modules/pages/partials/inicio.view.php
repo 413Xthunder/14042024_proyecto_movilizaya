@@ -86,7 +86,7 @@
     </section>
 
     <!-- Sobre nosotros -->
-    <section class="mb-9 mb-lg-10 mb-xxl-11 text-center text-lg-start" id="about">
+    <section class="mb-9 mb-lg-10 mb-xxl-11 text-center text-lg-start" id="sobre-nosotros">
         <h4 class="mb-x1 fs-8 fs-md-7 fs-xxl-6 text-success fw-bold pt-6 text-capitalize"> Sobre nosotros </h4>
         <h1 class="fs-5 fs-lg-3 fs-xl-2 text-secondary text-capitalize fw-light mb-x1">Conoce al <span class="fw-bold">Equipo</span><br> y nuestros <span class="fw-bold">Origenes</span></h1>
         <div class="row mb-7 mb-lg-8 mb-xl-9 gap-3">

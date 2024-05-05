@@ -125,8 +125,8 @@ function Registrase() {
     [
       ["texto_y_numeros", "requerido"],
       ["texto_y_numeros", "sin_espacios", "requerido"],
-      ["email"],
-      ["telefono"],
+      ["email", "requerido"],
+      ["telefono", "requerido"],
     ]
   );
 
@@ -252,7 +252,9 @@ function Loguearse() {
           // Cambio el formulario por un botón que habrirá el modal, ya que en este punto el usuario estará logueado
           $("#registro-login").html(html_boton_modal_selector_de_rol);
 
-          $("#navbar-list").html('<li class="nav-item"> <a class="nav-link nav-bar-item px-0" href="cerrar-sesion">Cerrar sesión</a></li>');
+          $("#navbar-list").html(
+            '<li class="nav-item"> <a class="nav-link nav-bar-item px-0" href="cerrar-sesion">Cerrar sesión</a></li>'
+          );
 
           // Se muestra el modal de selección de rol
           $("#SelecciónRolUsuario").modal("show");
@@ -289,23 +291,35 @@ function ValidarFormulario(formulario, inputs_names, ids_expresiones) {
 
   var i = 0;
 
+  // Recorro los arrays de grupos de ids de validacion
   ids_expresiones.forEach((ids) => {
-    validacion.errores[i] = [];
+    // Obtengo el código de cada input, ya que si los campos de formulario fueran variables se perdería la referencia a estos...
+    codigo = formulario[inputs_names[i]].getAttribute("data-codigo");
 
+    // Inicio un array de errores vacío
+    validacion.errores[codigo] = [];
+
+    // Recorro cada id de validación
     ids.forEach((id) => {
       if (id == "texto") {
-        if (!/^[a-zA-Z ]*$/.test(formulario[inputs_names[i]].value)) {
+        if (
+          formulario[inputs_names[i]].value != "" &&
+          !/^[a-zA-ZáéíóúÁÈÌÒÙ ]*$/.test(formulario[inputs_names[i]].value)
+        ) {
           validacion.estado = false;
-          validacion.errores[i].push(
+          validacion.errores[codigo].push(
             "El campo " + inputs_names[i] + " solo puede contener letras"
           );
         }
       }
 
       if (id == "numeros") {
-        if (!/^[0-9 ]*$/.test(formulario[inputs_names[i]].value)) {
+        if (
+          formulario[inputs_names[i]].value != "" &&
+          !/^[0-9 ]*$/.test(formulario[inputs_names[i]].value)
+        ) {
           validacion.estado = false;
-          validacion.errores[i].push(
+          validacion.errores[codigo].push(
             "El campo " + inputs_names[i] + " solo puede contener números"
           );
         }
@@ -313,9 +327,12 @@ function ValidarFormulario(formulario, inputs_names, ids_expresiones) {
 
       // No admite ningún espacio en blanco
       if (id == "sin_espacios") {
-        if (!/^\S+$/.test(formulario[inputs_names[i]].value)) {
+        if (
+          formulario[inputs_names[i]].value != "" &&
+          !/^\S+$/.test(formulario[inputs_names[i]].value)
+        ) {
           validacion.estado = false;
-          validacion.errores[i].push(
+          validacion.errores[codigo].push(
             "El campo " + inputs_names[i] + " no admite espacios en blanco"
           );
         }
@@ -323,9 +340,12 @@ function ValidarFormulario(formulario, inputs_names, ids_expresiones) {
 
       // Texto y números
       if (id == "texto_y_numeros") {
-        if (!/^[a-zA-Z0-9 ]*$/.test(formulario[inputs_names[i]].value)) {
+        if (
+          formulario[inputs_names[i]].value != "" &&
+          !/^[a-zA-Z0-9áéíóúÁÈÌÒÙ ]*$/.test(formulario[inputs_names[i]].value)
+        ) {
           validacion.estado = false;
-          validacion.errores[i].push(
+          validacion.errores[codigo].push(
             "El campo " +
               inputs_names[i] +
               " solo puede contener letras y números"
@@ -336,12 +356,13 @@ function ValidarFormulario(formulario, inputs_names, ids_expresiones) {
       // Texto y números
       if (id == "email") {
         if (
+          formulario[inputs_names[i]].value != "" &&
           !/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(
             formulario[inputs_names[i]].value
           )
         ) {
           validacion.estado = false;
-          validacion.errores[i].push(
+          validacion.errores[codigo].push(
             "El campo " + inputs_names[i] + " no es un email válido"
           );
         }
@@ -351,7 +372,7 @@ function ValidarFormulario(formulario, inputs_names, ids_expresiones) {
       if (id == "requerido") {
         if (formulario[inputs_names[i]].value == "") {
           validacion.estado = false;
-          validacion.errores[i].push(
+          validacion.errores[codigo].push(
             "El campo " + inputs_names[i] + " es requerido"
           );
         }
@@ -359,10 +380,37 @@ function ValidarFormulario(formulario, inputs_names, ids_expresiones) {
 
       // Teléfono
       if (id == "telefono") {
-        if (!/^[0-9]{9}$/.test(formulario[inputs_names[i]].value)) {
+        if (
+          formulario[inputs_names[i]].value != "" &&
+          !/^[0-9]{9}$/.test(formulario[inputs_names[i]].value)
+        ) {
           validacion.estado = false;
-          validacion.errores[i].push(
+          validacion.errores[codigo].push(
             "El campo " + inputs_names[i] + " no es un teléfono válido"
+          );
+        }
+      }
+
+      if (id == "fecha") {
+        if (
+          formulario[inputs_names[i]].value != "" &&
+          new Date(formulario[inputs_names[i]].value) == "Invalid Date"
+        ) {
+          validacion.estado = false;
+          validacion.errores[codigo].push(
+            "El campo " + inputs_names[i] + " no es una fecha válida"
+          );
+        }
+      }
+
+      if (id == "imagen") {
+        if (
+          formulario[inputs_names[i]].value != "" &&
+          formulario[inputs_names[i]].files[0].type.slice(0, 4) != "image"
+        ) {
+          validacion.estado = false;
+          validacion.errores[codigo].push(
+            "El campo " + inputs_names[i] + " no es una imagen válida"
           );
         }
       }
@@ -401,3 +449,177 @@ function FijarRol(rol) {
     $("#card-rol-" + (rol - 1)).removeClass("fijar-card-rol");
   }
 }
+
+// Función que alterna estre habilitar o inhabilitar el input "fecha_ultima_revision" del formulario de registro de vehículos
+$(document).ready(function () {
+  $("#registrarvehiculo-switch").on("click", function () {
+    // Si el checkbox está marcado...
+    if ($(this).prop("checked")) {
+      // Se oculta el bloque correspondiente del formulario
+      $("#registrarvehiculo-contenedor").removeClass("d-none");
+    }
+    // Si no lo está...
+    else {
+      // Se muestra el bloque correspondiente del formulario
+      $("#registrarvehiculo-contenedor").addClass("d-none");
+    }
+
+    // Si el checkbox está marcado activa el input, si no lo desactiva
+    $("#fecha_ultima_revision").prop("disabled", !$(this).prop("checked"));
+  });
+});
+
+function PrevisualizarImagen(formulario, codigo_visor) {
+  // console.log(formulario);
+
+  // Obtengo la imagen cargada en el input file
+  var file = $("#registrarvehiculo-file").prop("files")[0];
+
+  // Si se ha cargado la image...
+  if (file && file.type.slice(0, 4)) {
+    // Crear un objeto de archivo URL para la imagen seleccionada
+    var imageUrl = URL.createObjectURL(file);
+
+    // console.log(imageUrl);
+
+    // Se inprime la imagen y su descriptción en el div de previsualización que tenga su mismo codigo_visor
+    $(formulario)
+      .find("div[data-visor-preview='" + codigo_visor + "']")
+      .html(
+        "<img class='previe-visor' src='" +
+          imageUrl +
+          "'> <p class='titulo'>" +
+          file.name +
+          " (" +
+          (file.size / (1024 * 1024)).toFixed(2) +
+          " Mb)</p>"
+      );
+    //  Se cambia el texto y fondo del botón de subir una imagen
+    $("#registrarvehiculo-boton-file").html("Cambiar foto...");
+    $("#registrarvehiculo-boton-file")
+      .removeClass("bg-outline-secondary")
+      .addClass("bg-secondary");
+  }
+
+  // console.log(file);
+}
+
+// Función para registrar un vehículo
+$(document).ready(function () {
+  $("#btn-registrar-vehiculo").on("click", function () {
+    // Guardo el formulario en una variable
+    var formulario = this.form;
+    // Calculo los campos en función de si el input fecha_ultima_revision está desactivado o no
+    var campos = formulario.fecha_ultima_revision.disabled
+      ? ["matricula", "tipo", "descripcion", "fecha_matriculacion", "imagen"]
+      : [
+          "matricula",
+          "tipo",
+          "descripcion",
+          "fecha_ultima_revision",
+          "fecha_matriculacion",
+          "imagen",
+        ];
+    // Calculo las reglas a aplicar en función de si el input fecha_ultima_revision está desactivado o no
+    var reglas = formulario.fecha_ultima_revision.disabled
+      ? [
+          ["requerido", "texto_y_numeros"],
+          ["requerido", "texto"],
+          ["requerido", "texto_y_numeros"],
+          ["requerido", "fecha"],
+          ["requerido", "imagen"],
+        ]
+      : [
+          ["requerido", "texto_y_numeros"],
+          ["requerido", "texto"],
+          ["requerido", "texto_y_numeros"],
+          ["requerido", "fecha"],
+          ["requerido", "fecha"],
+          ["requerido,'imagen"],
+        ];
+
+    var validacion = ValidarFormulario(formulario, campos, reglas);
+
+    ImprimirErroresEnInputs(formulario, validacion);
+
+    console.log(validacion);
+
+    if (validacion.estado) {
+      //   Recojo los datos del formulario
+      var formData = formulario.fecha_ultima_revision.disabled
+        ? {
+            matricula: formulario.matricula.value,
+            tipo: formulario.tipo.value,
+            descripcion: formulario.descripcion.value,
+            fecha_matriculacion: formulario.fecha_matriculacion.value,
+            imagen: formulario.imagen.files[0],
+          }
+        : {
+            matricula: formulario.matricula.value,
+            tipo: formulario.tipo.value,
+            descripcion: formulario.descripcion.value,
+            fecha_ultima_revision: formulario.fecha_ultima_revision.value,
+            fecha_matriculacion: formulario.fecha_matriculacion.value,
+            imagen: formulario.imagen.files[0],
+          };
+
+      console.log(formData.imagen.type);
+
+      //   Paso los datos a cadena
+      var formDataJSON = JSON.stringify(formData);
+
+      //   Petición para registrase
+      // $.ajax({
+      //   url: "views/ajax/Loguarse.php",
+      //   contentType: "application/json; charset=utf-8",
+      //   type: "POST",
+      //   data: formDataJSON,
+      //   success: function (data) {
+      //     // console.log(data);
+
+      //     // Quito cualquier emnsaje de error que pueda haber
+      //     $(formulario).find("p.visor-de-error-general").html("");
+
+      //     // Si el estado es true, y por lo tanto no hay error...
+      //     if (data.respuesta.estado) {
+      //       var html_boton_modal_selector_de_rol = `
+      //       <button type="button" class="border-0 bg-transparent col-6 d-block m-auto" data-bs-toggle="modal" data-bs-target="#SelecciónRolUsuario">
+      //           <div class="card border border-dark text-center card-rol" style="width:100%">
+      //               <img style="width:8vw; padding-top: 20px" src="https://cdn-icons-png.flaticon.com/256/6101/6101519.png" class="card-img-top m-auto" alt="...">
+      //               <div class="card-body">
+      //                   <h3 class="titulo p-2">Elegir rol</h3>
+      //               </div>
+      //           </div>
+      //       </button>
+      //     `;
+
+      //       // Cambio el formulario por un botón que habrirá el modal, ya que en este punto el usuario estará logueado
+      //       $("#registro-login").html(html_boton_modal_selector_de_rol);
+
+      //       $("#navbar-list").html(
+      //         '<li class="nav-item"> <a class="nav-link nav-bar-item px-0" href="cerrar-sesion">Cerrar sesión</a></li>'
+      //       );
+
+      //       // Se muestra el modal de selección de rol
+      //       $("#SelecciónRolUsuario").modal("show");
+      //     }
+      //     // Si es false...
+      //     else {
+      //       // Se imprime el error.
+      //       $(formulario)
+      //         .find("p.visor-de-error-general")
+      //         .html(data.respuesta.error);
+      //     }
+      //   },
+      //   error: function (error) {
+      //     Swal.fire({
+      //       title: "Error",
+      //       text: "No se pudo iniciar sesión",
+      //       icon: "error",
+      //     });
+      //     console.log("Error al obtener datos", error);
+      //   },
+      // });
+    }
+  });
+});

@@ -1,73 +1,101 @@
 .formulario-registro-login {
-    border: 2px #fce2af solid; 
-    border-radius: 10px;
-    border-top-left-radius: 0;
+  border: 2px #fce2af solid;
+  border-radius: 10px;
+  border-top-left-radius: 0;
 }
 
 .titulo {
-    color: #e8a474;
+  color: #e8a474;
 }
 
-.formulario-registro-login input {
-    border-top: transparent;
-    border-left: transparent;
-    border-right: transparent;
-    border-bottom: 1px #e8a474 solid;
-    -webkit-box-shadow: none;
+.formulario-registro-login input,
+.formulario-registro-login select {
+  border-top: transparent;
+  border-left: transparent;
+  border-right: transparent;
+  border-bottom: 1px #e8a474 solid;
+  -webkit-box-shadow: none;
 }
 
-.formulario-registro-login input:focus {
-    border-top: transparent;
-    border-left: transparent;
-    border-right: transparent;
-    border-bottom: 3px #e8a474 solid;
-    -webkit-box-shadow: none;
+.formulario-registro-login input:focus,
+.formulario-registro-login select:focus {
+  border-top: transparent;
+  border-left: transparent;
+  border-right: transparent;
+  border-bottom: 3px #e8a474 solid;
+  -webkit-box-shadow: none;
+}
+
+.formulario-registro-login textarea {
+  border: 1px #e8a474 solid;
+  -webkit-box-shadow: none;
+}
+
+.formulario-registro-login textarea:focus {
+  border: 3px #e8a474 solid;
+  -webkit-box-shadow: none;
 }
 
 .pestaña-formulario-registro-login {
-    width: fit-content;
-    border: 2px #fce2af solid; 
-    border-bottom: 0; 
+  width: fit-content;
+  border: 2px #fce2af solid;
+  border-bottom: 0;
 }
 
 .bg-primary {
-    color: rgb(0, 0, 0) !important;
-    background: #fce2af  !important;
+  color: rgb(0, 0, 0) !important;
+  background: #fce2af !important;
 }
 
 .bg-secondary {
-    color: white !important;
-    background: #78B49C  !important;
+  color: white !important;
+  background: #78b49c !important;
 }
 
 .hover-bg-secondary:hover {
-    color: rgb(0, 0, 0) !important;
-    background: #78B49C  !important;
+  color: rgb(0, 0, 0) !important;
+  background: #78b49c !important;
 }
 
 .bg-outline-secondary {
-    background: transparent;
-    border: 1px #78B49C solid   ;
-    color: #78B49C !important;
+  background: transparent;
+  border: 1px #78b49c solid;
+  color: #78b49c !important;
 }
 
 .card-rol {
-    transition: background 1s ease, width 1s ease;
-    background: lightgray;
-    width: 50%;
-    cursor: pointer;
+  transition: background 1s ease, width 1s ease;
+  background: lightgray;
+  width: 50%;
+  cursor: pointer;
 }
 
 .card-rol:hover {
-    background: #fce2af;
-    width: 100%;
+  background: #fce2af;
+  width: 100%;
 }
 
 .fijar-card-rol {
-    background: #fad790;
-    width: 100%;
+  background: #fad790;
+  width: 100%;
 }
 
 .icono-contador {
-    width: 6vw;
+  width: 6vw;
+}
+
+.form-check-input {
+  padding: 10px;
+  height: 10px;
+}
+
+/* Cambio de color input check (switch) cuando está checked */
+.form-check-input:checked {
+  background-color: #e8a474;
+  padding: 10px;
+  height: 10px;
+}
+
+.previe-visor {
+    width: 40%;
 }

@@ -75,6 +75,7 @@
                                     <?php else : ?>
 
                                         <li class="nav-item"> <a class="nav-link nav-bar-item px-0" href="#registro-login" title="registro-login">Registro/Login</a></li>
+                                        <li class="nav-item"> <a class="nav-link nav-bar-item px-0" href="#sobre-nosotros" title="registro-login">Sobre nosotros</a></li>
 
                                     <?php endif ?>
 

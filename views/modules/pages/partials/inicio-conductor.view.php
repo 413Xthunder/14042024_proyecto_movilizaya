@@ -33,32 +33,57 @@
 
 
             <div class="mb-3">
-                <label for="usuario" class="form-label">Usuario</label>
-                <input data-codigo="0" type="text" class="form-control" name="usuario" id="usuario">
+                <label for="matricula" class="form-label">Matrícula</label>
+                <input data-codigo="0" type="text" class="form-control" name="matricula" id="matricula">
                 <ul style="list-style-type: none" class="text-start mt-1 text-danger" data-para-el-codigo="0"></ul>
             </div>
 
             <div class="mb-3">
-                <label for="password" class="form-label">Password</label>
-                <input data-codigo="1" type="password" class="form-control" name="password" id="password" autocomplete="current-password">
+                <label for="tipo" class="form-label">Tipo</label>
+                <select data-codigo="1" name="tipo" class="form-select" aria-label="Default select example">
+                    <option value="" selected>Selecciona tipo de vehículo</option>
+                    <option>Turismo</option>
+                    <option>Mixto adaptable</option>
+                </select>
                 <ul style="list-style-type: none" class="text-start mt-1 text-danger" data-para-el-codigo="1"></ul>
             </div>
 
             <div class="mb-3">
-                <label for="email" class="form-label">Email</label>
-                <input data-codigo="2" type="text" class="form-control" name="email" id="email" autocomplete="username">
+                <label for="descripcion" class="form-label">Descripción</label>
+                <textarea data-codigo="2" class="form-control" name="descripcion" id="descripcion" rows="3"></textarea>
                 <ul style="list-style-type: none" class="text-start mt-1 text-danger" data-para-el-codigo="2"></ul>
             </div>
 
             <div class="mb-3">
-                <label for="tlf" class="form-label">Teléfono</label>
-                <input data-codigo="3" type="text" class="form-control" name="tlf" id="tlf">
+                <div class="form-check form-switch">
+                    <input class="form-check-input" type="checkbox" role="switch" id="registrarvehiculo-switch">
+                    <label class="form-check-label" for="flexSwitchCheckDefault">Mi ya vehículo ha pasado su primera ITV</label>
+                </div>
+            </div>
+
+            <div id="registrarvehiculo-contenedor" class="mb-3 d-none">
+                <label for="fecha_ultima_revision" class="form-label">Fecha última ITV</label>
+                <input data-codigo="3" type="date" class="form-control" name="fecha_ultima_revision" id="fecha_ultima_revision" disabled>
                 <ul style="list-style-type: none" class="text-start mt-1 text-danger" data-para-el-codigo="3"></ul>
             </div>
 
             <div class="mb-3">
+                <label for="fecha_matriculacion" class="form-label">Fecha matriculación</label>
+                <input data-codigo="4" type="date" class="form-control" name="fecha_matriculacion" id="fecha_matriculacion">
+                <ul style="list-style-type: none" class="text-start mt-1 text-danger" data-para-el-codigo="4"></ul>
+            </div>
 
-                <button type="button" id="btn-registrase" class="btn bg-secondary">Registrarse</button>
+            <div class="mb-3">
+                <label for="imagen" class="form-label">Imagen</label><br>
+                <input id="registrarvehiculo-file" data-codigo="5" type="file" class="form-control d-none" name="imagen" id="imagen" onchange="PrevisualizarImagen(this.form,0)">
+                <button id="registrarvehiculo-boton-file" type="button" class="btn bg-outline-secondary" onclick="$('#registrarvehiculo-file').click()">¡Selecciona una foto de tu vehículo!</button>
+                <div class="mt-3" data-visor-preview="0"></div>
+                <ul style="list-style-type: none" class="text-start mt-1 text-danger" data-para-el-codigo="5"></ul>
+            </div>
+
+            <div class="mb-3">
+
+                <button type="button" id="btn-registrar-vehiculo" class="btn bg-secondary">Registrar</button>
 
             </div>
 
