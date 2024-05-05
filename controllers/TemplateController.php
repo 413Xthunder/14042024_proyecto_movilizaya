@@ -89,7 +89,7 @@
 
             extract($variables);
 
-            include PUBLIC_PAGES . "/partials/" . basename(str_replace('.', '.view.', $file));
+            include PUBLIC_PAGES . "/partials/" . basename(str_replace('.php', '', $file)) . ".view.php";
             return;
         }
 

@@ -1,8 +1,34 @@
 <?php
 
-$usuarios = new UsuarioController();
+if ($_SERVER['REQUEST_METHOD'] == "POST") {
+
+    if (isset($_POST['rol'])) {
+        $_SESSION['rol'] = $_POST['rol'];
+    }
+}
+elseif ($_SERVER['REQUEST_METHOD'] == "GET") {
+
+    if (isset($_GET['cerrar_sesion'])) {
+
+        echo "AAAA";
+
+    }
+
+}
+
+
+// var_dump($_POST);
+// var_dump($_SESSION);
 
 // dc($grafica_usuarios_activos);
 
-// Incluyo la plantilla del fichero y le paso las variables
-TemplateController::ctrIncludeSelfPartial(__FILE__);
+if (isset($_SESSION['rol']) && $_SESSION['rol'] == "conductor") {
+
+    TemplateController::ctrIncludeSelfPartial(__FILE__ . "-conductor");
+} elseif (isset($_SESSION['rol']) && $_SESSION['rol'] == "cliente") {
+    TemplateController::ctrIncludeSelfPartial(__FILE__ . "-cliente");
+} else {
+
+    // Incluyo la plantilla del fichero y le paso las variables
+    TemplateController::ctrIncludeSelfPartial(__FILE__);
+}

@@ -4,7 +4,9 @@
         <div class="container">
             <div class="row align-items-end g-4 g-sm-6">
                 <div class="col-6 col-md-4">
-                    <div class="mb-6 mb-md-8"><a class="cursor-pointer" href=""><img class="img-fluid" src="views/assets/img/logos/Footer_logo.png" alt="" /></a></div>
+                    <div class="mb-6 mb-md-8">
+                        <a class="navbar-brand me-lg-auto cursor-pointer" href="#page-top"><img class="w-50 w-sl-100 img-fluid" src="views/img/Logo.png" alt="" /></a>
+                    </div>
                     <div>
                         <div class="mb-2"> <a class="links" href="#">home</a></div>
                         <div class="mb-2"> <a class="links" href="#about">about</a></div>

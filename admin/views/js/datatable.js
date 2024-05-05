@@ -51,7 +51,6 @@ $(document).ready(function () {
         {
             text: '<span><i class="fas fa-plus"></i></span>',
             action: function (e, dt, node, config) {
-              console.log("Botón de modal clickeado");
               $.magnificPopup.open({
                 items: {
                     src: '#newUserFormModal',

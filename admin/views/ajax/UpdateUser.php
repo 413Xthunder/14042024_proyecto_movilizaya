@@ -7,6 +7,12 @@ require_once '../../models/TablaModel.php';
 require_once '../../models/UsuarioModel.php';
 require_once '../../controllers/UsuarioController.php';
 
+
+$respuesta = [
+    'estado' => true,
+    'error' => '',
+];
+
 $usuarios = new UsuarioController();
 
 // Obtener datos enviados desde JavaScript
@@ -18,17 +24,49 @@ $password = $data->password;
 $email = $data->email;
 $tlf = $data->tlf;
 
-$set = array(
-    "usuario" => $usuario,
-    "password" => $password,
-    "email" => $email,
-    "tlf" => $tlf,
-);
+$sql = "
+    SELECT * FROM usuarios 
+    WHERE (usuario LIKE '$usuario' OR email LIKE '$email' OR tlf LIKE '$tlf') 
+    AND id <> $id 
+";
 
-$where = array(
-    'id' => $id,
-);
+$user = $usuarios->ctrRaw($sql);
 
-$update = $usuarios->ctrUpdate($set,$where);
+if (count($user) > 0) {
 
-echo json_encode(array("update" => $update));
+    $respuesta['estado'] = false;
+    $respuesta['error'] = 'Las siguientes credenciales ya está registradas:';
+
+    foreach ($user as $Udata) {
+
+        if ($Udata->usuario == $usuario) {
+            $respuesta['error'] .= " usuario,";
+        } 
+        if ($Udata->email == $email) {
+            $respuesta['error'] .= " email,";
+        } 
+        if ($Udata->tlf == $tlf) {
+            $respuesta['error'] .= " teléfono,";
+        }
+    }
+
+    $respuesta['error'] = substr($respuesta['error'], 0, strlen($respuesta['error']) - 1);
+} else {
+
+    $set = array(
+        "usuario" => $usuario,
+        "password" => $password,
+        "email" => $email,
+        "tlf" => $tlf,
+    );
+    
+    $where = array(
+        'id' => $id,
+    );
+    
+    $update = $usuarios->ctrUpdate($set,$where);
+
+}
+
+
+echo json_encode(array("respuesta" => $respuesta));

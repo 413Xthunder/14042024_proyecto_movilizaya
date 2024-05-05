@@ -15,14 +15,14 @@
         </div>
     </header>
 
-                
+
 
     <div class="content">
 
         <div class="row">
 
             <div class="bg-light col text-dark" style="padding: 2%">
-    
+
 
                 <table id="datatable_usuarios" class="table table-primary table-striped text-center">
                     <thead>
@@ -79,28 +79,33 @@
                     <h2 class="panel-title">Nuevo usuario</h2>
                 </header>
                 <div class="panel-body">
+                    <p class="text-danger visor-de-error-general"></p>
                     <div class="form-group mt-lg">
                         <label class="col-sm-3 control-label">Usuario</label>
                         <div class="col-sm-9">
-                            <input type="text" name="usuario" class="form-control" placeholder="Nombre" required />
+                            <input data-codigo="0" type="text" name="usuario" class="form-control" placeholder="Nombre" />
+                            <ul style="list-style-type: none" class="text-start mt-1 text-danger" data-para-el-codigo="0"></ul>
                         </div>
                     </div>
                     <div class="form-group mt-lg">
                         <label class="col-sm-3 control-label">Contraseña</label>
                         <div class="col-sm-9">
-                            <input type="text" name="password" class="form-control" placeholder="Contraseña" required />
+                            <input data-codigo="1" type="text" name="password" class="form-control" placeholder="Contraseña" />
+                            <ul style="list-style-type: none" class="text-start mt-1 text-danger" data-para-el-codigo="1"></ul>
                         </div>
                     </div>
                     <div class="form-group mt-lg">
                         <label class="col-sm-3 control-label">Email</label>
                         <div class="col-sm-9">
-                            <input type="email" name="email" class="form-control" placeholder="Email" required />
+                            <input data-codigo="2" type="email" name="email" class="form-control" placeholder="Email" />
+                            <ul style="list-style-type: none" class="text-start mt-1 text-danger" data-para-el-codigo="2"></ul>
                         </div>
                     </div>
                     <div class="form-group mt-lg">
                         <label class="col-sm-3 control-label">Tlf</label>
                         <div class="col-sm-9">
-                            <input type="tel" name="tlf" class="form-control" min="9" max="9" placeholder="Tlf" required />
+                            <input data-codigo="3" type="tel" name="tlf" class="form-control" min="9" max="9" placeholder="Tlf" />
+                            <ul style="list-style-type: none" class="text-start mt-1 text-danger" data-para-el-codigo="3"></ul>
                         </div>
                     </div>
 
@@ -126,28 +131,33 @@
                     <h2 class="panel-title">Editar usuario</h2>
                 </header>
                 <div class="panel-body">
+                <p class="text-danger visor-de-error-general"></p>
                     <div class="form-group mt-lg">
                         <label class="col-sm-3 control-label">Usuario</label>
                         <div class="col-sm-9">
-                            <input type="text" name="usuario" class="form-control" placeholder="Nombre" required />
+                            <input data-codigo="0" type="text" name="usuario" class="form-control" placeholder="Nombre" />
+                            <ul style="list-style-type: none" class="text-start mt-1 text-danger" data-para-el-codigo="0"></ul>
                         </div>
                     </div>
                     <div class="form-group mt-lg">
                         <label class="col-sm-3 control-label">Contraseña</label>
                         <div class="col-sm-9">
-                            <input type="text" name="password" class="form-control" placeholder="Contraseña" required />
+                            <input data-codigo="1" type="text" name="password" class="form-control" placeholder="Contraseña" />
+                            <ul style="list-style-type: none" class="text-start mt-1 text-danger" data-para-el-codigo="1"></ul>
                         </div>
                     </div>
                     <div class="form-group mt-lg">
                         <label class="col-sm-3 control-label">Email</label>
                         <div class="col-sm-9">
-                            <input type="email" name="email" class="form-control" placeholder="Email" required />
+                            <input data-codigo="2" type="email" name="email" class="form-control" placeholder="Email" />
+                            <ul style="list-style-type: none" class="text-start mt-1 text-danger" data-para-el-codigo="2"></ul>
                         </div>
                     </div>
                     <div class="form-group mt-lg">
                         <label class="col-sm-3 control-label">Tlf</label>
                         <div class="col-sm-9">
-                            <input type="tel" name="tlf" class="form-control" min="9" max="9" placeholder="Tlf" required />
+                            <input data-codigo="3" type="tel" name="tlf" class="form-control" min="9" max="9" placeholder="Tlf" />
+                            <ul style="list-style-type: none" class="text-start mt-1 text-danger" data-para-el-codigo="3"></ul>
                         </div>
                     </div>
 

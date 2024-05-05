@@ -94,6 +94,9 @@
 <!-- Mi script para datatables -->
 <script src="views/js/datatable.js"></script>
 
+<!-- js con funciones generales -->
+<script src="views/js/myjs_general.js"></script>
+
 <!-- Cargo mi script, si existe, hecho exclusivamente para la página que se carga -->
 <?php if (file_exists("views/js/myjs_$modulo.js")): ?>
     <script src="views/js/myjs_<?= $modulo ?>.js"></script>

@@ -4,7 +4,7 @@
     border-top-left-radius: 0;
 }
 
-.formulario-registro-login h2 {
+.titulo {
     color: #e8a474;
 }
 
@@ -30,6 +30,11 @@
     border-bottom: 0; 
 }
 
+.bg-primary {
+    color: rgb(0, 0, 0) !important;
+    background: #fce2af  !important;
+}
+
 .bg-secondary {
     color: white !important;
     background: #78B49C  !important;
@@ -44,4 +49,25 @@
     background: transparent;
     border: 1px #78B49C solid   ;
     color: #78B49C !important;
+}
+
+.card-rol {
+    transition: background 1s ease, width 1s ease;
+    background: lightgray;
+    width: 50%;
+    cursor: pointer;
+}
+
+.card-rol:hover {
+    background: #fce2af;
+    width: 100%;
+}
+
+.fijar-card-rol {
+    background: #fad790;
+    width: 100%;
+}
+
+.icono-contador {
+    width: 6vw;
 }

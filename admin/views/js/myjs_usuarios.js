@@ -219,45 +219,79 @@ $(document).ready(function () {
       tlf: $("input[name=tlf]").val(),
     };
 
-    $("input[name=usuario]").val("");
-    $("input[name=password]").val("");
-    $("input[name=email]").val("");
-    $("input[name=tlf]").val("");
+    // Recojo el formulario en una variable
+    var formulario = this;
 
-    var formDataJSON = JSON.stringify(formData);
+    // console.log(formulario);
 
-    // console.log(formData);
+    // Función para validar el formulario. Se le pasa el formulario, los nombres de los campos y los nombres (inventados por mi) de las reglas que se quiera aplicar
+    var validacion = ValidarFormulario(
+      formulario,
+      ["usuario", "password", "email", "tlf"],
+      [
+        ["texto_y_numeros", "requerido"],
+        ["texto_y_numeros", "sin_espacios", "requerido"],
+        ["email"],
+        ["telefono"],
+      ]
+    );
 
-    // Enviar datos mediante AJAX
-    $.ajax({
-      url: "views/ajax/InsertNewUser.php",
-      contentType: "application/json; charset=utf-8",
-      type: "POST",
-      data: formDataJSON,
-      success: function (response) {
-        // alert(response.insert); // Mostrar mensaje de éxito
-        // Cierro el modal
-        $.magnificPopup.close();
-        // Función que "Actualiza" el datatable de usuarios
-        ActualizarTablaUsuarios(
-          "datatable_usuarios",
-          "ActualizarTablaUsuario.php"
-        );
-        Swal.fire({
-          title: "Éxito",
-          text: "Usuario añadido",
-          icon: "success",
-        });
-      },
-      error: function (error) {
-        Swal.fire({
-          title: "Error",
-          text: "No se pudo añadir el usuario",
-          icon: "error",
-        });
-        console.log("Error completo:", error);
-      },
-    });
+    // Función que imprime los errores del formulario si hay.
+    ImprimirErroresEnInputs(formulario, validacion);
+
+    if (validacion.estado) {
+      var formDataJSON = JSON.stringify(formData);
+
+      // console.log(formData);
+
+      // Enviar datos mediante AJAX
+      $.ajax({
+        url: "views/ajax/InsertNewUser.php",
+        contentType: "application/json; charset=utf-8",
+        type: "POST",
+        data: formDataJSON,
+        success: function (data) {
+          // console.log(data);
+
+          // Quito cualquier emnsaje de error que pueda haber
+          $(formulario).find("p.visor-de-error-general").html("");
+
+          // Si el estado es true, y por lo tanto no hay error...
+          if (data.respuesta.estado) {
+            // Vacío los inputs
+            $("input[name=usuario]").val("");
+            $("input[name=password]").val("");
+            $("input[name=email]").val("");
+            $("input[name=tlf]").val("");
+            // Cierro el modal
+            $.magnificPopup.close();
+            // Función que "Actualiza" el datatable de usuarios
+            ActualizarTablaUsuarios(
+              "datatable_usuarios",
+              "ActualizarTablaUsuario.php"
+            );
+            Swal.fire({
+              title: "Éxito",
+              text: "Usuario añadido",
+              icon: "success",
+            });
+          } else {
+            // Se imprime el error.
+            $(formulario)
+              .find("p.visor-de-error-general")
+              .html(data.respuesta.error);
+          }
+        },
+        error: function (error) {
+          Swal.fire({
+            title: "Error",
+            text: "No se pudo añadir el usuario",
+            icon: "error",
+          });
+          console.log("Error completo:", error);
+        },
+      });
+    }
   });
 });
 
@@ -542,39 +576,74 @@ $(document).ready(function () {
       tlf: $("input[name=tlf]").val(),
     };
 
-    var formDataJSON = JSON.stringify(formData);
+    // Recojo el formulario en una variable
+    var formulario = this;
 
-    // console.log(formData);
+    // console.log(formulario);
 
-    // Enviar datos mediante AJAX
-    $.ajax({
-      url: "views/ajax/UpdateUser.php",
-      contentType: "application/json; charset=utf-8",
-      type: "POST",
-      data: formDataJSON,
-      success: function (response) {
-        // Cierro el modal
-        $.magnificPopup.close();
-        // Función que "Actualiza" el datatable de usuarios
-        ActualizarTablaUsuarios(
-          "datatable_usuarios",
-          "ActualizarTablaUsuario.php"
-        );
-        Swal.fire({
-          title: "Éxito",
-          text: "Usuario editado",
-          icon: "success",
-        });
-      },
-      error: function (error) {
-        Swal.fire({
-          title: "Error",
-          text: "No se pudo editar el usuario",
-          icon: "error",
-        });
-        console.log("Error completo:", error);
-      },
-    });
+    // Función para validar el formulario. Se le pasa el formulario, los nombres de los campos y los nombres (inventados por mi) de las reglas que se quiera aplicar
+    var validacion = ValidarFormulario(
+      formulario,
+      ["usuario", "password", "email", "tlf"],
+      [
+        ["texto_y_numeros", "requerido"],
+        ["texto_y_numeros", "sin_espacios", "requerido"],
+        ["email"],
+        ["telefono"],
+      ]
+    );
+
+    // Función que imprime los errores del formulario si hay.
+    ImprimirErroresEnInputs(formulario, validacion);
+
+    if (validacion.estado) {
+      var formDataJSON = JSON.stringify(formData);
+
+      // console.log(formData);
+
+      // Enviar datos mediante AJAX
+      $.ajax({
+        url: "views/ajax/UpdateUser.php",
+        contentType: "application/json; charset=utf-8",
+        type: "POST",
+        data: formDataJSON,
+        success: function (data) {
+          // console.log(data);
+
+          // Quito cualquier emnsaje de error que pueda haber
+          $(formulario).find("p.visor-de-error-general").html("");
+
+          // Si el estado es true, y por lo tanto no hay error...
+          if (data.respuesta.estado) {
+            // Cierro el modal
+            $.magnificPopup.close();
+            // Función que "Actualiza" el datatable de usuarios
+            ActualizarTablaUsuarios(
+              "datatable_usuarios",
+              "ActualizarTablaUsuario.php"
+            );
+            Swal.fire({
+              title: "Éxito",
+              text: "Usuario editado",
+              icon: "success",
+            });
+          } else {
+            // Se imprime el error.
+            $(formulario)
+              .find("p.visor-de-error-general")
+              .html(data.respuesta.error);
+          }
+        },
+        error: function (error) {
+          Swal.fire({
+            title: "Error",
+            text: "No se pudo editar el usuario",
+            icon: "error",
+          });
+          console.log("Error completo:", error);
+        },
+      });
+    }
   });
 });
 

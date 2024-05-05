@@ -5,79 +5,74 @@ class UsuarioController
 
     private $tabla = 'usuarios';
 
-    public function ctrLogin()
+    public function ctrLogin($credenciales)
     {
 
-        if (isset($_POST['login'])) {
+        if (empty($credenciales['usuario'])) {
 
-            if (empty($_POST['usuario'])) {
-
-                return '<script> Swal.fire({
-                        title: "Error",
-                        text: "Campo nombre vacío",
-                        icon: "error"
-                      }); </script>';
-            }
-
-            if (empty($_POST['password'])) {
-
-                return '<script> Swal.fire({
-                        title: "Error",
-                        text: "Campo password vacío",
-                        icon: "error"
-                      }); </script>';
-            }
-
-            if (!validar_expresion('[a-zA-Z0-9Ññ ]', $_POST['usuario'])) {
-
-                return '<script> Swal.fire({
-                        title: "Error",
-                        text: "Nombre inválido",
-                        icon: "error"
-                      }); </script>';
-            }
-
-            if (!validar_expresion('[a-zA-Z0-9]', $_POST['password'])) {
-
-                return '<script> Swal.fire({
-                        title: "Error",
-                        text: "Contraseña inválida",
-                        icon: "error"
-                      }); </script>';
-            }
-
-            $where = array(
-                "usuario" => $_POST['usuario'],
-                "password" => $_POST['password']
-            );
-
-            // var_dump($where);
-
-            $usuario = new UsuarioModel();
-
-            $respuesta = $usuario->mdlGetWhere($where);
-
-            // var_dump($respuesta);
-            // exit();  
-
-            if (count($respuesta) != 1) {
-
-                return '<script> Swal.fire({
-                        title: "Error",
-                        text: "El usuario no existe",
-                        icon: "warning"
-                      }); </script>';
-            }
-
-            $_SESSION['usuario']['id'] = $respuesta[0]['id'];
-            $_SESSION['usuario']['nombre'] = $respuesta[0]['nombre'];
-            $_SESSION['usuario']['usuario'] = $respuesta[0]['usuario'];
-            $_SESSION['usuario']['tipo'] = 'usuario';
-
-            Go('inicio');
-
-            return;
+            return [
+                'estado' => false,
+                'error' => 'El usuario es requerido',
+            ];
         }
+
+        if (empty($credenciales['password'])) {
+
+            return [
+                'estado' => false,
+                'error' => 'La password es requerida',
+            ];
+        }
+
+        if (!validar_expresion('[a-zA-Z0-9Ññ ]', $credenciales['usuario'])) {
+
+            return [
+                'estado' => false,
+                'error' => 'El usuario solo admite letras y números',
+            ];
+        }
+
+        if (!validar_expresion('[a-zA-Z0-9]', $credenciales['password'])) {
+
+            return [
+                'estado' => false,
+                'error' => 'La password solo admite letras y números',
+            ];
+        }
+
+        $where = array(
+            "usuario" => $credenciales['usuario'],
+            "password" => $credenciales['password']
+        );
+
+        // var_dump($where);
+
+        $usuario = new UsuarioModel();
+
+        $respuesta = $usuario->mdlGetWhere($where);
+
+        // var_dump($respuesta);
+        // exit();  
+
+        if (count($respuesta) != 1) {
+
+            return [
+                'estado' => false,
+                'error' => 'No hay usuarios con esas credenciales',
+            ];
+        }
+
+        $_SESSION['usuario']['id'] = $respuesta[0]['id'];
+        $_SESSION['usuario']['nombre'] = $respuesta[0]['nombre'];
+        $_SESSION['usuario']['usuario'] = $respuesta[0]['usuario'];
+        $_SESSION['usuario']['tipo'] = 'usuario';
+
+
+        return [
+            'estado' => true,
+            'error' => '',
+        ];
+
     }
 
     public function ctrRegistrarse()
