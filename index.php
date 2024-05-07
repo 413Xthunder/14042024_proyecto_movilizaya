@@ -20,11 +20,15 @@ include_once 'controllers/ErrorController.php';
     // MODELOS
     include_once 'models/UsuarioModel.php';
     include_once 'models/PaginacionModel.php';
+    include_once 'models/VehiculoModel.php';
+    include_once 'models/EspecificacionModel.php';
 
     // CONTROLADORES
     include_once 'controllers/UsuarioController.php';
     include_once 'controllers/PaginacionController.php';
     include_once 'controllers/ArchivoController.php';
+    include_once 'controllers/VehiculoController.php';
+    include_once 'controllers/EspecificacionController.php';
 
     $template = new TemplateController;
     return $template->ctrGoTemplate();

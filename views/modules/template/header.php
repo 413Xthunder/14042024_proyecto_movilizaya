@@ -66,6 +66,18 @@
 
                                         <?php if (isset($_SESSION['rol']) || isset($_POST['rol'])) : ?>
 
+                                            <?php $rol = (isset($_SESSION['rol'])) ? $_SESSION['rol'] : $_POST['rol']; ?>
+
+                                            <?php if ($rol == "conductor") : ?>
+
+                                                <li class="nav-item"> <a class="nav-link nav-bar-item px-0" href="#registrar-vehiculo" title="registrar-vehiculo">Registrar vehículo</a></li>
+
+                                            <?php elseif ($rol == "cliente") : ?>
+
+
+
+                                            <?php endif ?>
+
                                             <li class="nav-item"> <a class="nav-link nav-bar-item px-0" href="cambiar-rol">Cambiar rol</a></li>
 
                                         <?php endif ?>

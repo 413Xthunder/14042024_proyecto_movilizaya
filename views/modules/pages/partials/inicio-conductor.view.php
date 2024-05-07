@@ -21,10 +21,10 @@
 
     </section>
 
-    <section class="mb-9 mb-lg-10 mb-xxl-11 text-center text-lg-start mt-9">
+    <section class="mb-9 mb-lg-10 mb-xxl-11 text-center text-lg-start mt-9" id="registrar-vehiculo">
 
 
-        <form class="p-5 formulario-registro-login" action="#" method="post">
+        <form class="p-5 formulario-registro-login" action="#" method="post" enctype="multipart/form-data">
 
             <div class="mb-3">
                 <h2 class="titulo">Registra tu vehículo</h2>
@@ -79,6 +79,16 @@
                 <button id="registrarvehiculo-boton-file" type="button" class="btn bg-outline-secondary" onclick="$('#registrarvehiculo-file').click()">¡Selecciona una foto de tu vehículo!</button>
                 <div class="mt-3" data-visor-preview="0"></div>
                 <ul style="list-style-type: none" class="text-start mt-1 text-danger" data-para-el-codigo="5"></ul>
+            </div>
+
+            <div class="mb-3 row justify-content-center">
+                <label for="fecha_matriculacion" class="form-label">¡Ponle alguna etiqueta a tu vehículo!</label>
+                <?php foreach ($especificacion as $EspData) : ?>
+
+                    <input value="<?= $EspData->id ?>" name="especificaciones[]" type="checkbox" class="btn-check" id="btn-check-<?= $EspData->id ?>" autocomplete="off">
+                    <label class="btn btn-secondary col-3 mx-1" for="btn-check-<?= $EspData->id ?>"><?= $EspData->especificacion ?></label>
+
+                <?php endforeach ?>
             </div>
 
             <div class="mb-3">

@@ -63,6 +63,17 @@
   color: #78b49c !important;
 }
 
+.btn-secondary {
+  background: transparent !important;
+  border: 1px #78b49c solid !important;
+  color: #78b49c !important;
+}
+
+.btn-check:checked + .btn, :not(.btn-check) + .btn:active, .btn:first-child:active, .btn.active, .btn.show {
+  color: white !important;
+  background: #78b49c !important;
+}
+
 .card-rol {
   transition: background 1s ease, width 1s ease;
   background: lightgray;

@@ -304,7 +304,9 @@ function ValidarFormulario(formulario, inputs_names, ids_expresiones) {
       if (id == "texto") {
         if (
           formulario[inputs_names[i]].value != "" &&
-          !/^[a-zA-ZáéíóúÁÈÌÒÙ ]*$/.test(formulario[inputs_names[i]].value)
+          !/^[a-zA-ZáéíóúÁÈÌÒÙñÑ.,;-¿?¡! ]*$/.test(
+            formulario[inputs_names[i]].value
+          )
         ) {
           validacion.estado = false;
           validacion.errores[codigo].push(
@@ -342,7 +344,9 @@ function ValidarFormulario(formulario, inputs_names, ids_expresiones) {
       if (id == "texto_y_numeros") {
         if (
           formulario[inputs_names[i]].value != "" &&
-          !/^[a-zA-Z0-9áéíóúÁÈÌÒÙ ]*$/.test(formulario[inputs_names[i]].value)
+          !/^[a-zA-Z0-9áéíóúÁÈÌÒÙñÑ.,;-¿?¡! ]*$/.test(
+            formulario[inputs_names[i]].value
+          )
         ) {
           validacion.estado = false;
           validacion.errores[codigo].push(
@@ -406,7 +410,7 @@ function ValidarFormulario(formulario, inputs_names, ids_expresiones) {
       if (id == "imagen") {
         if (
           formulario[inputs_names[i]].value != "" &&
-          formulario[inputs_names[i]].files[0].type.slice(0, 4) != "image"
+          formulario[inputs_names[i]].files[0].type.slice(0, 5) != "image"
         ) {
           validacion.estado = false;
           validacion.errores[codigo].push(
@@ -542,84 +546,98 @@ $(document).ready(function () {
 
     ImprimirErroresEnInputs(formulario, validacion);
 
-    console.log(validacion);
+    // console.log(especificaciones);
 
     if (validacion.estado) {
       //   Recojo los datos del formulario
-      var formData = formulario.fecha_ultima_revision.disabled
-        ? {
-            matricula: formulario.matricula.value,
-            tipo: formulario.tipo.value,
-            descripcion: formulario.descripcion.value,
-            fecha_matriculacion: formulario.fecha_matriculacion.value,
-            imagen: formulario.imagen.files[0],
+      var formData = new FormData();
+
+      formData.append("matricula", formulario.matricula.value);
+      formData.append("tipo", formulario.tipo.value);
+      formData.append("descripcion", formulario.descripcion.value);
+      formData.append(
+        "fecha_matriculacion",
+        formulario.fecha_matriculacion.value
+      );
+      formData.append("imagen", formulario.imagen.files[0]);
+
+      if (!formulario.fecha_ultima_revision.disabled) {
+        formData.append(
+          "fecha_ultima_revision",
+          formulario.fecha_ultima_revision.value
+        );
+      }
+
+      // Cojo los valores (ids) de las especificaciones seleccionadas
+      var especificaciones = $(formulario)
+        .find("input[name='especificaciones[]']")
+        .map((index, elemento) => {
+          // El index por algún motivo es importante (No quitar)
+          if (elemento.checked) {
+            return elemento.value;
           }
-        : {
-            matricula: formulario.matricula.value,
-            tipo: formulario.tipo.value,
-            descripcion: formulario.descripcion.value,
-            fecha_ultima_revision: formulario.fecha_ultima_revision.value,
-            fecha_matriculacion: formulario.fecha_matriculacion.value,
-            imagen: formulario.imagen.files[0],
-          };
+        })
+        .get(); // get() pasa de un objeto JQuery a un array de JS puro
 
-      console.log(formData.imagen.type);
-
-      //   Paso los datos a cadena
-      var formDataJSON = JSON.stringify(formData);
+      formData.append("especificaciones", especificaciones);
 
       //   Petición para registrase
-      // $.ajax({
-      //   url: "views/ajax/Loguarse.php",
-      //   contentType: "application/json; charset=utf-8",
-      //   type: "POST",
-      //   data: formDataJSON,
-      //   success: function (data) {
-      //     // console.log(data);
+      $.ajax({
+        url: "views/ajax/RegistrarVehiculo.php",
+        contentType: false,
+        processData: false,
+        type: "POST",
+        data: formData,
+        success: function (data) {
+          console.log(data);
 
-      //     // Quito cualquier emnsaje de error que pueda haber
-      //     $(formulario).find("p.visor-de-error-general").html("");
+          // Quito cualquier emnsaje de error que pueda haber
+          $(formulario).find("p.visor-de-error-general").html("");
 
-      //     // Si el estado es true, y por lo tanto no hay error...
-      //     if (data.respuesta.estado) {
-      //       var html_boton_modal_selector_de_rol = `
-      //       <button type="button" class="border-0 bg-transparent col-6 d-block m-auto" data-bs-toggle="modal" data-bs-target="#SelecciónRolUsuario">
-      //           <div class="card border border-dark text-center card-rol" style="width:100%">
-      //               <img style="width:8vw; padding-top: 20px" src="https://cdn-icons-png.flaticon.com/256/6101/6101519.png" class="card-img-top m-auto" alt="...">
-      //               <div class="card-body">
-      //                   <h3 class="titulo p-2">Elegir rol</h3>
-      //               </div>
-      //           </div>
-      //       </button>
-      //     `;
+          // Si el estado es true, y por lo tanto no hay error...
+          if (data.respuesta.estado) {
+            $(formulario).find(":input").val("");
+            $(formulario).find(":input").checked = false;
 
-      //       // Cambio el formulario por un botón que habrirá el modal, ya que en este punto el usuario estará logueado
-      //       $("#registro-login").html(html_boton_modal_selector_de_rol);
+            // Se vacía el visor de previsualización de imagen
+            $(formulario).find("div[data-visor-preview='0']").html("");
 
-      //       $("#navbar-list").html(
-      //         '<li class="nav-item"> <a class="nav-link nav-bar-item px-0" href="cerrar-sesion">Cerrar sesión</a></li>'
-      //       );
+            //  Se cambia el texto y fondo del botón de subir una imagen
+            $("#registrarvehiculo-boton-file").html(
+              "¡Selecciona una foto de tu vehiculo!"
+            );
+            $("#registrarvehiculo-boton-file")
+              .removeClass("bg-secondary")
+              .addClass("bg-outline-secondary");
 
-      //       // Se muestra el modal de selección de rol
-      //       $("#SelecciónRolUsuario").modal("show");
-      //     }
-      //     // Si es false...
-      //     else {
-      //       // Se imprime el error.
-      //       $(formulario)
-      //         .find("p.visor-de-error-general")
-      //         .html(data.respuesta.error);
-      //     }
-      //   },
-      //   error: function (error) {
-      //     Swal.fire({
-      //       title: "Error",
-      //       text: "No se pudo iniciar sesión",
-      //       icon: "error",
-      //     });
-      //     console.log("Error al obtener datos", error);
-      //   },
-      // });
+              // Se quitan las especificaciones marcadas
+            especificaciones.forEach((especificacion) => {
+              $("#btn-check-" + especificacion).prop("checked", false);
+            });
+
+            Swal.fire({
+              title: "Éxito",
+              text: "Tu vehículo se ha registrado",
+              icon: "success",
+            });
+          }
+          // Si es false...
+          else {
+            // Se imprime el error.
+            $(formulario)
+              .find("p.visor-de-error-general")
+              .html(data.respuesta.error);
+          }
+        },
+        error: function (error) {
+          Swal.fire({
+            title: "Error",
+            text: "No se pudo iniciar sesión",
+            icon: "error",
+          });
+          console.log("Error al obtener datos", error);
+        },
+      });
     }
   });
 });

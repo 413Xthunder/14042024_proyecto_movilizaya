@@ -1,6 +1,6 @@
 <?php
 
-    class Archivo {
+    class ArchivoController {
 
        public $file;
 
@@ -68,7 +68,7 @@
 
                 $ruta_temporal = $this->file['tmp_name'];
 
-                $ruta_destino = str_singularizar($ruta, '/', '') . "/" . $nombre_fichero;
+                $ruta_destino = $ruta . "/" . $nombre_fichero;
 
                 if (move_uploaded_file($ruta_temporal, $ruta_destino)) {
 
