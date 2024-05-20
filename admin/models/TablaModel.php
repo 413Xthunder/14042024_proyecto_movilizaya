@@ -338,11 +338,13 @@
 
         public function mdlLAppend($tabla_ajena, $campos_ajenos, $objeto_actual, $clave_ajena = null) {
         
+
             $tabla_ajena = explode('->', $tabla_ajena);
 
             // dc($clave_ajena);
             // dc($objeto_actual);
             // dc($tabla_ajena);
+
         
             if (!$clave_ajena) {
 

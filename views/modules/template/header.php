@@ -54,7 +54,7 @@
 
                         <a class="navbar-brand me-lg-auto cursor-pointer" href="#page-top">
 
-                            <img class="w-50 w-sl-100 img-fluid" src="views/img/Logo.png" alt="" />
+                            <img class="w-50 w-sl-100 img-fluid" src="views/img/Logo_black.png" alt="" />
                         </a>
                         <button class="navbar-toggler border-0 pe-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
 
@@ -70,24 +70,33 @@
 
                                             <?php if ($rol == "conductor") : ?>
 
-                                                <li class="nav-item"> <a class="nav-link nav-bar-item px-0" href="#registrar-vehiculo" title="registrar-vehiculo">Registrar vehículo</a></li>
+                                                <li class="nav-item"> <a class="nav-link nav-bar-item px-0" href="#tus-vehiculo" title="tus vehiculo">Mis vehículo</a></li>
+                                                <li class="nav-item"> <a class="nav-link nav-bar-item px-0" href="cambiar-rol">Cambiar a cliente</a></li>
+
 
                                             <?php elseif ($rol == "cliente") : ?>
 
+                                                <li class="nav-item"> <a class="nav-link nav-bar-item px-0" href="cambiar-rol">Cambiar a conductor</a></li>
 
 
                                             <?php endif ?>
 
-                                            <li class="nav-item"> <a class="nav-link nav-bar-item px-0" href="cambiar-rol">Cambiar rol</a></li>
+                                        <?php else : ?>
+
+                                            <li class="nav-item"> <a class="nav-link nav-bar-item px-0" href="#conecta-con-otros" title="conecta-con-otros">Conecta con otros</a></li>
+                                            <li class="nav-item"> <a class="nav-link nav-bar-item px-0" href="#sobre-nosotros" title="sobre-nosotros">Sobre nosotros</a></li>
+                                            <li class="nav-item"> <a class="nav-link nav-bar-item px-0" onclick="$('#SelecciónRolUsuario').modal('show')" title="registro-login">Seleccionar rol</a></li>
 
                                         <?php endif ?>
 
                                         <li class="nav-item"> <a class="nav-link nav-bar-item px-0" href="cerrar-sesion">Cerrar sesión</a></li>
+                                        <li class="nav-item"> <a class="nav-link nav-bar-item px-0" href="#page-top"><span style="color:#e8a474;"><?= $_SESSION['usuario_nombre'] ?></span></a></li>
 
                                     <?php else : ?>
 
-                                        <li class="nav-item"> <a class="nav-link nav-bar-item px-0" href="#registro-login" title="registro-login">Registro/Login</a></li>
-                                        <li class="nav-item"> <a class="nav-link nav-bar-item px-0" href="#sobre-nosotros" title="registro-login">Sobre nosotros</a></li>
+                                        <li class="nav-item"> <a class="nav-link nav-bar-item px-0" href="#conecta-con-otros" title="conecta-con-otros">Conecta con otros</a></li>
+                                        <li class="nav-item"> <a class="nav-link nav-bar-item px-0" href="#sobre-nosotros" title="sobre-nosotros">Sobre nosotros</a></li>
+                                        <li class="nav-item"> <a class="nav-link nav-bar-item px-0" onclick="$('#Registro-Logueo').modal('show')" title="registro-login">Registro/Login</a></li>
 
                                     <?php endif ?>
 

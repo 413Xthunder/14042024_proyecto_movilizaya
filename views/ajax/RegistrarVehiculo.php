@@ -56,6 +56,7 @@ if (isset($_POST['fecha_ultima_revision']) && (($tipo == "Turismo" && strtotime(
 
         $archivo = new ArchivoController('imagen');
         $nombre_archivo = uniqid() . "_" . $archivo->getNombreOriginal();
+        $respuesta['requeridos']['nombre_archivo'] = $nombre_archivo;
 
         $mover_archivo = $archivo->mover('../img/vehiculos', $nombre_archivo, true);
 
@@ -76,19 +77,20 @@ if (isset($_POST['fecha_ultima_revision']) && (($tipo == "Turismo" && strtotime(
 
             $insert_vehicle = $vehiculos->ctrInsert($value);
 
+
             if ($insert_vehicle === false) {
                 $respuesta['estado'] = false;
                 $respuesta['error'] = "No se ha podido insertar el vehículo";
             }
             else {
 
+                $respuesta['requeridos']['last_insert_vehiculo_id'] = $insert_vehicle;
+
                 $especificacion = new EspecificacionController();
 
                 foreach ($especificaciones as $EspData) {
 
-                    $sql = "
-                        INSERT INTO especificaciones_vehiculos VALUES ($EspData,$insert_vehicle)
-                    ";
+                    $sql = "INSERT INTO especificaciones_vehiculos VALUES ('$EspData','$insert_vehicle')";
 
                     $insert = $especificacion->ctrRaw($sql);
 

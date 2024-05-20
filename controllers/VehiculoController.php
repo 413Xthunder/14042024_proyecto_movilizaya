@@ -55,4 +55,9 @@ class VehiculoController
         return $respuesta;
     }
 
+    public function ctrSelect($select,$campos, $where = null)
+    {
+        $respuesta = (new VehiculoModel)->mdlSelect($select,$campos, $where);
+        return $respuesta;
+    }
 }

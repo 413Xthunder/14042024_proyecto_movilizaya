@@ -254,4 +254,5 @@ class UsuarioController
         $respuesta = (new UsuarioModel)->mdlRaw($sql);
         return $respuesta;
     }
+    
 }

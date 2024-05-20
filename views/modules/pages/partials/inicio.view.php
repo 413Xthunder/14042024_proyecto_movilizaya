@@ -1,7 +1,7 @@
 <div class="container" data-bs-target="#navbar-top" data-bs-spy="scroll" tabindex="0">
 
     <!-- Carrousel -->
-    <section class="mb-9 mb-lg-10 mb-xxl-11 text-center text-lg-start mt-9">
+    <!-- <section class="mb-9 mb-lg-10 mb-xxl-11 text-center text-lg-start mt-9">
 
         <div id="carouselExampleAutoplaying" class="carousel slide" data-bs-ride="carousel">
             <div class="carousel-inner">
@@ -17,72 +17,79 @@
             </div>
         </div>
 
-    </section>
+    </section> -->
 
-    <!-- Registro / Login -->
-    <section id="registro-login" class="mb-9 mb-lg-10 mb-xxl-11 text-center text-lg-start mt-9">
+    <section class="mb-9 mb-lg-10 mb-xxl-11" id="conecta-con-otros">
+        <div class="row mb-6 mb-lg-7 mb-xl-10 pt-6">
+            <h3 class="mb-3 fs-8 fs-md-7 fs-xxl-6 text-success fw-bold text-center text-lg-start text-capitalize">Conecta con otros</h3>
+            <h1 class="fs-5 fs-md-3 fs-xxl-2 text-secondary text-capitalize mb-7 mb-lg-7 text-center text-lg-start">
+                No más escusas, <span class="fw-bold">movilízate ya</span>
+            </h1>
 
-        <?php if (isset($_SESSION['usuario_id'])) : ?>
-
-            <!-- Button trigger modal -->
-            <button type="button" class="border-0 bg-transparent col-6 d-block m-auto" data-bs-toggle="modal" data-bs-target="#SelecciónRolUsuario">
-                <div class="card border border-dark text-center card-rol" style="width:100%">
-                    <img style="width:8vw; padding-top: 20px" src="views/img/gato_amarillo_seleccion_de_rol.png" class="card-img-top m-auto" alt="...">
-                    <div class="card-body">
-                        <h3 class="titulo p-2">Elegir rol</h3>
+            <div class="col-12 col-lg-4 mb-5 mb-lg-0 px-lg-2 px-xxl-3">
+                <div class="blog-card">
+                    <div class="blog-card-top" style="background-image: url('views/img/cards/card_1.jpg')">
+                        <div class="inner-div">
+                            <p class="fw-semi-bold mb-0">Contrata un transporte</p>
+                        </div>
+                    </div>
+                    <div class="d-flex flex-column justify-content-between h-100">
+                        <div class="px-3 px-xl-x1 pt-2">
+                            <h2 class="text-success fw-semi-bold text-capitalize mb-lg-4 fs-8 fs-md-11 fs-xxl-7">No te quedes tirado</h2>
+                        </div>
+                        <div class="px-3 px-xl-x1 pb-2 pt-1">
+                            <p class="text-cardText fs-10 fs-md-9 fs-xl-8 fw-light lh-xl mb-2 line-clamp-2">
+                                Contrata un transporte para toda tu semana y olvidate de los problemas de transporte.
+                            </p>
+                        </div>
                     </div>
                 </div>
-            </button>
-
-        <?php else : ?>
-
-            <div class="col-2 pestaña-formulario-registro-login p-1 d-flex justify-content-around">
-                <button onclick="MostrarFormulario(0)" id="btn_pestaña_0" class="btn rounded-0 bg-secondary">No tengo una cuenta</button>
-                <button onclick="MostrarFormulario(1)" id="btn_pestaña_1" class="btn rounded-0 bg-outline-secondary">¡Ya tengo una cuenta!</button>
             </div>
 
-            <form class="p-5 formulario-registro-login" id="formularios_registro_y_login" action="#" method="post">
-
-                <div class="mb-3">
-                    <h2 class="titulo">¡Registrate ya!</h2>
+            <div class="col-12 col-lg-4 mb-5 mb-lg-0 px-lg-2 px-xxl-3">
+                <div class="blog-card">
+                    <div class="blog-card-top" style="background-image: url('views/img/cards/card_2.png')">
+                        <div class="inner-div">
+                            <p class="fw-semi-bold mb-0">Transporte facil y económico</p>
+                        </div>
+                    </div>
+                    <div class="d-flex flex-column justify-content-between h-100">
+                        <div class="px-3 px-xl-x1 pt-2">
+                            <h2 class="text-success fw-semi-bold text-capitalize mb-lg-4 fs-8 fs-md-11 fs-xxl-7">Variedad de precios</h2>
+                        </div>
+                        <div class="px-3 px-xl-x1 pb-2 pt-1">
+                            <p class="text-cardText fs-10 fs-md-9 fs-xl-8 fw-light lh-xl mb-2 line-clamp-2">
+                                Elige entre una variedad de usuario y precios con tan solo un click.
+                            </p>
+                        </div>
+                    </div>
                 </div>
-                <p class="text-danger visor-de-error-general"></p>
+            </div>
 
-
-                <div class="mb-3">
-                    <label for="usuario" class="form-label">Usuario</label>
-                    <input data-codigo="0" type="text" class="form-control" name="usuario" id="usuario">
-                    <ul style="list-style-type: none" class="text-start mt-1 text-danger" data-para-el-codigo="0"></ul>
+            <div class="col-12 col-lg-4 mb-5 mb-lg-0 px-lg-2 px-xxl-3">
+                <div class="blog-card">
+                    <div class="blog-card-top" style="background-image: url('views/img/cards/card_3.jpg')">
+                        <div class="inner-div">
+                            <p class="fw-semi-bold mb-0">Comprometido con la educación</p>
+                        </div>
+                    </div>
+                    <div class="d-flex flex-column justify-content-between h-100">
+                        <div class="px-3 px-xl-x1 pt-2">
+                            <h2 class="text-success fw-semi-bold text-capitalize mb-lg-4 fs-8 fs-md-11 fs-xxl-7">Ventajas exclusivas para estudiantes</h2>
+                        </div>
+                        <div class="px-3 px-xl-x1 pb-2 pt-1">
+                            <p class="text-cardText fs-10 fs-md-9 fs-xl-8 fw-light lh-xl mb-2 line-clamp-2">
+                                No te quedes sin asistir a tus clases, ¡Ahora está en tus manos!
+                            </p>
+                        </div>
+                    </div>
                 </div>
+            </div>
 
-                <div class="mb-3">
-                    <label for="password" class="form-label">Password</label>
-                    <input data-codigo="1" type="password" class="form-control" name="password" id="password" autocomplete="current-password">
-                    <ul style="list-style-type: none" class="text-start mt-1 text-danger" data-para-el-codigo="1"></ul>
-                </div>
-
-                <div class="mb-3">
-                    <label for="email" class="form-label">Email</label>
-                    <input data-codigo="2" type="text" class="form-control" name="email" id="email" autocomplete="username">
-                    <ul style="list-style-type: none" class="text-start mt-1 text-danger" data-para-el-codigo="2"></ul>
-                </div>
-
-                <div class="mb-3">
-                    <label for="tlf" class="form-label">Teléfono</label>
-                    <input data-codigo="3" type="text" class="form-control" name="tlf" id="tlf">
-                    <ul style="list-style-type: none" class="text-start mt-1 text-danger" data-para-el-codigo="3"></ul>
-                </div>
-
-                <div class="mb-3">
-
-                    <button type="button" id="btn-registrase" class="btn bg-secondary">Registrarse</button>
-
-                </div>
-
-            </form>
-
-        <?php endif ?>
-
+        </div>
+        <div class="d-flex justify-content-center">
+            <button class="btn btn-gradient fs-8 d-inline-flex" id="btn-entrar" onclick="$('<?= (isset($_SESSION['usuario_id']))? '#SelecciónRolUsuario' : '#Registro-Logueo' ?>').modal('show')"><span>Comenzar a usar</span><span class="uil uil-arrow-right"></span></button>
+        </div>
     </section>
 
     <!-- Sobre nosotros -->
@@ -199,12 +206,13 @@
 
     </section>
 
+    <!-- Sección de contadores -->
     <section class="mb-9 mb-lg-10 mb-xxl-11">
         <div class="row g-4">
             <div class="col-12 col-lg-4 text-center"><img class="mb-3 icono-contador" src="views/img/Icon_contador_1.png" alt="" />
                 <h1 class="text-secondary fs-4 fs-lg-3 fs-xl-2 counter-delivared" data-countup='{"endValue":9124201,"autoIncreasing":true}' style="font-variant-numeric: lining-nums proportional-nums;">0</h1>
                 <p class="text-success fs-7 fs-xl-6 fw-bold mb-0">
-                Transportes <br class="d-none d-xl-block d-xxl-none" /> realizados</p>
+                    Transportes <br class="d-none d-xl-block d-xxl-none" /> realizados</p>
             </div>
             <div class="col-12 col-lg-4 text-center"><img class="mb-3 icono-contador" src="views/img/Icon_contador_2.png" alt="" />
                 <h1 class="text-secondary fs-4 fs-lg-3 fs-xl-2" data-countup='{"endValue":36487}' style="font-variant-numeric: lining-nums proportional-nums;"> 0</h1>
@@ -219,10 +227,89 @@
         </div>
     </section>
 
+
 </div>
 
 
-<!-- Modal -->
+<!-- Modal registrarse/loguearse -->
+<div class="modal fade" id="Registro-Logueo" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content rounded-4 p-5">
+
+            <section id="registro-login" class="mb-9 mb-lg-10 mb-xxl-11 text-center text-lg-start mt-9">
+
+                <?php if (isset($_SESSION['usuario_id'])) : ?>
+
+                    <!-- Button trigger modal -->
+                    <button type="button" class="border-0 bg-transparent col-6 d-block m-auto" data-bs-toggle="modal" data-bs-target="#SelecciónRolUsuario">
+                        <div class="card border border-dark text-center card-rol" style="width:100%">
+                            <img style="width:8vw; padding-top: 20px" src="views/img/gato_amarillo_seleccion_de_rol.png" class="card-img-top m-auto" alt="...">
+                            <div class="card-body">
+                                <h3 class="titulo p-2">Elegir rol</h3>
+                            </div>
+                        </div>
+                    </button>
+
+                <?php else : ?>
+
+                    <div class="col-2 pestaña-formulario-registro-login p-1 d-flex justify-content-around">
+                        <button onclick="MostrarFormulario(0)" id="btn_pestaña_0" class="btn rounded-0 bg-secondary">No tengo una cuenta</button>
+                        <button onclick="MostrarFormulario(1)" id="btn_pestaña_1" class="btn rounded-0 bg-outline-secondary">¡Ya tengo una cuenta!</button>
+                    </div>
+
+                    <form class="p-5 formulario-registro-login" id="formularios_registro_y_login" action="#" method="post">
+
+                        <div class="mb-3">
+                            <h2 class="titulo">¡Registrate ya!</h2>
+                        </div>
+                        <p class="text-danger visor-de-error-general"></p>
+
+
+                        <div class="mb-3">
+                            <label for="usuario" class="form-label">Usuario</label>
+                            <input data-codigo="0" type="text" class="form-control" name="usuario" id="usuario">
+                            <ul style="list-style-type: none" class="text-start mt-1 text-danger" data-para-el-codigo="0"></ul>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="password" class="form-label">Password</label>
+                            <input data-codigo="1" type="password" class="form-control" name="password" id="password" autocomplete="current-password">
+                            <ul style="list-style-type: none" class="text-start mt-1 text-danger" data-para-el-codigo="1"></ul>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="email" class="form-label">Email</label>
+                            <input data-codigo="2" type="text" class="form-control" name="email" id="email" autocomplete="username">
+                            <ul style="list-style-type: none" class="text-start mt-1 text-danger" data-para-el-codigo="2"></ul>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="tlf" class="form-label">Teléfono</label>
+                            <input data-codigo="3" type="text" class="form-control" name="tlf" id="tlf">
+                            <ul style="list-style-type: none" class="text-start mt-1 text-danger" data-para-el-codigo="3"></ul>
+                        </div>
+
+                        <div class="mb-3">
+
+                            <button type="button" id="btn-registrase" class="btn bg-secondary">Registrarse</button>
+                            <button type="button" class="btn bg-secondary" data-bs-dismiss="modal">Close</button>
+
+
+                        </div>
+
+                    </form>
+
+                <?php endif ?>
+
+            </section>
+
+
+        </div>
+    </div>
+</div>
+
+
+<!-- Modal seleccion de rol -->
 <div class="modal fade" id="SelecciónRolUsuario" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
     <div class="modal-dialog modal-lg modal-dialog-centered">
         <div class="modal-content rounded-4">

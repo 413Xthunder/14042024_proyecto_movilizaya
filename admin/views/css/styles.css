@@ -17,12 +17,32 @@
 
 /* Color principal de la tabla (Par) */
 .table-primary td {
-    background-color: #fce2af  !important;
+    background-color: #fce2af !important;
 }
 
-/* Color secundario de la tabla (Impar) (si lo tiene) */
-.table-striped>tbody>tr:nth-of-type(odd)>* {
-    --bs-table-bg-type: #fff2d7
+/* Cambio de color al pasar el cursor sobre las filas (Par) */
+.table-primary tr:hover td {
+    background-color: #ffd683 !important;
+}
+
+/* Color secundario de la tabla (Impar) */
+.table-striped>tbody>tr:nth-of-type(odd)>td {
+    --bs-table-bg-type: #fff2d7 !important;
+}
+
+/* Cambio de color al pasar el cursor sobre las filas (Impar) */
+.table-striped>tbody>tr:nth-of-type(odd):hover td {
+    --bs-table-bg-type: #ffd683 !important;
+}
+
+/* Cambiar el puntero al pasar el cursos por las filas */
+.table-primary tr:hover > td {
+    cursor: pointer;
+}
+
+/* Fuerzo a la cabecera a usar el puntero por defecto, ya que de otra manera usa el asignado a los td */
+.table-primary tr:hover > th {
+    cursor: default;
 }
 
 /* DATATABLES */

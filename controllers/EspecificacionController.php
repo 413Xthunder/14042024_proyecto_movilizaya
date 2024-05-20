@@ -55,4 +55,11 @@ class EspecificacionController
         return $respuesta;
     }
 
+    public function ctrLAppend($tabla_ajena, $campos_ajenos, $objeto_actual, $clave_ajena = null)
+    {
+        $respuesta = (new EspecificacionModel)->mdlLAppend($tabla_ajena, $campos_ajenos, $objeto_actual, $clave_ajena);
+        // dd($respuesta);
+        return $respuesta;
+    }
+
 }

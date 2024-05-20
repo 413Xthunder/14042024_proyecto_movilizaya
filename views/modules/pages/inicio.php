@@ -5,15 +5,12 @@ if ($_SERVER['REQUEST_METHOD'] == "POST") {
     if (isset($_POST['rol'])) {
         $_SESSION['rol'] = $_POST['rol'];
     }
-}
-elseif ($_SERVER['REQUEST_METHOD'] == "GET") {
+} elseif ($_SERVER['REQUEST_METHOD'] == "GET") {
 
     if (isset($_GET['cerrar_sesion'])) {
 
         echo "AAAA";
-
     }
-
 }
 
 
@@ -24,14 +21,102 @@ elseif ($_SERVER['REQUEST_METHOD'] == "GET") {
 
 if (isset($_SESSION['rol']) && $_SESSION['rol'] == "conductor") {
 
+    $vehiculos = new VehiculoController("vehiculos");
     $especificaciones = new EspecificacionController();
+    $publicaciones = new PublicacionController();
+
+    // SACAR LOS VEHÍCULOS DEL USUARIO...
+
+    $where = [
+        'usuario_id' => $_SESSION['usuario_id'],
+    ];
+
+    $vehicle = $vehiculos->ctrSelect(
+        "vehiculos(id)->especificaciones_vehiculos(vehiculo_id)->especificaciones_vehiculos(especificacion_id)->especificaciones(id)", // Tablas
+        ["vehiculos.*", "especificacion_id", "especificacion"], // Campos
+        ['vehiculos.usuario_id' => $_SESSION['usuario_id']], // Where
+    );
+
+    $aux = [];
+
+    foreach ($vehicle as $vehData) {
+
+        $aux[$vehData->id]['id'] = $vehData->id;
+        $aux[$vehData->id]['matricula'] = $vehData->matricula;
+        $aux[$vehData->id]['tipo'] = $vehData->tipo;
+        $aux[$vehData->id]['descripcion'] = $vehData->descripcion;
+        $aux[$vehData->id]['fecha_ultima_revision'] = $vehData->fecha_ultima_revision;
+        $aux[$vehData->id]['fecha_matriculacion'] = $vehData->fecha_matriculacion;
+        $aux[$vehData->id]['imagen'] = $vehData->imagen;
+        $aux[$vehData->id]['especificaciones'][] = $vehData->especificacion;
+
+        if ($vehData->tipo == "Turismo") {
+
+            if ($vehData->fecha_ultima_revision) {
+
+                if ((date('Y-m-d', strtotime('+ 10 years', strtotime($vehData->fecha_matriculacion))) > date('Y-m-d'))) {
+
+                    $aux[$vehData->id]['fecha_estimada_siguiente_revision'] = date('Y-m-d', strtotime('+ 2 years', strtotime($vehData->fecha_ultima_revision)));
+                } else {
+
+                    $aux[$vehData->id]['fecha_estimada_siguiente_revision'] = date('Y-m-d', strtotime('+ 1 years', strtotime($vehData->fecha_ultima_revision)));
+                }
+            } else {
+
+                $aux[$vehData->id]['fecha_estimada_siguiente_revision'] = date('Y-m-d', strtotime('+ 4 years', strtotime($vehData->fecha_matriculacion)));
+            }
+        } else {
+
+            if ($vehData->fecha_ultima_revision) {
+
+                if ((date('Y-m-d', strtotime('+ 6 years', strtotime($vehData->fecha_matriculacion))) > date('Y-m-d'))) {
+
+                    $aux[$vehData->id]['fecha_estimada_siguiente_revision'] = date('Y-m-d', strtotime('+ 2 years', strtotime($vehData->fecha_ultima_revision)));
+
+                } elseif ((date('Y-m-d', strtotime('+ 10 years', strtotime($vehData->fecha_matriculacion))) > date('Y-m-d'))) {
+
+                    $aux[$vehData->id]['fecha_estimada_siguiente_revision'] = date('Y-m-d', strtotime('+ 1 years', strtotime($vehData->fecha_ultima_revision)));
+                }
+                else {
+
+                    $aux[$vehData->id]['fecha_estimada_siguiente_revision'] = date('Y-m-d', strtotime('+ 6 months', strtotime($vehData->fecha_ultima_revision)));
+
+                }
+            } else {
+
+                $aux[$vehData->id]['fecha_estimada_siguiente_revision'] = date('Y-m-d', strtotime('+ 2 years', strtotime($vehData->fecha_matriculacion)));
+            }
+        }
+    }
+
+    $vehicle = $aux;
+
+    // ...FIN SACAR LOS VEHÍCULOS DEL USUARIO
+
+    // SACAR TODAS LAS ESPECIFICACIONES...
 
     $especificacion = $especificaciones->ctrAll();
 
-    // dc($especificacion);
+    // ...FIN SACAR TODAS LAS ESPECIFICACIONES
 
-    TemplateController::ctrIncludeSelfPartial(__FILE__ . "-conductor", compact('especificacion'));
+    // SACAR TODAS LAS PUBLICACIONES DEL USUARIO...
 
+    $select = ["publicaciones.*", "imagen AS vehiculo_imagen"];
+
+    $from = "publicaciones(vehiculo_id)->vehiculos(id)";
+
+    $where = array(
+        'publicaciones.usuario_id' => $_SESSION['usuario_id'],
+    );
+
+    $posts = $publicaciones->ctrSelect($from, $select, $where);
+
+    // FIN SACAR TODAS LAS PUBLICACIONES DEL USUARIO
+
+    dc($vehicle);
+    dc($posts);
+
+    TemplateController::ctrIncludeSelfPartial(__FILE__ . "-conductor", compact('especificacion', 'vehicle', 'posts'));
 } elseif (isset($_SESSION['rol']) && $_SESSION['rol'] == "cliente") {
     TemplateController::ctrIncludeSelfPartial(__FILE__ . "-cliente");
 } else {

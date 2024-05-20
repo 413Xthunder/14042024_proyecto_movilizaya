@@ -37,6 +37,7 @@ function MostrarFormulario(formulario_a_mostrar) {
             <div class="mb-3">
 
                 <button type="button" id="btn-registrase" class="btn bg-secondary">Registrarse</button>
+                <button type="button" class="btn bg-secondary" data-bs-dismiss="modal">Close</button>
 
             </div>
 
@@ -68,6 +69,7 @@ function MostrarFormulario(formulario_a_mostrar) {
         <div class="mb-3">
 
             <button type="button" id="btn-login" class="btn bg-secondary">Iniciar sesión</button>
+            <button type="button" class="btn bg-secondary" data-bs-dismiss="modal">Close</button>
 
         </div>
 
@@ -163,6 +165,9 @@ function Registrase() {
           // vacío los inputs del formulario
           $(formulario).find(":input").val("");
 
+          // Se esconde el modal de logueo/registro
+          $("#Registro-Logueo").modal("hide");
+
           Swal.fire({
             title: "Éxito",
             text: "Te has registrado correctamente",
@@ -252,9 +257,27 @@ function Loguearse() {
           // Cambio el formulario por un botón que habrirá el modal, ya que en este punto el usuario estará logueado
           $("#registro-login").html(html_boton_modal_selector_de_rol);
 
+          // Cambio el contenido del navbar
           $("#navbar-list").html(
-            '<li class="nav-item"> <a class="nav-link nav-bar-item px-0" href="cerrar-sesion">Cerrar sesión</a></li>'
+            `
+            <li class="nav-item"> <a class="nav-link nav-bar-item px-0" href="#conecta-con-otros" title="conecta-con-otros">Conecta con otros</a></li>
+            <li class="nav-item"> <a class="nav-link nav-bar-item px-0" href="#sobre-nosotros" title="sobre-nosotros">Sobre nosotros</a></li>
+            <li class="nav-item"> <a class="nav-link nav-bar-item px-0" onclick="$('#SelecciónRolUsuario').modal('show')" title="registro-login">Seleccionar rol</a></li>
+            <li class="nav-item"> <a class="nav-link nav-bar-item px-0" href="cerrar-sesion">Cerrar sesión</a></li>
+            <li class="nav-item"> <a class="nav-link nav-bar-item px-0" href="#page-top"><span style="color:#e8a474;">${formData.usuario}</span></a></li>
+            `
           );
+
+          // Elimina el atributo onclick del botón, por lo que se elimina el evento
+          $("#btn-entrar").removeAttr("onclick");
+
+          // Le añado el nuevo evento para abrir el modal de rol
+          $("#btn-entrar").on("click", function () {
+            $("#SelecciónRolUsuario").modal("show");
+          });
+
+          // Se esconde el modal de logueo/registro
+          $("#Registro-Logueo").modal("hide");
 
           // Se muestra el modal de selección de rol
           $("#SelecciónRolUsuario").modal("show");
@@ -473,11 +496,13 @@ $(document).ready(function () {
   });
 });
 
-function PrevisualizarImagen(formulario, codigo_visor) {
+function PrevisualizarImagen(formulario, codigo_visor, imageUrl = null) {
   // console.log(formulario);
 
+  // Si no se ha pasado la ruta de la imagen se intenta sacr de un input file del mismo formulario...
   // Obtengo la imagen cargada en el input file
-  var file = $("#registrarvehiculo-file").prop("files")[0];
+  var file = $(formulario).find(".registrarvehiculo-file").prop("files")[0];
+  // console.log(file);
 
   // Si se ha cargado la image...
   if (file && file.type.slice(0, 4)) {
@@ -485,25 +510,25 @@ function PrevisualizarImagen(formulario, codigo_visor) {
     var imageUrl = URL.createObjectURL(file);
 
     // console.log(imageUrl);
-
-    // Se inprime la imagen y su descriptción en el div de previsualización que tenga su mismo codigo_visor
-    $(formulario)
-      .find("div[data-visor-preview='" + codigo_visor + "']")
-      .html(
-        "<img class='previe-visor' src='" +
-          imageUrl +
-          "'> <p class='titulo'>" +
-          file.name +
-          " (" +
-          (file.size / (1024 * 1024)).toFixed(2) +
-          " Mb)</p>"
-      );
-    //  Se cambia el texto y fondo del botón de subir una imagen
-    $("#registrarvehiculo-boton-file").html("Cambiar foto...");
-    $("#registrarvehiculo-boton-file")
-      .removeClass("bg-outline-secondary")
-      .addClass("bg-secondary");
   }
+
+  // Se inprime la imagen y su descriptción en el div de previsualización que tenga su mismo codigo_visor
+  $(formulario)
+    .find("div[data-visor-preview='" + codigo_visor + "']")
+    .html(
+      "<img class='previe-visor' src='" +
+        imageUrl +
+        "'> <p class='titulo'>" +
+        file.name +
+        " (" +
+        (file.size / (1024 * 1024)).toFixed(2) +
+        " Mb)</p>"
+    );
+  //  Se cambia el texto y fondo del botón de subir una imagen
+  $("#registrarvehiculo-boton-file").html("Cambiar foto...");
+  $("#registrarvehiculo-boton-file")
+    .removeClass("bg-outline-secondary")
+    .addClass("bg-secondary");
 
   // console.log(file);
 }
@@ -539,14 +564,12 @@ $(document).ready(function () {
           ["requerido", "texto_y_numeros"],
           ["requerido", "fecha"],
           ["requerido", "fecha"],
-          ["requerido,'imagen"],
+          ["requerido", "imagen"],
         ];
 
     var validacion = ValidarFormulario(formulario, campos, reglas);
 
     ImprimirErroresEnInputs(formulario, validacion);
-
-    // console.log(especificaciones);
 
     if (validacion.estado) {
       //   Recojo los datos del formulario
@@ -589,14 +612,115 @@ $(document).ready(function () {
         type: "POST",
         data: formData,
         success: function (data) {
-          console.log(data);
+          // console.log(data);
 
           // Quito cualquier emnsaje de error que pueda haber
           $(formulario).find("p.visor-de-error-general").html("");
 
+          var fecha_estima_siguiente_revision = calcularFechaSiguienteRevision(
+            formulario.tipo.value,
+            formulario.fecha_ultima_revision.value,
+            formulario.fecha_matriculacion.value
+          );
+
           // Si el estado es true, y por lo tanto no hay error...
           if (data.respuesta.estado) {
-            $(formulario).find(":input").val("");
+            var html_acordeon_vehiculo = `
+              <div id="acordeon-${
+                data.respuesta.requeridos.last_insert_vehiculo_id
+              }" class="accordion-item mb-3 rounded-4">
+                  <h2 class="accordion-header rounded-top-4">
+                      <button class="accordion-button bg-primary rounded-top-4" type="button" data-bs-toggle="collapse" data-bs-target="#panelsStayOpen-collapse-${
+                        data.respuesta.requeridos.last_insert_vehiculo_id
+                      }" aria-expanded="true" aria-controls="panelsStayOpen-collapse-${
+              data.respuesta.requeridos.last_insert_vehiculo_id
+            }">
+                          <img style="width:6vw" class="rounded-circle" src="views/img/vehiculos/${
+                            data.respuesta.requeridos.nombre_archivo
+                          }" alt="" />
+                          <h4 class="ms-2"><b>Matrícula:</b> ${
+                            formulario.matricula.value
+                          }</h4>
+                      </button>
+                  </h2>
+                  <div id="panelsStayOpen-collapse-${
+                    data.respuesta.requeridos.last_insert_vehiculo_id
+                  }" class="accordion-collapse collapse">
+                      <div class="accordion-body rounded-bottom-4" style="border: 2px solid #fce2af">
+
+                          <div class="row">
+
+                              <div class="col-6">
+
+                                  <p><b>Descripcion: </b>${
+                                    formulario.descripcion.value
+                                  }</p>
+                                  <p><b>Tipo: </b>${formulario.tipo.value}</p>
+                                  <p><b>Fecha matriculación:</b> ${formaterFecha(
+                                    new Date(
+                                      formulario.fecha_matriculacion.value
+                                    )
+                                  )}</p>
+                                  <p><b>Fecha última revisión:</b> `;
+
+            if (!formulario.fecha_ultima_revision.disabled) {
+              html_acordeon_vehiculo += formaterFecha(
+                new Date(formulario.fecha_ultima_revision.value)
+              );
+            }
+
+            html_acordeon_vehiculo += `</p>
+                                  <p><b>Fecha estimada de la siguiente ITV:</b> ${formaterFecha(
+                                    fecha_estima_siguiente_revision
+                                  )} </p>
+                                  
+                              </div>
+                              
+                              <div class="col-6">
+
+                                  <p><b>Especificaciones (${
+                                    especificaciones.length
+                                  }):</b> </p> `;
+
+            especificaciones.forEach(function (id) {
+              // console.log($("#btn-check-" + id).text());
+
+              html_acordeon_vehiculo += `<button style="cursor: default" type="button" class="btn bg-secondary m-1 col-5">${$(
+                formulario
+              )
+                .find("label[for='btn-check-" + id + "']")
+                .text()}</button> `;
+            });
+
+            html_acordeon_vehiculo += `</div>
+
+                              <button class="col mx-2 my-2 btn btn-warning" onclick="AbrirFormularioEdicionVehiculo('${data.respuesta.requeridos.last_insert_vehiculo_id}')">Editar</button>
+                              <button class="col mx-2 my-2 btn btn-danger" onclick="EliminarVehiculo('${data.respuesta.requeridos.last_insert_vehiculo_id}')">Eliminar</button>
+
+                              <p class="visor-de-error-general"></p>
+
+                          </div>
+
+                      </div>
+                  </div>
+              </div>
+            `;
+
+            // Si hay algún elemento con este id se reemplaza...
+            if ($("#sin-vehiculo").length > 0) {
+              $("#sin-vehiculo").replaceWith(
+                '<div class="accordion" id="AcordeonVehiculos"></div>'
+              );
+            }
+
+            $("#AcordeonVehiculos").append(html_acordeon_vehiculo);
+
+            $(formulario)
+              .find("input:not([type='checkbox']), select, textarea")
+              .each(function () {
+                $(this).val(""); // Establece el valor de los inputs, menos de los checkbox ya que si no su value sería "" y daría error, a vacío,
+              });
+
             $(formulario).find(":input").checked = false;
 
             // Se vacía el visor de previsualización de imagen
@@ -610,10 +734,12 @@ $(document).ready(function () {
               .removeClass("bg-secondary")
               .addClass("bg-outline-secondary");
 
-              // Se quitan las especificaciones marcadas
+            // Se quitan las especificaciones marcadas
             especificaciones.forEach((especificacion) => {
               $("#btn-check-" + especificacion).prop("checked", false);
             });
+
+            $("#registro-vehiculo").modal("hide");
 
             Swal.fire({
               title: "Éxito",
@@ -641,3 +767,471 @@ $(document).ready(function () {
     }
   });
 });
+
+function EliminarVehiculo(vehiculo_id) {
+  // console.log(vehiculo_id);
+
+  var formData = new FormData();
+
+  formData.append("vehiculo_id", vehiculo_id);
+
+  //   Petición para registrase
+  $.ajax({
+    url: "views/ajax/EliminarVehiculo.php",
+    contentType: false,
+    processData: false,
+    type: "POST",
+    data: formData,
+    success: function (data) {
+      console.log(data);
+
+      $("#tus-vehiculo").find("p.visor-de-error-general").html("");
+
+      // Si el estado es true, y por lo tanto no hay error...
+      if (data.respuesta.estado) {
+        $("#acordeon-" + vehiculo_id).remove();
+
+        if ($("[id^='acordeon-']").length == 0) {
+          $("#AcordeonVehiculos").replaceWith(`
+            <div class="d-inline-block" id="sin-vehiculo">
+              <h4 class="text-center">No tienes ningún vehículo...</h4>
+              <img class="d-block mx-auto" style="width: 20%" src="views/img/gato_amarillo_sin_registros.png" alt="">
+            </div>
+          `);
+        }
+
+        Swal.fire({
+          title: "Éxito",
+          text: "Tu vehículo se ha borrado",
+          icon: "success",
+        });
+      }
+      // Si es false...
+      else {
+        // Se imprime el error.
+        $("#tus-vehiculo")
+          .find("p.visor-de-error-general")
+          .html(data.respuesta.error);
+      }
+    },
+    error: function (error) {
+      Swal.fire({
+        title: "Error",
+        text: "No se pudo iniciar sesión",
+        icon: "error",
+      });
+      console.log("Error al obtener datos", error);
+    },
+  });
+}
+
+function AbrirFormularioEdicionVehiculo(vehiculo_id) {
+  var formData = new FormData();
+
+  formData.append("vehiculo_id", vehiculo_id);
+
+  //   Petición para registrase
+  $.ajax({
+    url: "views/ajax/GetVehiculoYEspecificacionesPorVehiculoId.php",
+    contentType: false,
+    processData: false,
+    type: "POST",
+    data: formData,
+    success: function (data) {
+      console.log(data);
+
+      // Si el estado es true, y por lo tanto no hay error...
+      if (data.respuesta.estado) {
+        var formulario = $("#formularioEdicionVehiculo");
+
+        // console.log(data.respuesta.data[vehiculo_id].matricula);
+
+        formulario
+          .find("[name='matricula']")
+          .val(data.respuesta.data[vehiculo_id].matricula);
+        formulario
+          .find("[name='tipo']")
+          .val(data.respuesta.data[vehiculo_id].tipo);
+        formulario
+          .find("[name='descripcion']")
+          .val(data.respuesta.data[vehiculo_id].descripcion);
+        formulario
+          .find("[name='fecha_ultima_revision']")
+          .val(data.respuesta.data[vehiculo_id].fecha_ultima_revision);
+        formulario
+          .find("[name='fecha_matriculacion']")
+          .val(data.respuesta.data[vehiculo_id].fecha_matriculacion);
+        formulario
+          .find("[name='matricula']")
+          .val(data.respuesta.data[vehiculo_id].matricula);
+        formulario
+          .find("[name='matricula']")
+          .val(data.respuesta.data[vehiculo_id].matricula);
+
+        formulario
+          .find("div[data-visor-preview='0']")
+          .html(
+            "<img class='previe-visor' src='views/img/vehiculos/" +
+              data.respuesta.data[vehiculo_id].imagen +
+              "'> <p class='titulo'>" +
+              data.respuesta.data[vehiculo_id].nombre_imagen +
+              " (" +
+              data.respuesta.data[vehiculo_id].tamaño_imagen.toFixed(2) +
+              " Mb)</p>"
+          );
+
+        data.respuesta.data[vehiculo_id].especificaciones.forEach(function (
+          elemento
+        ) {
+          formulario.find("#btn-edit-check-" + elemento).prop("checked", true);
+        });
+
+        formulario.find("[name='vehiculo_id']").val(vehiculo_id);
+
+        formulario
+          .find("[name='imagen_original']")
+          .val(data.respuesta.data[vehiculo_id].imagen);
+
+        // formulario.matricula.val(data.data.matricula);
+
+        $("#edicion-vehiculo").modal("show");
+      }
+      // Si es false...
+      else {
+        // Se imprime el error.
+        $(formulario)
+          .find("p.visor-de-error-general")
+          .html(data.respuesta.error);
+      }
+    },
+    error: function (error) {
+      Swal.fire({
+        title: "Error",
+        text: "No se pudo iniciar sesión",
+        icon: "error",
+      });
+      console.log("Error al obtener datos", error);
+    },
+  });
+
+  // console.log(vehiculo_id);
+}
+
+// Función para editar un vehículo
+$(document).ready(function () {
+  $("#btn-editar-vehiculo").on("click", function () {
+    // Guardo el formulario en una variable
+    var formulario = this.form;
+    // console.log(formulario);
+    // Calculo los campos en función de si el input fecha_ultima_revision está desactivado o no
+    var campos =
+      formulario.fecha_ultima_revision.value == ""
+        ? ["matricula", "tipo", "descripcion", "fecha_matriculacion", "imagen"]
+        : [
+            "matricula",
+            "tipo",
+            "descripcion",
+            "fecha_ultima_revision",
+            "fecha_matriculacion",
+            "imagen",
+          ];
+    // Calculo las reglas a aplicar en función de si el input fecha_ultima_revision está desactivado o no
+    var reglas =
+      formulario.fecha_ultima_revision.value == ""
+        ? [
+            ["requerido", "texto_y_numeros"],
+            ["requerido", "texto"],
+            ["requerido", "texto_y_numeros"],
+            ["requerido", "fecha"],
+          ]
+        : [
+            ["requerido", "texto_y_numeros"],
+            ["requerido", "texto"],
+            ["requerido", "texto_y_numeros"],
+            ["requerido", "fecha"],
+            ["requerido", "fecha"],
+          ];
+
+    var validacion = ValidarFormulario(formulario, campos, reglas);
+
+    ImprimirErroresEnInputs(formulario, validacion);
+
+    // console.log(especificaciones);
+
+    if (validacion.estado) {
+      //   Recojo los datos del formulario
+      var formData = new FormData();
+
+      formData.append("matricula", formulario.matricula.value);
+      formData.append("tipo", formulario.tipo.value);
+      formData.append("descripcion", formulario.descripcion.value);
+      formData.append(
+        "fecha_matriculacion",
+        formulario.fecha_matriculacion.value
+      );
+      formData.append("imagen", formulario.imagen.files[0]);
+
+      if (!formulario.fecha_ultima_revision.value == "") {
+        formData.append(
+          "fecha_ultima_revision",
+          formulario.fecha_ultima_revision.value
+        );
+      }
+
+      formData.append("vehiculo_id", formulario.vehiculo_id.value);
+
+      formData.append("imagen_original", formulario.imagen_original.value);
+
+      // Cojo los valores (ids) de las especificaciones seleccionadas
+      var especificaciones = $(formulario)
+        .find("input[name='especificaciones[]']")
+        .map((index, elemento) => {
+          // El index por algún motivo es importante (No quitar)
+          if (elemento.checked) {
+            return elemento.value;
+          }
+        })
+        .get(); // get() pasa de un objeto JQuery a un array de JS puro
+
+      formData.append("especificaciones", especificaciones);
+
+      //   Petición para registrase
+      $.ajax({
+        url: "views/ajax/EditarVehiculo.php",
+        contentType: false,
+        processData: false,
+        type: "POST",
+        data: formData,
+        success: function (data) {
+          console.log(data);
+
+          // Quito cualquier emnsaje de error que pueda haber
+          $(formulario).find("p.visor-de-error-general").html("");
+
+          var fecha_estima_siguiente_revision = calcularFechaSiguienteRevision(
+            formulario.tipo.value,
+            formulario.fecha_ultima_revision.value,
+            formulario.fecha_matriculacion.value
+          );
+
+          console.log(formulario.fecha_ultima_revision.value);
+
+          // Si el estado es true, y por lo tanto no hay error...
+          if (data.respuesta.estado) {
+            var html_acordeon_vehiculo = `
+              <div id="acordeon-${
+                formulario.vehiculo_id.value
+              }" class="accordion-item mb-3 rounded-4">
+                  <h2 class="accordion-header rounded-top-4">
+                      <button class="accordion-button bg-primary rounded-top-4" type="button" data-bs-toggle="collapse" data-bs-target="#panelsStayOpen-collapse-${
+                        formulario.vehiculo_id.value
+                      }" aria-expanded="true" aria-controls="panelsStayOpen-collapse-${
+              formulario.vehiculo_id.value
+            }">
+                          <img style="width:6vw" class="rounded-circle" src="views/img/vehiculos/${
+                            data.respuesta.requeridos.nombre_archivo
+                          }" alt="" />
+                          <h4 class="ms-2"><b>Matrícula:</b> ${
+                            formulario.matricula.value
+                          }</h4>
+                      </button>
+                  </h2>
+                  <div id="panelsStayOpen-collapse-${
+                    formulario.vehiculo_id.value
+                  }" class="accordion-collapse collapse">
+                      <div class="accordion-body rounded-bottom-4" style="border: 2px solid #fce2af">
+
+                          <div class="row">
+
+                              <div class="col-6">
+
+                                  <p><b>Descripcion: </b>${
+                                    formulario.descripcion.value
+                                  }</p>
+                                  <p><b>Tipo: </b>${formulario.tipo.value}</p>
+                                  <p><b>Fecha matriculación:</b> ${formaterFecha(
+                                    new Date(
+                                      formulario.fecha_matriculacion.value
+                                    )
+                                  )}</p>
+                                  <p><b>Fecha última revisión:</b> `;
+
+            if (formulario.fecha_ultima_revision.value != "") {
+              html_acordeon_vehiculo += formaterFecha(
+                new Date(formulario.fecha_ultima_revision.value)
+              );
+            }
+
+            html_acordeon_vehiculo += `</p>
+                                  <p><b>Fecha estimada de la siguiente ITV:</b> ${formaterFecha(
+                                    fecha_estima_siguiente_revision
+                                  )} </p>
+
+                              </div>
+
+                              <div class="col-6">
+
+                                  <p><b>Especificaciones (${
+                                    especificaciones.length
+                                  }):</b> </p> `;
+
+            especificaciones.forEach(function (id) {
+              console.log($("#btn-check-" + id).text());
+
+              html_acordeon_vehiculo += `<button style="cursor: default" type="button" class="btn bg-secondary m-1 col-5">${$(
+                formulario
+              )
+                .find("label[for='btn-edit-check-" + id + "']")
+                .text()}</button> `;
+            });
+
+            html_acordeon_vehiculo += `</div>
+
+                              <button class="col mx-2 my-2 btn btn-warning" onclick="AbrirFormularioEdicionVehiculo('${formulario.vehiculo_id.value}')">Editar</button>
+                              <button class="col mx-2 my-2 btn btn-danger" onclick="EliminarVehiculo('${formulario.vehiculo_id.value}')">Eliminar</button>
+
+                              <p class="visor-de-error-general"></p>
+
+                          </div>
+
+                      </div>
+                  </div>
+              </div>
+            `;
+
+            $("#acordeon-" + formulario.vehiculo_id.value).replaceWith(
+              html_acordeon_vehiculo
+            );
+
+            $(formulario)
+              .find("input:not([type='checkbox']), select, textarea")
+              .each(function () {
+                $(this).val(""); // Establece el valor de los inputs, menos de los checkbox ya que si no su value sería "" y daría error, a vacío,
+              });
+
+            $(formulario).find(":input").checked = false;
+
+            // Se vacía el visor de previsualización de imagen
+            $(formulario).find("div[data-visor-preview='0']").html("");
+
+            // Se quitan las especificaciones marcadas
+            especificaciones.forEach((especificacion) => {
+              $("#btn-check-" + especificacion).prop("checked", false);
+            });
+
+            $("#edicion-vehiculo").modal("hide");
+
+            Swal.fire({
+              title: "Éxito",
+              text: "Tu vehículo se ha editado",
+              icon: "success",
+            });
+          }
+          // Si es false...
+          else {
+            // Se imprime el error.
+            $(formulario)
+              .find("p.visor-de-error-general")
+              .html(data.respuesta.error);
+          }
+        },
+        error: function (error) {
+          Swal.fire({
+            title: "Error",
+            text: "No se pudo iniciar sesión",
+            icon: "error",
+          });
+          console.log("Error al obtener datos", error);
+        },
+      });
+    }
+  });
+});
+
+function formaterFecha(fecha) {
+  var dd = String(fecha.getDate()).padStart(2, "0");
+  var mm = String(fecha.getMonth() + 1).padStart(2, "0"); // El mes es indexado desde 0
+  var yyyy = fecha.getFullYear();
+
+  return dd + "/" + mm + "/" + yyyy;
+}
+
+function calcularFechaSiguienteRevision(
+  tipo,
+  fecha_ultima_revision,
+  fecha_matriculacion
+) {
+  var fecha_estima_siguiente_revision = "";
+
+  if (tipo === "Turismo") {
+    if (fecha_ultima_revision) {
+      if (
+        new Date(
+          new Date(fecha_matriculacion).setFullYear(
+            new Date(fecha_matriculacion).getFullYear() + 10
+          )
+        ) > new Date()
+      ) {
+        fecha_estima_siguiente_revision = new Date(
+          new Date(fecha_ultima_revision).setFullYear(
+            new Date(fecha_ultima_revision).getFullYear() + 2
+          )
+        );
+      } else {
+        fecha_estima_siguiente_revision = new Date(
+          new Date(fecha_ultima_revision).setFullYear(
+            new Date(fecha_ultima_revision).getFullYear() + 1
+          )
+        );
+      }
+    } else {
+      fecha_estima_siguiente_revision = new Date(
+        new Date(fecha_matriculacion).setFullYear(
+          new Date(fecha_matriculacion).getFullYear() + 4
+        )
+      );
+    }
+  } else {
+    if (fecha_ultima_revision) {
+      if (
+        new Date(
+          new Date(fecha_matriculacion).setFullYear(
+            new Date(fecha_matriculacion).getFullYear() + 6
+          )
+        ) > new Date()
+      ) {
+        fecha_estima_siguiente_revision = new Date(
+          new Date(fecha_ultima_revision).setFullYear(
+            new Date(fecha_ultima_revision).getFullYear() + 2
+          )
+        );
+      } else if (
+        new Date(
+          new Date(fecha_matriculacion).setFullYear(
+            new Date(fecha_matriculacion).getFullYear() + 10
+          )
+        ) > new Date()
+      ) {
+        fecha_estima_siguiente_revision = new Date(
+          new Date(fecha_ultima_revision).setFullYear(
+            new Date(fecha_ultima_revision).getFullYear() + 1
+          )
+        );
+      } else {
+        fecha_estima_siguiente_revision = new Date(
+          new Date(fecha_ultima_revision).setMonth(
+            new Date(fecha_ultima_revision).getMonth() + 6
+          )
+        );
+      }
+    } else {
+      fecha_estima_siguiente_revision = new Date(
+        new Date(fecha_matriculacion).setFullYear(
+          new Date(fecha_matriculacion).getFullYear() + 2
+        )
+      );
+    }
+  }
+
+  return fecha_estima_siguiente_revision;
+}

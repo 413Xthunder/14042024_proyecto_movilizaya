@@ -52,7 +52,7 @@
             //         }); </script>';
         //----------------------->
 
-        define('BOOTSTRAP', true); //Esto solo lo utilizo si la plantilla no incluye ya bootstrap
+        define('BOOTSTRAP', false); //Esto solo lo utilizo si la plantilla no incluye ya bootstrap
         define('FONT_AWESOME', true); //Esto solo lo utilizo si la plantilla no incluye ya font awesome
 
     # REGLAS ADICIONALES

@@ -1,8 +1,5 @@
 <div class="container" data-bs-target="#navbar-top" data-bs-spy="scroll" tabindex="0">
 
-    <h1>CLIENTE</h1>
-    <img style="width:8vw" src="views/img/gato_amarillo_rol_cliente.png" class="card-img-top m-auto" alt="...">
-
     <section class="mb-9 mb-lg-10 mb-xxl-11 text-center text-lg-start mt-9">
 
         <div id="carouselExampleAutoplaying" class="carousel slide" data-bs-ride="carousel">

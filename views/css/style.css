@@ -87,7 +87,7 @@
 }
 
 .fijar-card-rol {
-  background: #fad790;
+  background: #ffcb62;
   width: 100%;
 }
 
@@ -109,4 +109,8 @@
 
 .previe-visor {
     width: 40%;
+}
+
+.nav-bar-item {
+  font-size: 1.2vw !important;
 }
