@@ -103,10 +103,11 @@
                         </div>
                     </div>
                     <div class="d-flex flex-column gap-x1 p-x1 pb-5 product-card-body">
-                        <h6 class="text-success fw-semi-bold text-center line-clamp-1 fs-8 fs-md-11 fs-xxl-7">
-                            <b style="font-size: 0.6em"><?= $post->origen ?></b> - <b style="font-size: 0.6em"><?= $post->destino ?></b> <span style="font-size: 0.5em"> (<?= $post->fecha ?>) </span>
+                        <h6 class="text-success fw-semi-bold text-center line-clamp-2 fs-8 fs-md-11 fs-xxl-7">
+                            <b style="font-size: 0.6em"><?= $post->origen ?></b> - <b style="font-size: 0.6em"><?= $post->destino ?></b> <span style="font-size: 0.5em"> </span><br>
+                            <span style="font-size: 0.5em"> <?= date('d/m/Y', strtotime($post->fecha)) ?> - </span> <span style="font-size: 0.5em"> <?= $post->hora ?> </span>
                         </h6>
-                        <p class="text-dark fs-10 fs-md-9 fs-xl-8 text-capitalize lh-xl mb-0 line-clamp-3"><?= ($post->info_adicional)? $post->info_adicional : "Sin información adicional..." ?></p>
+                        <p class="text-dark fs-10 fs-md-9 fs-xl-8 text-capitalize lh-xl mb-0 line-clamp-3"><?= ($post->info_adicional) ? $post->info_adicional : "Sin información adicional..." ?></p>
                     </div>
                 </div>
 
@@ -115,7 +116,7 @@
         </div>
 
         <div class="d-flex justify-content-center mt-3">
-            <button class="btn btn-gradient fs-8 d-inline-flex" id="btn-entrar" onclick=""><span>Nueva publicación</span></button>
+            <button class="btn btn-gradient fs-8 d-inline-flex" id="btn-entrar" onclick="$('#new-publicacion').modal('show')"><span>Nueva publicación</span></button>
         </div>
 
     </section>
@@ -217,6 +218,94 @@
 
 <!-- Modal editar vehiculo -->
 <div class="modal fade" id="edicion-vehiculo" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content rounded-4 p-5">
+
+            <section class="mb-9 mb-lg-10 mb-xxl-11 text-center text-lg-start mt-9" id="registrar-vehiculo">
+
+
+                <form id="formularioEdicionVehiculo" method="post" action="#" class="p-5 formulario-registro-login" enctype="multipart/form-data">
+
+                    <div class="mb-3">
+                        <h2 class="titulo">Editar tu vehículo</h2>
+                    </div>
+                    <p class="text-danger visor-de-error-general"></p>
+
+
+                    <div class="mb-3">
+                        <label for="matricula" class="form-label">Matrícula</label>
+                        <input data-codigo="0" type="text" class="form-control" name="matricula" id="matricula">
+                        <ul style="list-style-type: none" class="text-start mt-1 text-danger" data-para-el-codigo="0"></ul>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="tipo" class="form-label">Tipo</label>
+                        <select data-codigo="1" name="tipo" class="form-select" aria-label="Default select example">
+                            <option value="" selected>Selecciona tipo de vehículo</option>
+                            <option>Turismo</option>
+                            <option>Mixto adaptable</option>
+                        </select>
+                        <ul style="list-style-type: none" class="text-start mt-1 text-danger" data-para-el-codigo="1"></ul>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="descripcion" class="form-label">Descripción</label>
+                        <textarea data-codigo="2" class="form-control" name="descripcion" id="descripcion" rows="3"></textarea>
+                        <ul style="list-style-type: none" class="text-start mt-1 text-danger" data-para-el-codigo="2"></ul>
+                    </div>
+
+                    <div id="registrarvehiculo-contenedor" class="mb-3">
+                        <label for="fecha_ultima_revision" class="form-label">Fecha última ITV</label>
+                        <input data-codigo="3" type="date" class="form-control" name="fecha_ultima_revision" id="fecha_ultima_revision">
+                        <ul style="list-style-type: none" class="text-start mt-1 text-danger" data-para-el-codigo="3"></ul>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="fecha_matriculacion" class="form-label">Fecha matriculación</label>
+                        <input data-codigo="4" type="date" class="form-control" name="fecha_matriculacion" id="fecha_matriculacion">
+                        <ul style="list-style-type: none" class="text-start mt-1 text-danger" data-para-el-codigo="4"></ul>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="imagen" class="form-label">Imagen</label><br>
+                        <input data-codigo="5" type="file" class="form-control d-none registrarvehiculo-file" name="imagen" id="edit-imagen-preview" onchange="PrevisualizarImagen(this.form,0)">
+                        <button id="registrarvehiculo-boton-file" type="button" class="btn bg-secondary" onclick="$('#edit-imagen-preview').click()">Cambiar foto...</button>
+                        <div class="mt-3" data-visor-preview="0"></div>
+                        <ul style="list-style-type: none" class="text-start mt-1 text-danger" data-para-el-codigo="5"></ul>
+                    </div>
+
+                    <div class="mb-3 row justify-content-center">
+                        <label for="fecha_matriculacion" class="form-label">¡Ponle alguna etiqueta a tu vehículo!</label>
+                        <?php foreach ($especificacion as $EspData) : ?>
+
+                            <input value="<?= $EspData->id ?>" name="especificaciones[]" type="checkbox" class="btn-check" id="btn-edit-check-<?= $EspData->id ?>" autocomplete="off">
+                            <label class="btn btn-secondary col-3 mx-1" for="btn-edit-check-<?= $EspData->id ?>"><?= $EspData->especificacion ?></label>
+
+                        <?php endforeach ?>
+                    </div>
+
+                    <input type="hidden" name="vehiculo_id">
+                    <input type="hidden" name="imagen_original">
+
+                    <div class="mb-3">
+
+                        <button type="button" id="btn-editar-vehiculo" class="btn bg-secondary">Editar</button>
+                        <button type="button" class="btn bg-secondary" data-bs-dismiss="modal">Close</button>
+
+
+                    </div>
+
+                </form>
+
+            </section>
+
+
+        </div>
+    </div>
+</div>
+
+<!-- Modal nueva publicación -->
+<div class="modal fade" id="new-publicacion" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
     <div class="modal-dialog modal-lg modal-dialog-centered">
         <div class="modal-content rounded-4 p-5">
 
