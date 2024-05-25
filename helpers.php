@@ -113,6 +113,18 @@
 
     }
 
+    function str_truncar(int $limite, string $cadena) {
+
+        if (strlen($cadena) > $limite) {
+
+            return substr($cadena,0,$limite) . "...";
+
+        }
+
+        return $cadena;
+
+    }
+
     function Go($url) {
 
         $url = sanitizar_url($url);

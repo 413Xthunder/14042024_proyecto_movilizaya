@@ -85,6 +85,33 @@
 <!-- Jquery -->
 <script src='https://code.jquery.com/jquery-3.6.0.min.js'></script>
 
+<!-- INICIO SCRIPTS PARA INTEGRAR TOMTOM -->
+
+<!-- CDN API tomtom v6.15.0 -->
+<script src="https://api.tomtom.com/maps-sdk-for-web/cdn/6.x/6.15.0/maps/maps-web.min.js"></script>
+
+<!-- Configuración y mapa base de tomtom -->
+<script src="views/js_tomtom/tomtom.js"></script>
+
+<!-- CDNs de scripts necesarios para el SearchBox -->
+<script src="https://api.tomtom.com/maps-sdk-for-web/cdn/plugins/SearchBox/3.1.3-public-preview.0/SearchBox-web.js"></script>
+<script src="https://api.tomtom.com/maps-sdk-for-web/cdn/6.x/6.1.2-public-preview.15/services/services-web.min.js"></script>
+
+<!-- Configuración y integración de SearchBox de tomtom -->
+<script src="views/js_tomtom/tomtom_searchbox.js"></script>
+
+<!-- Código puntos para pintar la ruta en el mapa -->
+<script src="views/js_tomtom/tomtom_routewaypoints.js"></script>
+
+
+<!-- FIN SCRIPTS PARA INTEGRAR TOMTOM -->
+
+<script>
+    $(document).ready(function() {
+      $('#registrar-publicacion').fadeOut(1);
+    });
+  </script>
+
 <!-- Mi script -->
 <script type="text/javascript" src="views/js/myjs_inicio.js"></script>
 

@@ -34,6 +34,12 @@
     <link href="views/assets/css/user.css" rel="stylesheet" id="user-style-default">
     <link rel="stylesheet" href="https://unicons.iconscout.com/release/v4.0.8/css/line.css">
 
+    <!-- CDN del css del mapa de tomtom -->
+    <link rel="stylesheet" type="text/css" href="https://api.tomtom.com/maps-sdk-for-web/cdn/6.x/6.15.0/maps/maps.css" />
+
+    <!-- CDN del css del SearchBox de tomtom -->
+    <link rel="stylesheet" type="text/css" href="https://api.tomtom.com/maps-sdk-for-web/cdn/plugins/SearchBox/3.1.3-public-preview.0/SearchBox.css" />
+
     <!-- Mi css -->
     <link rel="stylesheet" href="views/css/style.css">
 
@@ -70,12 +76,14 @@
 
                                             <?php if ($rol == "conductor") : ?>
 
-                                                <li class="nav-item"> <a class="nav-link nav-bar-item px-0" href="#tus-vehiculo" title="tus vehiculo">Mis vehículo</a></li>
+                                                <li class="nav-item"> <a class="nav-link nav-bar-item px-0" href="#vehiculos" title="tus vehiculo">Vehículos</a></li>
+                                                <li class="nav-item"> <a class="nav-link nav-bar-item px-0" href="#mis-publicaciones" title="mis publicaciones">Mis publicaciones</a></li>
                                                 <li class="nav-item"> <a class="nav-link nav-bar-item px-0" href="cambiar-rol">Cambiar a cliente</a></li>
 
 
                                             <?php elseif ($rol == "cliente") : ?>
 
+                                                <li class="nav-item"> <a class="nav-link nav-bar-item px-0" href="#publicaciones">Publicaciones</a></li>
                                                 <li class="nav-item"> <a class="nav-link nav-bar-item px-0" href="cambiar-rol">Cambiar a conductor</a></li>
 
 

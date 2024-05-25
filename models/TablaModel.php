@@ -94,7 +94,17 @@ abstract class TablaModel
 
                 foreach ($where as $campo => $condicion) {
     
-                    $sql .= "$campo = $condicion ";
+                    if (is_array($condicion)) {
+
+                        $sql .= "$campo ". $condicion[0] ." " . $condicion[1];
+
+                    }
+                    else {
+
+                        $sql .= "$campo = $condicion ";
+
+                    }
+
     
                     if ($i != count($where) - 1) {
     

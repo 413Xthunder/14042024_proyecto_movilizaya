@@ -21501,7 +21501,7 @@ h5, .h5 {
   z-index: -100;
 }
 .btn-gradient:hover, .btn-gradient:focus, .btn-gradient:active {
-  color: #124838 !important;
+  color: #124838;
   border: 1px solid #124838 !important;
   outline: 4px solid #85C7B3 !important;
   outline-offset: 5px;
@@ -22338,7 +22338,7 @@ h5, .h5 {
 }
 
 .submenu {
-  color: #124838 !important;
+  color: #124838;
   -webkit-transition: all 0.3s ease-in-out;
   -o-transition: all 0.3s ease-in-out;
   transition: all 0.3s ease-in-out;
@@ -22364,7 +22364,7 @@ h5, .h5 {
   font-weight: 500;
 }
 .nav-bar-item:hover {
-  color: #124838 !important;
+  color: #124838;
   font-weight: bold;
 }
 .nav-bar-item::before {
@@ -22377,7 +22377,7 @@ h5, .h5 {
 }
 
 .active {
-  color: #124838 !important;
+  color: #124838;
   font-weight: 700 !important;
 }
 
@@ -22613,7 +22613,7 @@ h5, .h5 {
 }
 .product-card .add-section a {
   text-decoration: none;
-  color: #124838 !important;
+  color: #124838;
   font-weight: 700;
 }
 .product-card .add-section a span {
@@ -22828,7 +22828,7 @@ a:hover, a:focus {
   background: #fff !important;
 }
 .submit-button:hover span, .submit-button:active span {
-  color: #124838 !important;
+  color: #124838;
 }
 
 .Footer {

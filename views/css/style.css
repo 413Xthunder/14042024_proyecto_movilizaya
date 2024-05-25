@@ -69,7 +69,11 @@
   color: #78b49c !important;
 }
 
-.btn-check:checked + .btn, :not(.btn-check) + .btn:active, .btn:first-child:active, .btn.active, .btn.show {
+.btn-check:checked + .btn,
+:not(.btn-check) + .btn:active,
+.btn:first-child:active,
+.btn.active,
+.btn.show {
   color: white !important;
   background: #78b49c !important;
 }
@@ -108,9 +112,59 @@
 }
 
 .previe-visor {
-    width: 40%;
+  width: 40%;
 }
 
 .nav-bar-item {
   font-size: 1.2vw !important;
+}
+
+#map {
+  width: 80% !important;
+  height: 50vh !important;
+  margin: 0 auto;
+}
+
+#map .mapboxgl-canvas:hover {
+  cursor: pointer;
+}
+
+#map .mapboxgl-canvas:active {
+  cursor:grab;
+}
+
+#clearMarkersButton {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  z-index: 9999; /* Asegura que el botón esté sobre el mapa */
+  padding: 1em;
+  background: #dddddd;
+  box-shadow: 0px 0px 5px 1px;
+}
+
+#marker {
+  background-image: url("../img/marker.png");
+  background-size: 55px 47px;
+  width: 55px;
+  height: 47px;
+}
+
+.select-vehiculo {
+ cursor: pointer;
+}
+
+.select-vehiculo:hover {
+  border: 2px #78b49c solid;
+  opacity: 0.8;
+}
+
+.selected, .selected:hover {
+  cursor: default;
+  border: 3px #e8a474 solid;
+  opacity: 1;
+}
+
+.h-fit-content {
+  height: fit-content;
 }

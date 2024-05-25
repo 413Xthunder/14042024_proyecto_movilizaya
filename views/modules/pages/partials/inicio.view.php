@@ -19,8 +19,8 @@
 
     </section> -->
 
-    <section class="mb-9 mb-lg-10 mb-xxl-11" id="conecta-con-otros">
-        <div class="row mb-6 mb-lg-7 mb-xl-10 pt-6">
+    <section class="mb-8 mt-8" id="conecta-con-otros">
+        <div class="row mb-6 mb-lg-7 mb-xl-10">
             <h3 class="mb-3 fs-8 fs-md-7 fs-xxl-6 text-success fw-bold text-center text-lg-start text-capitalize">Conecta con otros</h3>
             <h1 class="fs-5 fs-md-3 fs-xxl-2 text-secondary text-capitalize mb-7 mb-lg-7 text-center text-lg-start">
                 No más escusas, <span class="fw-bold">movilízate ya</span>
@@ -93,8 +93,8 @@
     </section>
 
     <!-- Sobre nosotros -->
-    <section class="mb-9 mb-lg-10 mb-xxl-11 text-center text-lg-start" id="sobre-nosotros">
-        <h4 class="mb-x1 fs-8 fs-md-7 fs-xxl-6 text-success fw-bold pt-6 text-capitalize"> Sobre nosotros </h4>
+    <section class="mb-8 text-center text-lg-start" id="sobre-nosotros">
+        <h4 class="mb-x1 fs-8 fs-md-7 fs-xxl-6 text-success fw-bold text-capitalize"> Sobre nosotros </h4>
         <h1 class="fs-5 fs-lg-3 fs-xl-2 text-secondary text-capitalize fw-light mb-x1">Conoce al <span class="fw-bold">Equipo</span><br> y nuestros <span class="fw-bold">Origenes</span></h1>
         <div class="row mb-7 mb-lg-8 mb-xl-9 gap-3">
             <div class="col-12 col-lg">
@@ -207,7 +207,7 @@
     </section>
 
     <!-- Sección de contadores -->
-    <section class="mb-9 mb-lg-10 mb-xxl-11">
+    <section class="mb-8">
         <div class="row g-4">
             <div class="col-12 col-lg-4 text-center"><img class="mb-3 icono-contador" src="views/img/Icon_contador_1.png" alt="" />
                 <h1 class="text-secondary fs-4 fs-lg-3 fs-xl-2 counter-delivared" data-countup='{"endValue":9124201,"autoIncreasing":true}' style="font-variant-numeric: lining-nums proportional-nums;">0</h1>

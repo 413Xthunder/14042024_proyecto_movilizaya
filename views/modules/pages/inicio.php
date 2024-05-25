@@ -72,15 +72,12 @@ if (isset($_SESSION['rol']) && $_SESSION['rol'] == "conductor") {
                 if ((date('Y-m-d', strtotime('+ 6 years', strtotime($vehData->fecha_matriculacion))) > date('Y-m-d'))) {
 
                     $aux[$vehData->id]['fecha_estimada_siguiente_revision'] = date('Y-m-d', strtotime('+ 2 years', strtotime($vehData->fecha_ultima_revision)));
-
                 } elseif ((date('Y-m-d', strtotime('+ 10 years', strtotime($vehData->fecha_matriculacion))) > date('Y-m-d'))) {
 
                     $aux[$vehData->id]['fecha_estimada_siguiente_revision'] = date('Y-m-d', strtotime('+ 1 years', strtotime($vehData->fecha_ultima_revision)));
-                }
-                else {
+                } else {
 
                     $aux[$vehData->id]['fecha_estimada_siguiente_revision'] = date('Y-m-d', strtotime('+ 6 months', strtotime($vehData->fecha_ultima_revision)));
-
                 }
             } else {
 
@@ -101,9 +98,9 @@ if (isset($_SESSION['rol']) && $_SESSION['rol'] == "conductor") {
 
     // SACAR TODAS LAS PUBLICACIONES DEL USUARIO...
 
-    $select = ["publicaciones.*", "imagen AS vehiculo_imagen"];
+    $select = ["publicaciones.*", "imagen AS vehiculo_imagen", "usuario"];
 
-    $from = "publicaciones(vehiculo_id)->vehiculos(id)";
+    $from = "publicaciones(usuario_id)->publicaciones(vehiculo_id)->vehiculos(id)->vehiculos(usuario_id)->usuarios(id)";
 
     $where = array(
         'publicaciones.usuario_id' => $_SESSION['usuario_id'],
@@ -113,12 +110,31 @@ if (isset($_SESSION['rol']) && $_SESSION['rol'] == "conductor") {
 
     // FIN SACAR TODAS LAS PUBLICACIONES DEL USUARIO
 
-    dc($vehicle);
-    dc($posts);
+    // dc($vehicle);
+    // dc($posts);
 
     TemplateController::ctrIncludeSelfPartial(__FILE__ . "-conductor", compact('especificacion', 'vehicle', 'posts'));
 } elseif (isset($_SESSION['rol']) && $_SESSION['rol'] == "cliente") {
-    TemplateController::ctrIncludeSelfPartial(__FILE__ . "-cliente");
+
+    $publicaciones = new PublicacionController();
+
+    // SACAR TODAS LAS PUBLICACIONES DEL USUARIO...
+
+    $select = ["publicaciones.*", "imagen AS vehiculo_imagen", "usuario"];
+
+    $from = "publicaciones(usuario_id)->publicaciones(vehiculo_id)->vehiculos(id)->vehiculos(usuario_id)->usuarios(id)";
+
+    $where = array(
+        'publicaciones.usuario_id' => ['!=', $_SESSION['usuario_id']],
+    );
+
+    $posts = $publicaciones->ctrSelect($from, $select, $where);
+
+    // dd($posts);
+
+    // FIN SACAR TODAS LAS PUBLICACIONES DEL USUARIO
+
+    TemplateController::ctrIncludeSelfPartial(__FILE__ . "-cliente", compact('posts'));
 } else {
     // Incluyo la plantilla del fichero y le paso las variables
     TemplateController::ctrIncludeSelfPartial(__FILE__);
