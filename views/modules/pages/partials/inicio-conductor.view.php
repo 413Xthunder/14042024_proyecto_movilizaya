@@ -1,6 +1,7 @@
 <div class="container" data-bs-target="#navbar-top" data-bs-spy="scroll" tabindex="0">
 
     <section class="mb-8 mt-8 text-center text-lg-start" id="vehiculos">
+
         <div class="mb-3">
             <h2 class="titulo">Vehículos</h2>
         </div>
@@ -102,6 +103,15 @@
                             <img style="width: 90%; height:27vh" class="rounded-3 my-auto mx-auto" src="views/img/vehiculos/<?= $post->vehiculo_imagen ?>" alt="">
                             <div class="add-section bg-secondary">
 
+                                <?php if (isset($bookin[$post->id])) : ?>
+
+                                <form id="btn-open-chat" target="blank" class="d-inline" action="chat" method="post">
+                                    <input type="hidden" name="receptor" value="<?= $bookin[$post->id]->usuario_id ?>">
+                                    <input type="hidden" name="receptor_usuario" value="<?= $bookin[$post->id]->usuario ?>">
+                                    <a onclick="$('#btn-open-chat').submit()" class="cursor-pointer text-light fw-bolder"><span class="uil uil-chat me-1 align-middle"></span>Chat</a>
+                                </form>
+
+                                <?php endif ?>
 
                                 <a onclick="$('#<?= $post->id ?>').modal('show')" class="cursor-pointer text-light fw-bolder"><span class="uil uil-info-circle me-1 align-middle"></span>+info</a>
                                 <a class="fs-10 fs-md-9 d-flex flex-column flex-xl-row align-items-center text-light fw-bold cursor-pointer" onclick="EliminarPublicacion('<?= $post->id ?>')"><span class="uil uil-trash-alt me-1 align-middle"></span>Eliminar</a>
@@ -317,11 +327,11 @@
 
 
 <!-- Modal registrar vehiculo -->
-<div class="modal modal-xl fade" id="registro-vehiculo" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+<div class="modal modal-xl fade py-5 mt-5" id="registro-vehiculo" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
     <div class="modal-dialog modal-lg modal-dialog-centered">
         <div class="modal-content rounded-4 p-5">
 
-            <section class="mb-8 text-center text-lg-start" id="registrar-vehiculo">
+            <section class="text-center text-lg-start" id="registrar-vehiculo">
 
 
                 <form class="p-5 formulario-registro-login" action="#" method="post" enctype="multipart/form-data">
@@ -391,7 +401,7 @@
                         <?php endforeach ?>
                     </div>
 
-                    <div class="mb-3">
+                    <div>
 
                         <button type="button" id="btn-registrar-vehiculo" class="btn bg-secondary">Registrar</button>
                         <button type="button" class="btn bg-secondary" data-bs-dismiss="modal">Close</button>
@@ -409,11 +419,11 @@
 </div>
 
 <!-- Modal editar vehiculo -->
-<div class="modal modal-xl fade" id="edicion-vehiculo" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+<div class="modal modal-xl fade py-5 mt-5" id="edicion-vehiculo" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
     <div class="modal-dialog modal-lg modal-dialog-centered">
         <div class="modal-content rounded-4 p-5">
 
-            <section class="mb-8 text-center text-lg-start" id="registrar-vehiculo">
+            <section class="text-center text-lg-start" id="registrar-vehiculo">
 
 
                 <form id="formularioEdicionVehiculo" method="post" action="#" class="p-5 formulario-registro-login" enctype="multipart/form-data">
@@ -480,7 +490,7 @@
                     <input type="hidden" name="vehiculo_id">
                     <input type="hidden" name="imagen_original">
 
-                    <div class="mb-3">
+                    <div>
 
                         <button type="button" id="btn-editar-vehiculo" class="btn bg-secondary">Editar</button>
                         <button type="button" class="btn bg-secondary" data-bs-dismiss="modal">Close</button>

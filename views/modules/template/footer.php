@@ -82,8 +82,6 @@
 <script src="views/vendors/list.js/list.min.js"></script>
 <script src="views/assets/js/theme.js"></script>
 
-<!-- Jquery -->
-<script src='https://code.jquery.com/jquery-3.6.0.min.js'></script>
 
 <!-- INICIO SCRIPTS PARA INTEGRAR TOMTOM -->
 

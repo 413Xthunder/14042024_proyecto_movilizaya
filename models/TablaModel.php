@@ -108,7 +108,7 @@ abstract class TablaModel
     
                     if ($i != count($where) - 1) {
     
-                        $sql .= "AND ";
+                        $sql .= " AND ";
                     }
 
                     $i++;

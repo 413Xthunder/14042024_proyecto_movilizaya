@@ -7,7 +7,6 @@ require_once '../../models/ConexionModel.php';
 require_once '../../models/TablaModel.php';
 require_once '../../models/PublicacionModel.php';
 require_once '../../controllers/PublicacionController.php';
-require_once '../../controllers/ArchivoController.php';
 
 $respuesta = [
     'estado' => true,

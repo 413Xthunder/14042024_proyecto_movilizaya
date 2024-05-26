@@ -236,7 +236,7 @@
     <div class="modal-dialog modal-lg modal-dialog-centered">
         <div class="modal-content rounded-4 p-5">
 
-            <section id="registro-login" class="mb-9 mb-lg-10 mb-xxl-11 text-center text-lg-start mt-9">
+            <section id="registro-login" class="text-center text-lg-start">
 
                 <?php if (isset($_SESSION['usuario_id'])) : ?>
 

@@ -1,5 +1,11 @@
 <?php
 
+
+# HACER QUE CADA USUARIO VEA LOS MENSAJES QUE NO HA VISTO (TANTO EN CLEINTE COMO EN CONDUCTOR)
+# ESTARÍA BIEN QUE TE SALIERA EL BOTÓN DE CHAT SIN RECARGAR
+
+
+
 if ($_SERVER['REQUEST_METHOD'] == "POST") {
 
     if (isset($_POST['rol'])) {
@@ -24,6 +30,7 @@ if (isset($_SESSION['rol']) && $_SESSION['rol'] == "conductor") {
     $vehiculos = new VehiculoController("vehiculos");
     $especificaciones = new EspecificacionController();
     $publicaciones = new PublicacionController();
+    $reservas = new ReservaController();
 
     // SACAR LOS VEHÍCULOS DEL USUARIO...
 
@@ -98,7 +105,7 @@ if (isset($_SESSION['rol']) && $_SESSION['rol'] == "conductor") {
 
     // SACAR TODAS LAS PUBLICACIONES DEL USUARIO...
 
-    $select = ["publicaciones.*", "imagen AS vehiculo_imagen", "usuario"];
+    $select = ["publicaciones.*", "imagen AS vehiculo_imagen", "usuario", "usuarios.id AS usuario_id"];
 
     $from = "publicaciones(usuario_id)->publicaciones(vehiculo_id)->vehiculos(id)->vehiculos(usuario_id)->usuarios(id)";
 
@@ -110,15 +117,42 @@ if (isset($_SESSION['rol']) && $_SESSION['rol'] == "conductor") {
 
     // FIN SACAR TODAS LAS PUBLICACIONES DEL USUARIO
 
+    // SACAR TODAS LAS RESERVAS QUE LE HAN HECHO...
+
+    
+    $select = ['reservas.*', 'usuario']; 
+
+    $from = 'reservas(usuario_id)->usuarios(id)';
+
+    $where = array(
+        'publicacion_id' => ['IN', '(SELECT id FROM publicaciones WHERE usuario_id = '. $_SESSION['usuario_id'] .')'],
+        // 'reservas.usuario_id' => $_SESSION['usuario_id'],
+    );
+
+    $bookin = $reservas->ctrSelect($from, $select, $where);
+
+    $aux = [];
+
+    foreach ($bookin as $reservation) {
+
+        $aux[$reservation->publicacion_id] = $reservation;
+
+    }
+
+    $bookin = $aux;
+
+
+    // FIN SACAR TODAS LAS RESERVAS QUE LE HAN HECHO...
+
     // dc($vehicle);
     // dc($posts);
 
-    TemplateController::ctrIncludeSelfPartial(__FILE__ . "-conductor", compact('especificacion', 'vehicle', 'posts'));
+    TemplateController::ctrIncludeSelfPartial(__FILE__ . "-conductor", compact('especificacion', 'vehicle', 'posts', 'bookin'));
 } elseif (isset($_SESSION['rol']) && $_SESSION['rol'] == "cliente") {
 
     $publicaciones = new PublicacionController();
 
-    // SACAR TODAS LAS PUBLICACIONES DEL USUARIO...
+    // SACAR TODAS LAS PUBLICACIONES DE LOS OTROS USUARIO...
 
     $select = ["publicaciones.*", "imagen AS vehiculo_imagen", "usuario"];
 
@@ -126,6 +160,7 @@ if (isset($_SESSION['rol']) && $_SESSION['rol'] == "conductor") {
 
     $where = array(
         'publicaciones.usuario_id' => ['!=', $_SESSION['usuario_id']],
+        'publicaciones.id' => ['NOT IN', '(SELECT publicacion_id FROM reservas)'],
     );
 
     $posts = $publicaciones->ctrSelect($from, $select, $where);
@@ -134,7 +169,34 @@ if (isset($_SESSION['rol']) && $_SESSION['rol'] == "conductor") {
 
     // FIN SACAR TODAS LAS PUBLICACIONES DEL USUARIO
 
-    TemplateController::ctrIncludeSelfPartial(__FILE__ . "-cliente", compact('posts'));
+    // SACAR TODAS LAS RESERVAS DEL USUARIO...
+
+    $select = [
+        "reservas.id AS reserva_id",
+        "numero_personas", 
+        "reservas.info_adicional AS info_reserva", 
+        "reservas.usuario_id AS usuario_reserva_id",
+        "publicaciones.*", 
+        "imagen AS vehiculo_imagen", 
+        "usuarios.id AS usuario_id",
+        "usuario",
+    ];
+
+    $from = "reservas(publicacion_id)->publicaciones(id)->publicaciones(vehiculo_id)->vehiculos(id)->vehiculos(usuario_id)->usuarios(id)";
+
+    $where = array(
+        'publicaciones.id' => ['IN', '(SELECT publicacion_id FROM reservas)'],
+        'reservas.usuario_id' => $_SESSION['usuario_id'],
+    );
+
+    $bookin = $publicaciones->ctrSelect($from, $select, $where);
+
+    // dd($bookin);
+
+    // FIN SACAR TODAS LAS RESERVAS DEL USUARIO...
+
+
+    TemplateController::ctrIncludeSelfPartial(__FILE__ . "-cliente", compact('posts','bookin'));
 } else {
     // Incluyo la plantilla del fichero y le paso las variables
     TemplateController::ctrIncludeSelfPartial(__FILE__);
