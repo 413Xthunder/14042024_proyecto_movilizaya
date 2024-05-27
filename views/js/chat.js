@@ -22,6 +22,8 @@ $(document).ready(function () {
         $("#mensaje-container").empty();
 
         var html = "";
+        var aux_fecha = null;
+        var fecha_actual = "";
 
         data.mensaje.forEach(function (elemento) {
           var fecha = elemento.fecha.toString().substring(0, 10);
@@ -33,12 +35,30 @@ $(document).ready(function () {
           date.setHours(hour);
           date.setMinutes(minute);
 
-          console.log(date);
-
+          aux_fecha = date.getDate().toString().padStart(2,"0") + "/" + (date.getMonth() + 1).toString().padStart(2,"0") + "/" + date.getFullYear();
+          
+          
+          
+          
           html = "";
+          
+          if (aux_fecha != fecha_actual) {
+
+            // console.log(aux_fecha);
+
+            html += `
+            <div class="bg-secondary p-2 rounded-1 mx-auto mt-8 text-center" style="width: 25vw">
+                <b>${aux_fecha}</b>
+            </div>
+            <hr class="titulo mb-4">
+            `
+
+            fecha_actual = aux_fecha;
+
+          }
 
           if (elemento.receptor == receptor) {
-            html = `
+            html += `
                 <div class="bg-primary p-2 ps-3 rounded-bottom-4 rounded-end-4 my-4 me-10 me-auto" style="width: 40vw">
                     <b class="titulo">${emisor_usuario}: </b>
                     <p>${elemento.mensaje}</p>
@@ -60,17 +80,18 @@ $(document).ready(function () {
                 </div>
                 `;
           } else {
-            html = `
+            html += `
                 <div class="bg-outline-primary p-2 ps-3 rounded-bottom-4 rounded-start-4 my-4 ms-10 ms-auto" style="width: 40vw">
                     <b class="titulo">${receptor_usuario}: </b>
                     <p>${elemento.mensaje}</p>
-                    <b class="titulo d-block" style="text-align: right !important;">${date.getHours() + ":" + date.getMinutes()} </b>
+                    <b class="titulo d-block" style="text-align: right !important;">${date.getHours() + ":" + date.getMinutes().toString().padStart(2,"0")} </b>
                 </div>
                 `;
           }
 
           $("#mensaje-container").append(html);
         });
+
       },
       error: function (error) {
         // Swal.fire({

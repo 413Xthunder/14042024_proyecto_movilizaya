@@ -16,6 +16,9 @@
     <!-- Contenido adicional de la plantilla (Se configura desde config.php) -->
     <?= TemplateController::ctrAddContentToHead() ?>
 
+    <!-- PAYPAL -->
+    <script src="https://www.paypal.com/sdk/js?client-id=AQBTBmUiN7DL8hRygw0QoEXPKej0tFW67d-1L1bVpg0mnmeRZgQhcUVX_RODq5Os5ZWVo5vEzu1FNwMR"></script>
+
     <!-- ===============================================-->
     <!--    Favicons-->
     <!-- ===============================================-->
@@ -71,14 +74,17 @@
                             <div class="container d-lg-flex justify-content-lg-end pe-lg-0 w-lg-100">
                                 <ul id="navbar-list" class="navbar-nav mt-2 mt-lg-1 ms-lg-4 ms-xl-8 ms-2xl-9 gap-lg-x1" data-navbar-nav="data-navbar-nav">
 
-                                    <?php if ($modulo == "chat") : ?>
-
-                                    <?php else : ?>
 
 
-                                        <?php if (isset($_SESSION['usuario_id'])) : ?>
+                                    <?php if (isset($_SESSION['usuario_id'])) : ?>
 
-                                            <?php if (isset($_SESSION['rol']) || isset($_POST['rol'])) : ?>
+                                        <?php if (isset($_SESSION['rol']) || isset($_POST['rol'])) : ?>
+
+                                            <?php if ($modulo == "chat") : ?>
+
+                                                <li class="nav-item"> <a class="nav-link nav-bar-item px-0" href="#ir-abajo" title="Ir abajo">Ir abajo</a></li>
+
+                                            <?php else : ?>
 
                                                 <?php $rol = (isset($_SESSION['rol'])) ? $_SESSION['rol'] : $_POST['rol']; ?>
 
@@ -98,26 +104,28 @@
 
                                                 <?php endif ?>
 
-                                            <?php else : ?>
-
-                                                <li class="nav-item"> <a class="nav-link nav-bar-item px-0" href="#conecta-con-otros" title="conecta-con-otros">Conecta con otros</a></li>
-                                                <li class="nav-item"> <a class="nav-link nav-bar-item px-0" href="#sobre-nosotros" title="sobre-nosotros">Sobre nosotros</a></li>
-                                                <li class="nav-item"> <a class="nav-link nav-bar-item px-0" onclick="$('#SelecciónRolUsuario').modal('show')" title="registro-login">Seleccionar rol</a></li>
-
                                             <?php endif ?>
-
-                                            <li class="nav-item"> <a class="nav-link nav-bar-item px-0" href="cerrar-sesion">Cerrar sesión</a></li>
-                                            <li class="nav-item"> <a class="nav-link nav-bar-item px-0" href="#page-top"><span style="color:#e8a474;"><?= $_SESSION['usuario_nombre'] ?></span></a></li>
 
                                         <?php else : ?>
 
                                             <li class="nav-item"> <a class="nav-link nav-bar-item px-0" href="#conecta-con-otros" title="conecta-con-otros">Conecta con otros</a></li>
                                             <li class="nav-item"> <a class="nav-link nav-bar-item px-0" href="#sobre-nosotros" title="sobre-nosotros">Sobre nosotros</a></li>
-                                            <li class="nav-item"> <a class="nav-link nav-bar-item px-0" onclick="$('#Registro-Logueo').modal('show')" title="registro-login">Registro/Login</a></li>
+                                            <li class="nav-item"> <a class="nav-link nav-bar-item px-0" onclick="$('#SelecciónRolUsuario').modal('show')" title="registro-login">Seleccionar rol</a></li>
 
                                         <?php endif ?>
 
+                                        <li class="nav-item"> <a class="nav-link nav-bar-item px-0" href="cerrar-sesion">Cerrar sesión</a></li>
+                                        <li class="nav-item"> <a class="nav-link nav-bar-item px-0" href="#page-top"><span style="color:#e8a474;"><?= $_SESSION['usuario_nombre'] ?></span></a></li>
+
+
+                                    <?php else : ?>
+
+                                        <li class="nav-item"> <a class="nav-link nav-bar-item px-0" href="#conecta-con-otros" title="conecta-con-otros">Conecta con otros</a></li>
+                                        <li class="nav-item"> <a class="nav-link nav-bar-item px-0" href="#sobre-nosotros" title="sobre-nosotros">Sobre nosotros</a></li>
+                                        <li class="nav-item"> <a class="nav-link nav-bar-item px-0" onclick="$('#Registro-Logueo').modal('show')" title="registro-login">Registro/Login</a></li>
+
                                     <?php endif ?>
+
 
                                 </ul>
                             </div>

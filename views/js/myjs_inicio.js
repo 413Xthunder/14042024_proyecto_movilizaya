@@ -343,7 +343,7 @@ function ValidarFormulario(formulario, inputs_names, ids_expresiones) {
       if (id == "numeros") {
         if (
           formulario[inputs_names[i]].value != "" &&
-          !/^[0-9 ]*$/.test(formulario[inputs_names[i]].value)
+          !/^[0-9. ]*$/.test(formulario[inputs_names[i]].value)
         ) {
           validacion.estado = false;
           validacion.errores[codigo].push(
@@ -1287,13 +1287,14 @@ function calcularFechaSiguienteRevision(
 function RegistrarPublicacion(formulario, usuario) {
   // console.log(formulario);
 
-  var campos = ["origen", "destino", "fecha", "hora", "vehiculo"];
+  var campos = ["origen", "destino", "fecha", "hora", "vehiculo", "precio"];
 
   var reglas = [
     ["requerido"],
     ["requerido"],
     ["requerido", "fecha"],
     ["requerido", "hora"],
+    ["requerido", "numeros"],
     ["requerido", "numeros"],
   ];
 
@@ -1309,6 +1310,7 @@ function RegistrarPublicacion(formulario, usuario) {
     var destino = formulario.destino.value;
     var fecha = formulario.fecha.value;
     var hora = formulario.hora.value;
+    var precio = formulario.precio.value;
     var vehiculo_id = formulario.vehiculo.value;
 
     //   Recojo los datos del formulario
@@ -1322,6 +1324,7 @@ function RegistrarPublicacion(formulario, usuario) {
     formData.append("y_destino", formulario.y_destino.value);
     formData.append("fecha", formulario.fecha.value);
     formData.append("hora", formulario.hora.value);
+    formData.append("precio", formulario.precio.value);
     formData.append("info_adicional", formulario.info_adicional.value);
     formData.append("vehiculo", formulario.vehiculo.value);
     formData.append("usuario", formulario.usuario.value);
@@ -1433,6 +1436,8 @@ function RegistrarPublicacion(formulario, usuario) {
                               ":" +
                               date.getMinutes().toString().padStart(2, "0")
                             } </p>
+                            <hr class="ms-3">
+                            <p class="ms-5 m-3"><b class="titulo">Precio: </b> ${precio} € </p>
 
                         </div>
 
@@ -1584,251 +1589,267 @@ function truncarTexto(limite, texto) {
 function InsertarReserva(formulario) {
   // console.log(formulario)
 
-  var campos = ["numero_personas"];
+  if ($("#pagado").prop("checked") == false) {
+    $(formulario)
+      .find("p.visor-de-error-general")
+      .html("Primero debes realizar el pago");
+  } 
+  else {
 
-  var reglas = [["requerido", "numeros"]];
+    // Reseteo todo lo relacionado con la lógica de paypal
+    $("#visor-paypal").text("")
+    $("#pagado").prop("checked", false);
+    $("#paypal-button-container").fadeIn(1000)
 
-  var validacion = ValidarFormulario(formulario, campos, reglas);
+    var campos = ["numero_personas"];
 
-  ImprimirErroresEnInputs(formulario, validacion);
+    var reglas = [["requerido", "numeros"]];
 
-  if (validacion.estado) {
-    // Recojo los datos que serán utilizados dentro del bloque success de la petición ajax
-    var publicacion_id = formulario.publicacion.value;
-    var publicador_id = formulario.publicador_id.value;
-    var publicador = formulario.publicador.value;
+    var validacion = ValidarFormulario(formulario, campos, reglas);
 
-    //   Recojo los datos del formulario
-    var formData = new FormData();
+    ImprimirErroresEnInputs(formulario, validacion);
 
-    formData.append("numero_personas", formulario.numero_personas.value);
-    formData.append("info_adicional", formulario.info_adicional.value);
-    formData.append("publicacion", formulario.publicacion.value);
-    formData.append("usuario", formulario.usuario.value);
+    if (validacion.estado) {
+      // Recojo los datos que serán utilizados dentro del bloque success de la petición ajax
+      var publicacion_id = formulario.publicacion.value;
+      var publicador_id = formulario.publicador_id.value;
+      var publicador = formulario.publicador.value;
+      var precio = formulario.precio.value;
 
-    //   Petición para registrase
-    $.ajax({
-      url: "views/ajax/RegistrarReserva.php",
-      contentType: false,
-      processData: false,
-      type: "POST",
-      data: formData,
-      success: function (data) {
-        // console.log(data);
+      //   Recojo los datos del formulario
+      var formData = new FormData();
 
-        // Quito cualquier emnsaje de error que pueda haber
-        $(formulario).find("p.visor-de-error-general").html("");
+      formData.append("numero_personas", formulario.numero_personas.value);
+      formData.append("info_adicional", formulario.info_adicional.value);
+      formData.append("publicacion", formulario.publicacion.value);
+      formData.append("usuario", formulario.usuario.value);
 
-        // Si el estado es true, y por lo tanto no hay error...
-        if (data.estado) {
-          $(formulario).find(":input:not([type='hidden'])").val("");
+      //   Petición para registrase
+      $.ajax({
+        url: "views/ajax/RegistrarReserva.php",
+        contentType: false,
+        processData: false,
+        type: "POST",
+        data: formData,
+        success: function (data) {
+          // console.log(data);
 
-          $("#registro-reserva").modal("hide");
+          // Quito cualquier emnsaje de error que pueda haber
+          $(formulario).find("p.visor-de-error-general").html("");
 
-          $("#card-publicacion-" + publicacion_id).remove();
+          // Si el estado es true, y por lo tanto no hay error...
+          if (data.estado) {
+            $(formulario).find(":input:not([type='hidden'])").val("");
 
-          if ($("[id^='card-publicacion-']").length == 0) {
-            $("#publicaciones-cards").html(`
-              <div class="d-inline-block" id="sin-publicacion">
-                <h4 class="text-center">¡Aun no hay publicaciones!</h4>
-                <img class="d-block mx-auto" style="width: 18%" src="views/img/gato_amarillo_sin_registros_3.png" alt="">
+            $("#registro-reserva").modal("hide");
+
+            $("#card-publicacion-" + publicacion_id).remove();
+
+            if ($("[id^='card-publicacion-']").length == 0) {
+              $("#publicaciones-cards").html(`
+                <div class="d-inline-block" id="sin-publicacion">
+                  <h4 class="text-center">¡Aun no hay publicaciones!</h4>
+                  <img class="d-block mx-auto" style="width: 18%" src="views/img/gato_amarillo_sin_registros_3.png" alt="">
+                </div>
+              `);
+            }
+
+            var card_reserva = `
+            <div id="card-reserva-${data.bookin[0].reserva_id}" class="product-card swiper-slide col-lg-3 col-md-12 mx-5 p-0" style="background:cornsilk; min-height: 35vh">
+              <div class="product-card-top pb-1" style="min-height: 35vh">
+                  <img style="width: 90%; height:27vh" class="rounded-3 my-auto mx-auto" src="views/img/vehiculos/${data.bookin[0].vehiculo_imagen}" alt="">
+                  <div class="add-section bg-secondary">
+  
+                  <form id="btn-open-chat-${data.bookin[0].reserva_id}" target="blank" class="d-inline" action="chat" method="post">
+                      <input type="hidden" name="receptor" value="${publicador_id}">
+                      <input type="hidden" name="receptor_usuario" value="${publicador}">
+                      <a onclick="$('#btn-open-chat-${data.bookin[0].reserva_id}').submit()" class="cursor-pointer text-light fw-bolder"><span class="uil uil-chat me-1 align-middle"></span>Chat</a>
+                  </form>
+  
+                      <a onclick="$('#modal-info-${data.bookin[0].reserva_id}').modal('show')" class="cursor-pointer text-light fw-bolder"><span class="uil uil-info-circle me-1 align-middle"></span>+info</a>
+  
+                  </div>
               </div>
-            `);
+              <div style="min-height: 0" class="d-flex flex-column h-fit-content product-card-body">
+                  <h6 class="text-success  text-center fs-8 fs-md-11 fs-xxl-7"> `;
+
+            var date = new Date(data.bookin[0].fecha);
+            var [horas, minutos] = data.bookin[0].hora.split(":");
+
+            // Establecer la hora y los minutos en el objeto Date
+            date.setHours(horas);
+            date.setMinutes(minutos);
+
+            var aux_origen = data.bookin[0].origen.substring(
+              data.bookin[0].origen.indexOf(",") + 1,
+              data.bookin[0].origen.indexOf(
+                ",",
+                data.bookin[0].origen.indexOf(",") + 1
+              )
+            );
+            var aux_destino = data.bookin[0].destino.substring(
+              data.bookin[0].destino.indexOf(",") + 1,
+              data.bookin[0].destino.indexOf(
+                ",",
+                data.bookin[0].destino.indexOf(",") + 1
+              )
+            );
+
+            if (aux_origen != aux_destino) {
+              card_reserva +=
+                '<span style="font-size: 60%"> ' +
+                truncarTexto(13, aux_origen) +
+                " - " +
+                truncarTexto(13, aux_destino) +
+                " (" +
+                date.getDate().toString().padStart(2, "0") +
+                "-" +
+                (date.getMonth() + 1).toString().padStart(2, "0") +
+                ") </span><br> ";
+            } else {
+              card_reserva +=
+                '<span style="font-size: 60%"> ' +
+                truncarTexto(13, aux_origen) +
+                " (" +
+                date.getDate().toString().padStart(2, "0") +
+                "-" +
+                (date.getMonth() + 1).toString().padStart(2, "0") +
+                ") </span><br> ";
+            }
+
+            card_reserva += `</h6>
+  
+  
+                  <div class="modal modal-xl fade" style="margin-top:30vh" id="${
+                    "modal-info-" + data.bookin[0].reserva_id
+                  }" tabindex="-1" aria-labelledby="${
+              data.bookin[0].reserva_id
+            }Label" aria-hidden="true">
+                      <div class="modal-dialog">
+                          <div class="modal-content">
+                              <div class="modal-body p-3">
+  
+                                  <div class="row">
+  
+                                      <div class="col" style="width:fit-content ;border-right: 1px black solid">
+  
+                                          <p class="ms-5 m-3"><b class="titulo">Origen: </b> ${
+                                            data.bookin[0].origen
+                                          } </p>
+                                          <hr class="ms-3">
+                                          <p class="ms-5 m-3"><b class="titulo">Destino: </b> ${
+                                            data.bookin[0].destino
+                                          } </p>
+                                          <hr class="ms-3">
+                                          <p class="ms-5 m-3"><b class="titulo">Fecha: </b> ${
+                                            date
+                                              .getDate()
+                                              .toString()
+                                              .padStart(2, "0") +
+                                            "/" +
+                                            (date.getMonth() + 1)
+                                              .toString()
+                                              .padStart(2, "0") +
+                                            "/" +
+                                            date.getFullYear()
+                                          } </p>
+                                          <hr class="ms-3">
+                                          <p class="ms-5 m-3"><b class="titulo">Hora: </b> ${
+                                            date
+                                              .getHours()
+                                              .toString()
+                                              .padStart(2, "0") +
+                                            ":" +
+                                            date
+                                              .getMinutes()
+                                              .toString()
+                                              .padStart(2, "0")
+                                          } </p>
+                                          <hr class="ms-3">
+                                          <p class="ms-5 m-3"><b class="titulo">Precio: </b> ${precio} € </p>
+                                          <hr class="border border-dark">
+                                          <p class="ms-5 m-3"><b class="titulo">Número de personas: </b> ${
+                                            data.bookin[0].numero_personas
+                                          } </p>
+                                          <p class="ms-5 m-3"><b class="titulo">Información de la reserva: </b> ${
+                                            data.bookin[0].info_reserva
+                                          } </p>
+  
+                                      </div>
+  
+                                      <div class="col">
+  
+                                          <p class="ms-5 m-3"><b class="titulo">Publicado por: </b> ${
+                                            data.bookin[0].usuario
+                                          } </p>
+                                          <hr class="ms-3">
+                                          <p class="ms-5 m-3">
+                                              <b class="titulo">Vehiculo: </b> <br>
+                                              <img style="width: 75%; height:27vh" class="rounded-3 d-block mx-auto mt-3" src="views/img/vehiculos/${
+                                                data.bookin[0].vehiculo_imagen
+                                              }" alt="">
+  
+                                          </p>
+  
+                                      </div>
+  
+                                      <div class="col-12">
+  
+                                          <hr class="border border-dark">
+                                          <p class="ms-5 m-3"><b class="titulo">Información adicional: </b> ${
+                                            data.bookin[0].info_adicional
+                                          } </p>
+  
+                                      </div>
+  
+  
+                                  </div>
+  
+                              </div>
+                              <div class="modal-footer p-1">
+                                  <button type="button" onclick="DeleteReserva('${
+                                    data.bookin[0].reserva_id
+                                  }')" class="btn bg-secondary">Cancelar reserva</button>
+                                  <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                              </div>
+                          </div>
+                      </div>
+                  </div>
+  
+  
+  
+              </div>
+          </div>
+            `;
+
+            if ($("[id^='card-reserva-']").length == 0) {
+              $("#reservas-sin-publicacion").remove();
+            }
+
+            $("#reservas-cards").append(card_reserva);
+
+            Swal.fire({
+              title: "Éxito",
+              text: "Reservado",
+              icon: "success",
+            });
           }
-
-          var card_reserva = `
-          <div id="card-reserva-${data.bookin[0].reserva_id}" class="product-card swiper-slide col-lg-3 col-md-12 mx-5 p-0" style="background:cornsilk; min-height: 35vh">
-            <div class="product-card-top pb-1" style="min-height: 35vh">
-                <img style="width: 90%; height:27vh" class="rounded-3 my-auto mx-auto" src="views/img/vehiculos/${data.bookin[0].vehiculo_imagen}" alt="">
-                <div class="add-section bg-secondary">
-
-                <form id="btn-open-chat-${data.bookin[0].reserva_id}" target="blank" class="d-inline" action="chat" method="post">
-                    <input type="hidden" name="receptor" value="${publicador_id}">
-                    <input type="hidden" name="receptor_usuario" value="${publicador}">
-                    <a onclick="$('#btn-open-chat-${data.bookin[0].reserva_id}').submit()" class="cursor-pointer text-light fw-bolder"><span class="uil uil-chat me-1 align-middle"></span>Chat</a>
-                </form>
-
-                    <a onclick="$('#modal-info-${data.bookin[0].reserva_id}').modal('show')" class="cursor-pointer text-light fw-bolder"><span class="uil uil-info-circle me-1 align-middle"></span>+info</a>
-
-                </div>
-            </div>
-            <div style="min-height: 0" class="d-flex flex-column h-fit-content product-card-body">
-                <h6 class="text-success  text-center fs-8 fs-md-11 fs-xxl-7"> `;
-
-          var date = new Date(data.bookin[0].fecha);
-          var [horas, minutos] = data.bookin[0].hora.split(":");
-
-          // Establecer la hora y los minutos en el objeto Date
-          date.setHours(horas);
-          date.setMinutes(minutos);
-
-          var aux_origen = data.bookin[0].origen.substring(
-            data.bookin[0].origen.indexOf(",") + 1,
-            data.bookin[0].origen.indexOf(
-              ",",
-              data.bookin[0].origen.indexOf(",") + 1
-            )
-          );
-          var aux_destino = data.bookin[0].destino.substring(
-            data.bookin[0].destino.indexOf(",") + 1,
-            data.bookin[0].destino.indexOf(
-              ",",
-              data.bookin[0].destino.indexOf(",") + 1
-            )
-          );
-
-          if (aux_origen != aux_destino) {
-            card_reserva +=
-              '<span style="font-size: 60%"> ' +
-              truncarTexto(13, aux_origen) +
-              " - " +
-              truncarTexto(13, aux_destino) +
-              " (" +
-              date.getDate().toString().padStart(2, "0") +
-              "-" +
-              (date.getMonth() + 1).toString().padStart(2, "0") +
-              ") </span><br> ";
-          } else {
-            card_reserva +=
-              '<span style="font-size: 60%"> ' +
-              truncarTexto(13, aux_origen) +
-              " (" +
-              date.getDate().toString().padStart(2, "0") +
-              "-" +
-              (date.getMonth() + 1).toString().padStart(2, "0") +
-              ") </span><br> ";
+          // Si es false...
+          else {
+            // Se imprime el error.
+            $(formulario).find("p.visor-de-error-general").html(data.error);
           }
-
-          card_reserva += `</h6>
-
-
-                <div class="modal modal-xl fade" style="margin-top:30vh" id="${
-                  "modal-info-" + data.bookin[0].reserva_id
-                }" tabindex="-1" aria-labelledby="${
-            data.bookin[0].reserva_id
-          }Label" aria-hidden="true">
-                    <div class="modal-dialog">
-                        <div class="modal-content">
-                            <div class="modal-body p-3">
-
-                                <div class="row">
-
-                                    <div class="col" style="width:fit-content ;border-right: 1px black solid">
-
-                                        <p class="ms-5 m-3"><b class="titulo">Origen: </b> ${
-                                          data.bookin[0].origen
-                                        } </p>
-                                        <hr class="ms-3">
-                                        <p class="ms-5 m-3"><b class="titulo">Destino: </b> ${
-                                          data.bookin[0].destino
-                                        } </p>
-                                        <hr class="ms-3">
-                                        <p class="ms-5 m-3"><b class="titulo">Fecha: </b> ${
-                                          date
-                                            .getDate()
-                                            .toString()
-                                            .padStart(2, "0") +
-                                          "/" +
-                                          (date.getMonth() + 1)
-                                            .toString()
-                                            .padStart(2, "0") +
-                                          "/" +
-                                          date.getFullYear()
-                                        } </p>
-                                        <hr class="ms-3">
-                                        <p class="ms-5 m-3"><b class="titulo">Hora: </b> ${
-                                          date
-                                            .getHours()
-                                            .toString()
-                                            .padStart(2, "0") +
-                                          ":" +
-                                          date
-                                            .getMinutes()
-                                            .toString()
-                                            .padStart(2, "0")
-                                        } </p>
-                                        <hr class="border border-dark">
-                                        <p class="ms-5 m-3"><b class="titulo">Número de personas: </b> ${
-                                          data.bookin[0].numero_personas
-                                        } </p>
-                                        <p class="ms-5 m-3"><b class="titulo">Información de la reserva: </b> ${
-                                          data.bookin[0].info_reserva
-                                        } </p>
-
-                                    </div>
-
-                                    <div class="col">
-
-                                        <p class="ms-5 m-3"><b class="titulo">Publicado por: </b> ${
-                                          data.bookin[0].usuario
-                                        } </p>
-                                        <hr class="ms-3">
-                                        <p class="ms-5 m-3">
-                                            <b class="titulo">Vehiculo: </b> <br>
-                                            <img style="width: 75%; height:27vh" class="rounded-3 d-block mx-auto mt-3" src="views/img/vehiculos/${
-                                              data.bookin[0].vehiculo_imagen
-                                            }" alt="">
-
-                                        </p>
-
-                                    </div>
-
-                                    <div class="col-12">
-
-                                        <hr class="border border-dark">
-                                        <p class="ms-5 m-3"><b class="titulo">Información adicional: </b> ${
-                                          data.bookin[0].info_adicional
-                                        } </p>
-
-                                    </div>
-
-
-                                </div>
-
-                            </div>
-                            <div class="modal-footer p-1">
-                                <button type="button" onclick="DeleteReserva('${
-                                  data.bookin[0].reserva_id
-                                }')" class="btn bg-secondary">Cancelar reserva</button>
-                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-
-
-            </div>
-        </div>
-          `;
-
-          if ($("[id^='card-reserva-']").length == 0) {
-            $("#reservas-sin-publicacion").remove();
-          }
-
-          $("#reservas-cards").append(card_reserva);
-
+        },
+        error: function (error) {
           Swal.fire({
-            title: "Éxito",
-            text: "Reservado",
-            icon: "success",
+            title: "Error",
+            text: "No se pudo reservar",
+            icon: "error",
           });
-        }
-        // Si es false...
-        else {
-          // Se imprime el error.
-          $(formulario).find("p.visor-de-error-general").html(data.error);
-        }
-      },
-      error: function (error) {
-        Swal.fire({
-          title: "Error",
-          text: "No se pudo reservar",
-          icon: "error",
-        });
-        console.log("Error al obtener datos", error);
-      },
-    });
+          console.log("Error al obtener datos", error);
+        },
+      });
+    }
   }
 }
 

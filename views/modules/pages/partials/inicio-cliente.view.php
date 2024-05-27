@@ -55,6 +55,8 @@
                                                     <p class="ms-5 m-3"><b class="titulo">Fecha: </b> <?= date('d/m/Y', strtotime($post->fecha)) ?> </p>
                                                     <hr class="ms-3">
                                                     <p class="ms-5 m-3"><b class="titulo">Hora: </b> <?= date('H:m', strtotime($post->hora)) ?> </p>
+                                                    <hr class="ms-3">
+                                                    <p class="ms-5 m-3"><b class="titulo">Precio: </b> <?= $post->precio ?> € </p>
 
                                                 </div>
 
@@ -82,7 +84,7 @@
 
                                         </div>
                                         <div class="modal-footer p-1">
-                                            <button type="button" class="btn bg-secondary" onclick="$('#registro-reserva').modal('show'); $('#input-publicacion').val('<?= $post->id ?>'); $('#input-publicador').val('<?= $post->usuario_id ?>'); $('#input-publicador-nombre').val('<?= $post->usuario ?>')" data-bs-dismiss="modal">Reservar</button>
+                                            <button type="button" class="btn bg-secondary" onclick="$('#registro-reserva').modal('show'); $('#input-publicacion').val('<?= $post->id ?>'); $('#input-publicador').val('<?= $post->usuario_id ?>'); $('#input-publicador-nombre').val('<?= $post->usuario ?>'); $('#input-precio').val('<?= $post->precio ?>'); EstablecerPrecioDinamico('<?= $post->precio ?>')" data-bs-dismiss="modal">Reservar</button>
                                             <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
                                         </div>
                                     </div>
@@ -171,6 +173,8 @@
                                                     <p class="ms-5 m-3"><b class="titulo">Fecha: </b> <?= date('d/m/Y', strtotime($reservation->fecha)) ?> </p>
                                                     <hr class="ms-3">
                                                     <p class="ms-5 m-3"><b class="titulo">Hora: </b> <?= date('H:m', strtotime($reservation->hora)) ?> </p>
+                                                    <hr class="ms-3">
+                                                    <p class="ms-5 m-3"><b class="titulo">Precio: </b> <?= $reservation->precio ?> € </p>
                                                     <hr class="border border-dark">
                                                     <p class="ms-5 m-3"><b class="titulo">Número de personas: </b> <?= $reservation->numero_personas ?> </p>
                                                     <p class="ms-5 m-3"><b class="titulo">Información de la reserva: </b> <?= $reservation->info_reserva ?> </p>
@@ -260,10 +264,17 @@
                         <ul style="list-style-type: none" class="text-start mt-1 text-danger" data-para-el-codigo="1"></ul>
                     </div>
 
+                    <p> <b class="my-3" id="visor-paypal"></b> </p>
+                    <div class="mt-3" id="paypal-button-container"></div>
+
+
                     <input id="input-publicacion" type="hidden" name="publicacion">
                     <input id="input-publicador" type="hidden" name="publicador_id">
                     <input id="input-publicador-nombre" type="hidden" name="publicador">
+                    <input id="input-precio" type="hidden" name="precio">
                     <input type="hidden" name="usuario" value="<?= $_SESSION['usuario_id'] ?>">
+
+                    <input class="d-none" type="checkbox" name="pagado" id="pagado">
 
                     <div>
 
@@ -281,3 +292,5 @@
         </div>
     </div>
 </div>
+
+<script type="text/javascript" src="views/js/paypal.js"></script>

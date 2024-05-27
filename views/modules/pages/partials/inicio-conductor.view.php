@@ -105,11 +105,11 @@
 
                                 <?php if (isset($bookin[$post->id])) : ?>
 
-                                <form id="btn-open-chat" target="blank" class="d-inline" action="chat" method="post">
-                                    <input type="hidden" name="receptor" value="<?= $bookin[$post->id]->usuario_id ?>">
-                                    <input type="hidden" name="receptor_usuario" value="<?= $bookin[$post->id]->usuario ?>">
-                                    <a onclick="$('#btn-open-chat').submit()" class="cursor-pointer text-light fw-bolder"><span class="uil uil-chat me-1 align-middle"></span>Chat</a>
-                                </form>
+                                    <form id="btn-open-chat" target="blank" class="d-inline" action="chat" method="post">
+                                        <input type="hidden" name="receptor" value="<?= $bookin[$post->id]->usuario_id ?>">
+                                        <input type="hidden" name="receptor_usuario" value="<?= $bookin[$post->id]->usuario ?>">
+                                        <a onclick="$('#btn-open-chat').submit()" class="cursor-pointer text-light fw-bolder"><span class="uil uil-chat me-1 align-middle"></span>Chat</a>
+                                    </form>
 
                                 <?php endif ?>
 
@@ -150,6 +150,8 @@
                                                     <p class="ms-5 m-3"><b class="titulo">Fecha: </b> <?= date('d/m/Y', strtotime($post->fecha)) ?> </p>
                                                     <hr class="ms-3">
                                                     <p class="ms-5 m-3"><b class="titulo">Hora: </b> <?= date('H:m', strtotime($post->hora)) ?> </p>
+                                                    <hr class="ms-3">
+                                                    <p class="ms-5 m-3"><b class="titulo">Precio: </b> <?= number_format($post->precio, 2, ',', '.') ?> € </p>
 
                                                 </div>
 
@@ -273,7 +275,6 @@
                     </div>
 
                 </div>
-
                 <div class="row justify-content-between mb-3">
                     <div class="mb-3 col">
                         <ul style="list-style-type: none" class="text-start mt-1 text-danger" data-para-el-codigo="2"></ul>
@@ -282,6 +283,14 @@
                         <ul style="list-style-type: none" class="text-start mt-1 text-danger" data-para-el-codigo="3"></ul>
                     </div>
                 </div>
+
+
+                <div class="mb-6 col">
+                    <label for="precio" class="form-label">Precio</label>
+                    <input data-codigo="5" type="number" min="0.10" step="0.01" class="form-control" name="precio" id="precio">
+                    <ul style="list-style-type: none" class="text-start mt-4 text-danger" data-para-el-codigo="5"></ul>
+                </div>
+
 
                 <div id="new-post-imgs_car" class="row justify-content-center mb-3">
                     <label for="vehiculo" class="form-label">Vehiculo</label>

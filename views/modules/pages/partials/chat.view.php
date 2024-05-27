@@ -15,6 +15,8 @@
 
             </div>
 
+            <a id="ir-abajo"></a>
+
             <form id="formulario-chat">
 
                 <div class="mb-3 d-flex">

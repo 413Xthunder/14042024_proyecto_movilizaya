@@ -21,6 +21,7 @@ $x_destino = $_POST['x_destino'];
 $y_destino = $_POST['y_destino'];
 $fecha = $_POST['fecha'];
 $hora = $_POST['hora'];
+$precio = $_POST['precio'];
 $info_adicional = $_POST['info_adicional'];
 $vehiculo = $_POST['vehiculo'];
 $usuario = $_POST['usuario'];
@@ -42,6 +43,7 @@ if (date('d-m-Y', strtotime($fecha)) < date('d-m-Y') || (date('d-m-Y', strtotime
         'y_destino' => $y_destino,
         'fecha' => $fecha,
         'hora' => $hora,
+        'precio' => $precio,
         'info_adicional' => $info_adicional,
         'vehiculo_id' => $vehiculo,
         'usuario_id' => $usuario,
