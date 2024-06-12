@@ -1,3 +1,27 @@
+<?php
+
+if ($_SERVER['REQUEST_METHOD'] == "POST") {
+
+    if (isset($_POST['rol'])) {
+
+        $usuarios = new UsuarioController();
+
+        $set = [
+            'rol_id' => $_POST['rol_id'],
+        ];
+
+        $where = [
+            'id' => $_SESSION['usuario_id'],
+        ];
+
+        $users = $usuarios->ctrUpdate($set, $where);
+
+        $_SESSION['rol'] = $_POST['rol'];
+    }
+}
+
+?>
+
 <!DOCTYPE html>
 <html data-bs-theme="light" lang="en-US" dir="ltr">
 
@@ -92,14 +116,27 @@
 
                                                     <li class="nav-item"> <a class="nav-link nav-bar-item px-0" href="#vehiculos" title="tus vehiculo">Vehículos</a></li>
                                                     <li class="nav-item"> <a class="nav-link nav-bar-item px-0" href="#mis-publicaciones" title="mis publicaciones">Mis publicaciones</a></li>
-                                                    <li class="nav-item"> <a class="nav-link nav-bar-item px-0" href="cambiar-rol">Cambiar a cliente</a></li>
+
+                                                    <form id="cambiar_rol" class="d-inline-block cursor-pointer" action="inicio" method="post">
+
+                                                        <li class="nav-item"> <a class="nav-link nav-bar-item px-0" onclick="$('#cambiar_rol').submit()">Cambiar a cliente</a></li>
+                                                        <input value="cliente" type="hidden" name="rol">
+                                                        <input type="hidden" name="rol_id" id="rol_id" value="2">
+
+                                                    </form>
 
 
                                                 <?php elseif ($rol == "cliente") : ?>
 
                                                     <li class="nav-item"> <a class="nav-link nav-bar-item px-0" href="#publicaciones">Publicaciones</a></li>
                                                     <li class="nav-item"> <a class="nav-link nav-bar-item px-0" href="#reservas">Reservas</a></li>
-                                                    <li class="nav-item"> <a class="nav-link nav-bar-item px-0" href="cambiar-rol">Cambiar a conductor</a></li>
+                                                    <form id="cambiar_rol" class="d-inline-block cursor-pointer" action="inicio" method="post">
+
+                                                        <li class="nav-item"> <a class="nav-link nav-bar-item px-0" onclick="$('#cambiar_rol').submit()">Cambiar a conductor</a></li>
+                                                        <input value="conductor" type="hidden" name="rol">
+                                                        <input type="hidden" name="rol_id" id="rol_id" value="1">
+
+                                                    </form>
 
 
                                                 <?php endif ?>

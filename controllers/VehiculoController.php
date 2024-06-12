@@ -55,9 +55,9 @@ class VehiculoController
         return $respuesta;
     }
 
-    public function ctrSelect($select,$campos, $where = null)
+    public function ctrSelect($select,$campos, $where = null, $groupBy = [])
     {
-        $respuesta = (new VehiculoModel)->mdlSelect($select,$campos, $where);
+        $respuesta = (new VehiculoModel)->mdlSelect($select,$campos, $where, $groupBy);
         return $respuesta;
     }
 }

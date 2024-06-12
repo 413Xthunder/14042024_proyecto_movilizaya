@@ -14,7 +14,6 @@ if ($("#map").length > 0) {
     style:
       "https://api.tomtom.com/style/1/style/*?map=2/basic_street-satellite&poi_dynamic-satellite&key=B2qg5FQtz73DS4URxQl6Z47CyC5OWny0", // Estilo de satélite
     });
-    // console.log("AAAAAAAAAAAA");
   // FIN DE INTEGRACIÓN BASE DE TOMTOM
 }
 // Si no existe...

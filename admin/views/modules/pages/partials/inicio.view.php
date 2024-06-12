@@ -42,19 +42,6 @@
                     <div class="row">
                         <div class="col-lg-12">
 
-                            <input type="hidden" id="datos_chart_usuarios_normales_y_premium" value='<?= json_encode($grafica_usuarios_normales_y_premium) ?>'>
-                            <div class="d-flex justify-content-center" id="chart_usuarios_normales_y_premium"></div>
-
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <section class="panel col">
-                <div class="panel-body">
-                    <div class="row">
-                        <div class="col-lg-12">
-
                             <input type="hidden" id="datos_chart_usuarios_activos" value='<?= json_encode($grafica_usuarios_activos) ?>'>
                             <div class="d-flex justify-content-center" id="chart_usuarios_activos"></div>
 
@@ -62,6 +49,7 @@
                     </div>
                 </div>
             </section>
+
 
         </div>
 

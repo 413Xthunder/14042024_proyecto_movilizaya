@@ -1,3 +1,13 @@
+<?php
+
+// if (isset($_SESSION['usurio_id']) && !isset($_SESSION['admin'])) {
+
+//     Go('../inicio');
+
+// }
+
+?>
+
 <!doctype html>
 <html lang="es">
 
@@ -26,7 +36,7 @@
     <link rel="stylesheet" href="views/assets/stylesheets/skins/default.css" />
 
     <!-- Modales plantilla -->
-	<link rel="stylesheet" href="views/assets/vendor/magnific-popup/magnific-popup.css" />
+    <link rel="stylesheet" href="views/assets/vendor/magnific-popup/magnific-popup.css" />
 
     <!-- Head Libs -->
     <script src="views/assets/vendor/modernizr/modernizr.js"></script>
@@ -48,7 +58,7 @@
         <!-- start: header -->
         <header class="header">
             <div class="logo-container">
-                <a href="../1.7.0" class="logo">
+                <a href="inicio" class="logo">
                     <!-- PONER EN LUGAR DEL TEXTO UNA IMAGEN YA CON EL TEXTO CUANDO DECIDA LA FUENTE -->
                     <img src="views/assets/images/logo/logo.png" width="55" height="45" alt="MovilizaYa Admin" />
                 </a>
@@ -60,94 +70,23 @@
             <!-- start: search & user box -->
             <div class="header-right">
 
+                <?php if (isset($_SESSION['usuario_id'])) { ?>
 
-                <span class="separator"></span>
+                    <span class="separator bg-primary"></span>
 
-                <ul class="notifications">
+                    <div id="userbox" class="userbox">
+                        <a href="#" data-toggle="dropdown">
+                            <div class="profile-info" data-lock-name="John Doe" data-lock-email="johndoe@okler.com">
+                                <span class="name text-primary"><?= $_SESSION['usuario'] ?></span>
+                                <span class="role">administrator</span>
+                            </div>
 
-                    <li>
-                        <a href="#" class="dropdown-toggle notification-icon" data-toggle="dropdown">
-                            <i class="fa fa-bell"></i>
-                            <span class="badge">3</span>
                         </a>
 
-                        <div class="dropdown-menu notification-menu">
-                            <div class="notification-title">
-                                <span class="pull-right label label-default">3</span>
-                                Alerts
-                            </div>
-
-                            <div class="content">
-                                <ul>
-                                    <li>
-                                        <a href="#" class="clearfix">
-                                            <div class="image">
-                                                <i class="fa fa-thumbs-down bg-danger"></i>
-                                            </div>
-                                            <span class="title">Server is Down!</span>
-                                            <span class="message">Just now</span>
-                                        </a>
-                                    </li>
-                                    <li>
-                                        <a href="#" class="clearfix">
-                                            <div class="image">
-                                                <i class="fa fa-lock bg-warning"></i>
-                                            </div>
-                                            <span class="title">User Locked</span>
-                                            <span class="message">15 minutes ago</span>
-                                        </a>
-                                    </li>
-                                    <li>
-                                        <a href="#" class="clearfix">
-                                            <div class="image">
-                                                <i class="fa fa-signal bg-success"></i>
-                                            </div>
-                                            <span class="title">Connection Restaured</span>
-                                            <span class="message">10/10/2016</span>
-                                        </a>
-                                    </li>
-                                </ul>
-
-                                <hr />
-
-                                <div class="text-right">
-                                    <a href="#" class="view-more">View All</a>
-                                </div>
-                            </div>
-                        </div>
-                    </li>
-                </ul>
-
-                <span class="separator"></span>
-
-                <div id="userbox" class="userbox">
-                    <a href="#" data-toggle="dropdown">
-                        <figure class="profile-picture">
-                            <img src="views/assets/images/!logged-user.jpg" alt="Joseph Doe" class="img-circle" data-lock-picture="views/assets/images/!logged-user.jpg" />
-                        </figure>
-                        <div class="profile-info" data-lock-name="John Doe" data-lock-email="johndoe@okler.com">
-                            <span class="name">John Doe Junior</span>
-                            <span class="role">administrator</span>
-                        </div>
-
-                        <i class="fa custom-caret"></i>
-                    </a>
-
-                    <div class="dropdown-menu">
-                        <ul class="list-unstyled">
-                            <li class="divider"></li>
-                            <li>
-                                <a role="menuitem" tabindex="-1" href="pages-user-profile.html"><i class="fa fa-user"></i> My Profile</a>
-                            </li>
-                            <li>
-                                <a role="menuitem" tabindex="-1" href="#" data-lock-screen="true"><i class="fa fa-lock"></i> Lock Screen</a>
-                            </li>
-                            <li>
-                                <a role="menuitem" tabindex="-1" href="pages-signin.html"><i class="fa fa-power-off"></i> Logout</a>
-                            </li>
-                        </ul>
                     </div>
-                </div>
+
+                <?php } ?>
+
             </div>
             <!-- end: search & user box -->
         </header>

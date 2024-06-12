@@ -23,7 +23,7 @@
         <div class="row mb-6 mb-lg-7 mb-xl-10">
             <h3 class="mb-3 fs-8 fs-md-7 fs-xxl-6 text-success fw-bold text-center text-lg-start text-capitalize">Conecta con otros</h3>
             <h1 class="fs-5 fs-md-3 fs-xxl-2 text-secondary text-capitalize mb-7 mb-lg-7 text-center text-lg-start">
-                No más escusas, <span class="fw-bold">movilízate ya</span>
+                No más excusas, <span class="fw-bold">movilízate ya</span>
             </h1>
 
             <div class="col-12 col-lg-4 mb-5 mb-lg-0 px-lg-2 px-xxl-3">
@@ -209,20 +209,20 @@
     <!-- Sección de contadores -->
     <section class="mb-8">
         <div class="row g-4">
-            <div class="col-12 col-lg-4 text-center"><img class="mb-3 icono-contador" src="views/img/Icon_contador_1.png" alt="" />
-                <h1 class="text-secondary fs-4 fs-lg-3 fs-xl-2 counter-delivared" data-countup='{"endValue":9124201,"autoIncreasing":true}' style="font-variant-numeric: lining-nums proportional-nums;">0</h1>
+            <div class="col-12 col-lg-4 text-center"><img style="height: 9vh; width: 6vw" class="mb-3 icono-contador" src="views/img/Icon_contador_1.png" alt="" />
+                <h1 id="contador-viajes-totales" class="text-secondary fs-4 fs-lg-3 fs-xl-2 counter-delivared" data-countup='{"endValue":<?= $users[0]->contadores ?>}' style="font-variant-numeric: lining-nums proportional-nums;">0</h1>
                 <p class="text-success fs-7 fs-xl-6 fw-bold mb-0">
-                    Transportes <br class="d-none d-xl-block d-xxl-none" /> realizados</p>
+                    Viajes <br class="d-none d-xl-block d-xxl-none" /> totales</p>
             </div>
-            <div class="col-12 col-lg-4 text-center"><img class="mb-3 icono-contador" src="views/img/Icon_contador_2.png" alt="" />
-                <h1 class="text-secondary fs-4 fs-lg-3 fs-xl-2" data-countup='{"endValue":36487}' style="font-variant-numeric: lining-nums proportional-nums;"> 0</h1>
+            <div class="col-12 col-lg-4 text-center"><img style="height: 9vh; width: 6vw" class="mb-3 icono-contador" src="views/img/Icon_contador_2.png" alt="" />
+                <h1 id="contador-usuarios" class="text-secondary fs-4 fs-lg-3 fs-xl-2" data-countup='{"endValue":<?= $users[1]->contadores ?>}' style="font-variant-numeric: lining-nums proportional-nums;"> 0</h1>
                 <p class="text-success fs-7 fs-xl-6 fw-bold mb-0">
-                    Clientes <br class="d-none d-xl-block d-xxl-none" />felices </p>
+                    Usuarios <br class="d-none d-xl-block d-xxl-none" /> </p>
             </div>
-            <div class="col-12 col-lg-4 text-center"><img class="mb-3 icono-contador" src="views/img/Icon_contador_3.png" alt="" />
-                <h1 class="text-secondary fs-4 fs-lg-3 fs-xl-2" data-countup='{"endValue":400,"suffix":"+"}' style="font-variant-numeric: lining-nums proportional-nums;"> 0</h1>
+            <div class="col-12 col-lg-4 text-center"><img style="height: 9vh; width: 6vw" class="mb-3 icono-contador" src="views/img/Icon_contador_3.png" alt="" />
+                <h1 id="contador-vehiculos" class="text-secondary fs-4 fs-lg-3 fs-xl-2" data-countup='{"endValue":<?= $users[2]->contadores ?>}' style="font-variant-numeric: lining-nums proportional-nums;"> 0</h1>
                 <p class="text-success fs-7 fs-xl-6 fw-bold mb-0">
-                    Regalos <br class="d-none d-xl-block d-xxl-none" />Disponebles </p>
+                    Vehículos <br class="d-none d-xl-block d-xxl-none" /> </p>
             </div>
         </div>
     </section>
@@ -232,7 +232,7 @@
 
 
 <!-- Modal registrarse/loguearse -->
-<div class="modal fade" id="Registro-Logueo" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+<div style="margin-top:15vh; height:80vh" class="modal fade" id="Registro-Logueo" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
     <div class="modal-dialog modal-lg modal-dialog-centered">
         <div class="modal-content rounded-4 p-5">
 
@@ -292,7 +292,7 @@
                         <div class="mb-3">
 
                             <button type="button" id="btn-registrase" class="btn bg-secondary">Registrarse</button>
-                            <button type="button" class="btn bg-secondary" data-bs-dismiss="modal">Close</button>
+                            <button type="button" class="btn bg-secondary" data-bs-dismiss="modal">Cerrar</button>
 
 
                         </div>
@@ -310,7 +310,7 @@
 
 
 <!-- Modal seleccion de rol -->
-<div class="modal fade" id="SelecciónRolUsuario" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+<div style="margin-top:15vh; height:80vh; max-height: 1000px" class="modal fade" id="SelecciónRolUsuario" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
     <div class="modal-dialog modal-lg modal-dialog-centered">
         <div class="modal-content rounded-4">
 
@@ -339,11 +339,12 @@
 
                     <input value="conductor" class="d-none" type="radio" name="rol" id="rol-0">
                     <input value="cliente" class="d-none" type="radio" name="rol" id="rol-1">
+                    <input type="hidden" name="rol_id" id="rol_id" value="0">
 
                 </div>
                 <div class="modal-footer">
                     <button class="btn bg-secondary">Entrar</button>
-                    <button type="button" class="btn bg-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn bg-secondary" data-bs-dismiss="modal">Cerrar</button>
                 </div>
 
             </form>

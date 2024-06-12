@@ -1,10 +1,12 @@
+// Verifico si el elemento con id "map" existe en la página
 if ($("#map").length > 0) {
-  // Opciones del SearchBox del mapa de tomtom
+
+  // Configuro las opciones del SearchBox del mapa de TomTom
   var options = {
     searchOptions: {
       key: "B2qg5FQtz73DS4URxQl6Z47CyC5OWny0",
       language: "es-ES",
-      limit: 6,
+      limit: 6, // Límite máximo de resultados de búsqueda
     },
     autocompleteOptions: {
       key: "B2qg5FQtz73DS4URxQl6Z47CyC5OWny0",
@@ -12,41 +14,49 @@ if ($("#map").length > 0) {
     },
   };
 
-  // Hay más opciones al final del todo!!!!
-
+  // Inicializo el SearchBox con las opciones configuradas
   var ttSearchBox = new tt.plugins.SearchBox(tt.services, options);
+  // Creo una instancia para manejar los marcadores de búsqueda en el mapa
   var searchMarkersManager = new SearchMarkersManager(map);
+
+  // Defino los eventos para el SearchBox
   ttSearchBox.on("tomtom.searchbox.resultsfound", handleResultsFound);
-  // DESCOMENTAR PARA DEPURACIÓN
-  // ttSearchBox.on("tomtom.searchbox.resultsfound", function (data) {
-  //     console.log(data)
-  //   })
   ttSearchBox.on("tomtom.searchbox.resultselected", handleResultSelection);
   ttSearchBox.on("tomtom.searchbox.resultfocused", handleResultSelection);
   ttSearchBox.on("tomtom.searchbox.resultscleared", handleResultClearing);
+
+  // Añado el SearchBox al mapa en la posición "top-left"
   map.addControl(ttSearchBox, "top-left");
 
+  // Manejo el evento de resultados encontrados
   function handleResultsFound(event) {
     var results = event.data.results.fuzzySearch.results;
 
+    // Si no hay resultados, limpio los marcadores
     if (results.length === 0) {
       searchMarkersManager.clear();
     }
+
+    // Dibujo los resultados en el mapa y ajusto la vista
     searchMarkersManager.draw(results);
     fitToViewport(results);
   }
 
+  // Manejo la selección de un resultado
   function handleResultSelection(event) {
     var result = event.data.result;
 
+    // Si el resultado es de tipo "category" o "brand", no hago nada
     if (result.type === "category" || result.type === "brand") {
       return;
     }
 
+    // Dibujo el marcador del resultado seleccionado y ajusto la vista
     searchMarkersManager.draw([result]);
     fitToViewport(result);
   }
 
+  // Ajusto la vista del mapa para incluir todos los marcadores
   function fitToViewport(markerData) {
     if (!markerData || (markerData instanceof Array && !markerData.length)) {
       return;
@@ -62,6 +72,7 @@ if ($("#map").length > 0) {
     map.fitBounds(bounds, { padding: 100, linear: true });
   }
 
+  // Obtengo los límites geográficos de los datos del marcador
   function getBounds(data) {
     var btmRight;
     var topLeft;
@@ -78,10 +89,12 @@ if ($("#map").length > 0) {
     return [btmRight, topLeft];
   }
 
+  // Manejo el evento de limpiar resultados
   function handleResultClearing() {
     searchMarkersManager.clear();
   }
 
+  // Constructor para gestionar los marcadores de búsqueda
   function SearchMarkersManager(map, options) {
     this.map = map;
     this._options = options || {};
@@ -89,9 +102,10 @@ if ($("#map").length > 0) {
     this.markers = {};
   }
 
+  // Dibujo los marcadores en el mapa
   SearchMarkersManager.prototype.draw = function (poiList) {
     this._poiList = poiList;
-    this.clear();
+    this.clear(); // Limpio los marcadores existentes
     this._poiList.forEach(function (poi) {
       var markerId = poi.id;
       var poiOpts = {
@@ -108,6 +122,7 @@ if ($("#map").length > 0) {
     }, this);
   };
 
+  // Limpio todos los marcadores del mapa
   SearchMarkersManager.prototype.clear = function () {
     for (var markerId in this.markers) {
       var marker = this.markers[markerId];
@@ -117,6 +132,7 @@ if ($("#map").length > 0) {
     this._lastClickedMarker = null;
   };
 
+  // Constructor para crear un marcador de búsqueda
   function SearchMarker(poiData, options) {
     this.poiData = poiData;
     this.options = options || {};
@@ -128,12 +144,14 @@ if ($("#map").length > 0) {
     this.marker.setLngLat([lon, this.poiData.position.lat]);
   }
 
+  // Añado el marcador al mapa
   SearchMarker.prototype.addTo = function (map) {
     this.marker.addTo(map);
     this._map = map;
     return this;
   };
 
+  // Creo el elemento HTML para el marcador
   SearchMarker.prototype.createMarker = function () {
     var elem = document.createElement("div");
     elem.className = "tt-icon-marker-black tt-search-marker";
@@ -150,19 +168,22 @@ if ($("#map").length > 0) {
     return elem;
   };
 
+  // Remuevo el marcador del mapa
   SearchMarker.prototype.remove = function () {
     this.marker.remove();
     this._map = null;
   };
 
-  // Opciones adicionales
+  // Configuro opciones adicionales para el SearchBox
   ttSearchBox.updateOptions({
-    minNumberOfCharacters: 5,
-    showSearchButton: false,
+    minNumberOfCharacters: 5, // Número mínimo de caracteres antes de buscar
+    showSearchButton: false, // No mostrar el botón de búsqueda
     labels: {
-      placeholder: "Busca un lugar...",
+      placeholder: "Busca un lugar...", // Texto del placeholder
     },
   });
 
+  // Ejecuto una consulta inicial vacía
   ttSearchBox.query();
 }
+

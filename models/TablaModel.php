@@ -39,7 +39,7 @@ abstract class TablaModel
         return $result->fetchAll(PDO::FETCH_OBJ);
     }
 
-    public function mdlSelect($select, $campos, $where)
+    public function mdlSelect($select, $campos, $where, $groupBy)
     {
 
 
@@ -51,14 +51,25 @@ abstract class TablaModel
 
         $sql = "";
 
+        // dc($selecciones);
+
         // SELECCION......
         foreach ($selecciones as $i => $seleccion) {
 
-            // La el select actual...
-            $seleccion_actual = [
-                'tabla' => substr($seleccion, 0, strpos($seleccion, '(')),
-                'referencia' => substr(substr($seleccion, strpos($seleccion, '(') + 1), 0, -1),
-            ];
+            if (count($selecciones) > 1) {
+
+                // La el select actual...
+                $seleccion_actual = [
+                    'tabla' => substr($seleccion, 0, strpos($seleccion, '(')),
+                    'referencia' => substr(substr($seleccion, strpos($seleccion, '(') + 1), 0, -1),
+                ];
+
+            }
+            else {
+                // La el select actual...
+                $seleccion_actual['tabla'] = $seleccion;
+            }
+
 
             // Para iniciar la cadena sql...
             if ($i == 0) {
@@ -118,6 +129,14 @@ abstract class TablaModel
     
                 $sql .= "WHERE id = :id ";
             }
+
+        }
+
+        // dc(count($groupBy));
+
+        if (count($groupBy) > 0) {
+
+            $sql .= " GROUP BY " . implode(",", $groupBy) . " ";
 
         }
 

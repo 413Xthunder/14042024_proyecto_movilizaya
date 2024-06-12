@@ -6,20 +6,55 @@
             <h2 class="titulo">Publicaciones</h2>
         </div>
 
+        <form action="inicio" method="post" class="p-5 formulario-registro-login border-0">
+
+            <div class="row justify-content-between mb-3">
+
+                <div class="mb-3 col">
+                    <label for="origen" class="form-label">Origen</label>
+                    <input type="text" value="<?= str_replace('%', '', $origen) ?>" class="form-control" name="origen">
+                </div>
+                <div class="mb-3 col">
+                    <label for="destino" class="form-label">Destino</label>
+                    <input type="text" value="<?= str_replace('%', '', $destino) ?>" class="form-control" name="destino">
+                </div>
+
+            </div>
+
+            <div class="mb-3 row justify-content-center">
+                <label for="fecha_matriculacion" class="form-label">Etiquetas</label>
+                <?php foreach ($especificacion as $EspData) : ?>
+
+                    <input <?= (isset($_POST['especificaciones']) && is_array($_POST['especificaciones']) && in_array($EspData->id, $_POST['especificaciones']) && isset($_POST['filtrado']))? 'checked' : null ?> value="<?= $EspData->id ?>" name="especificaciones[]" type="checkbox" class="btn-check" id="btn-check-<?= $EspData->id ?>" autocomplete="off">
+                    <label class="btn btn-secondary col-3 mx-1" for="btn-check-<?= $EspData->id ?>"><?= $EspData->especificacion ?></label>
+
+                <?php endforeach ?>
+            </div>
+
+            <div class="mb-3">
+
+                <input type="submit" class="btn bg-secondary" value="Buscar" name="filtrado">
+                <input type="submit" class="btn bg-secondary" value="Quitar filtros">
+
+            </div>
+
+        </form>
+
         <div id="publicaciones-cards" class="row justify-content-center">
 
             <?php if (count($posts) > 0) : ?>
 
+                <?php $i = 0 ?>
 
                 <?php foreach ($posts as $post) : ?>
 
-                    <div id="card-publicacion-<?= $post->id ?>" class="product-card swiper-slide col-lg-3 col-md-12 mx-5 p-0" style="background:cornsilk; min-height: 35vh">
+                    <div id="card-publicacion-<?= $post->id ?>" class="product-card swiper-slide col-xl-3 col-lg-5 col-md-12 mx-5 p-0 <?= ($i >= 3) ? "d-none" : null ?> limitado" style="background:cornsilk; min-height: 35vh">
                         <div class="product-card-top pb-1" style="min-height: 35vh">
                             <img style="width: 90%; height:27vh" class="rounded-3 my-auto mx-auto" src="views/img/vehiculos/<?= $post->vehiculo_imagen ?>" alt="">
-                            <div class="add-section bg-secondary">
+                            <div class="d-flex bg-secondary justify-content-center p-2 ps-3 pe-3">
 
 
-                                <a onclick="$('#<?= $post->id ?>').modal('show')" class="cursor-pointer text-light fw-bolder"><span class="uil uil-info-circle me-1 align-middle"></span>+info</a>
+                                <a style="font-size: 100%;" onclick="$('#<?= $post->id ?>').modal('show')" class="titulo-hover cursor-pointer text-light fw-bolder d-flex mx-auto"><span style="font-size: 100%;" class="uil uil-info-circle me-1"></span>+info</a>
 
                             </div>
                         </div>
@@ -39,8 +74,8 @@
                             </h6>
 
 
-                            <div class="modal modal-xl fade" style="margin-top:30vh" id="<?= $post->id ?>" tabindex="-1" aria-labelledby="<?= $post->id ?>Label" aria-hidden="true">
-                                <div class="modal-dialog">
+                            <div class="modal modal-xl fade" style="margin-top:24vh; height: 80vh" id="<?= $post->id ?>" tabindex="-1" aria-labelledby="<?= $post->id ?>Label" aria-hidden="true">
+                                <div class="modal-dialog modal-dialog-scrollable">
                                     <div class="modal-content">
                                         <div class="modal-body p-3">
 
@@ -85,7 +120,7 @@
                                         </div>
                                         <div class="modal-footer p-1">
                                             <button type="button" class="btn bg-secondary" onclick="$('#registro-reserva').modal('show'); $('#input-publicacion').val('<?= $post->id ?>'); $('#input-publicador').val('<?= $post->usuario_id ?>'); $('#input-publicador-nombre').val('<?= $post->usuario ?>'); $('#input-precio').val('<?= $post->precio ?>'); EstablecerPrecioDinamico('<?= $post->precio ?>')" data-bs-dismiss="modal">Reservar</button>
-                                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
                                         </div>
                                     </div>
                                 </div>
@@ -96,7 +131,20 @@
                         </div>
                     </div>
 
+                    <?php $i++ ?>
+
                 <?php endforeach ?>
+
+                <?php if (count($posts) > 3) : ?>
+
+                    <div class="d-bloc mt-5 btn-vermas">
+
+                        <button class="btn btn-gradient fs-8 d-block mx-auto" id="btn-publicacion-in" onclick="VerMas('publicaciones-cards')"><span>Ver más</span></button>
+
+                    </div>
+
+                <?php endif ?>
+
 
             <?php else : ?>
 
@@ -120,24 +168,26 @@
 
         <div id="reservas-cards" class="row justify-content-center">
 
+
+
             <?php if (count($bookin) > 0) : ?>
 
+                <?php $i = 0 ?>
 
                 <?php foreach ($bookin as $reservation) : ?>
 
-                    <div id="card-reserva-<?= $reservation->reserva_id ?>" class="product-card swiper-slide col-lg-3 col-md-12 mx-5 p-0" style="background:cornsilk; min-height: 35vh">
+                    <div id="card-reserva-<?= $reservation->reserva_id ?>" class="product-card swiper-slide col-xl-3 col-lg-5 col-md-12 mx-5 p-0 <?= ($i >= 3) ? "d-none" : null ?> limitado" style="background:cornsilk; min-height: 35vh">
+                        <span id="card-publicaciones-mensajes-sin-leer-<?= $reservation->usuario_id ?>"> </span>
                         <div class="product-card-top pb-1" style="min-height: 35vh">
                             <img style="width: 90%; height:27vh" class="rounded-3 my-auto mx-auto" src="views/img/vehiculos/<?= $reservation->vehiculo_imagen ?>" alt="">
-                            <div class="add-section bg-secondary">
+                            <div class="d-flex bg-secondary justify-content-center p-2 ps-3 pe-3">
 
-
-
-                                <form id="btn-open-chat-<?= $reservation->id ?>" target="blank" class="d-inline" action="chat" method="post">
+                                <form id="btn-open-chat-<?= $reservation->id ?>" target="blank" class="d-inline-block mx-auto" action="chat" method="post">
                                     <input type="hidden" name="receptor" value="<?= $reservation->usuario_id ?>">
                                     <input type="hidden" name="receptor_usuario" value="<?= $reservation->usuario ?>">
-                                    <a onclick="$('#btn-open-chat-<?= $reservation->id ?>').submit()" class="cursor-pointer text-light fw-bolder"><span class="uil uil-chat me-1 align-middle"></span>Chat</a>
+                                    <a style="font-size: 100%;" onclick="$('#btn-open-chat-<?= $reservation->id ?>').submit()" class="titulo-hover cursor-pointer text-light fw-bolder d-flex mx-auto"><span style="font-size: 100%;" class="uil uil-chat me-1"></span>Chat</a>
                                 </form>
-                                <a onclick="$('#modal-info-<?= $reservation->reserva_id ?>').modal('show')" class="cursor-pointer text-light fw-bolder"><span class="uil uil-info-circle me-1 align-middle"></span>+info</a>
+                                <a style="font-size: 100%;" onclick="$('#modal-info-<?= $reservation->reserva_id ?>').modal('show')" class="titulo-hover cursor-pointer text-light fw-bolder d-flex mx-auto"><span style="font-size: 100%;" class="uil uil-info-circle me-1"></span>+info</a>
 
                             </div>
                         </div>
@@ -157,8 +207,8 @@
                             </h6>
 
 
-                            <div class="modal modal-xl fade" style="margin-top:30vh" id="modal-info-<?= $reservation->reserva_id ?>" tabindex="-1" aria-labelledby="<?= $reservation->reserva_id ?>Label" aria-hidden="true">
-                                <div class="modal-dialog">
+                            <div class="modal modal-xl fade" style="margin-top:24vh; height: 80vh" id="modal-info-<?= $reservation->reserva_id ?>" tabindex="-1" aria-labelledby="<?= $reservation->reserva_id ?>Label" aria-hidden="true">
+                                <div class="modal-dialog modal-dialog-scrollable">
                                     <div class="modal-content">
                                         <div class="modal-body p-3">
 
@@ -206,7 +256,7 @@
                                         </div>
                                         <div class="modal-footer p-1">
                                             <button type="button" onclick="DeleteReserva('<?= $reservation->reserva_id ?>')" class="btn bg-secondary">Cancelar reserva</button>
-                                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
                                         </div>
                                     </div>
                                 </div>
@@ -217,7 +267,19 @@
                         </div>
                     </div>
 
+                    <?php $i++ ?>
+
                 <?php endforeach ?>
+
+                <?php if (count($bookin) > 3) : ?>
+
+                    <div class="d-bloc mt-5 btn-vermas">
+
+                        <button class="btn btn-gradient fs-8 d-block mx-auto" id="btn-publicacion-in" onclick="VerMas('reservas-cards')"><span>Ver más</span></button>
+
+                    </div>
+
+                <?php endif ?>
 
             <?php else : ?>
 
@@ -238,7 +300,7 @@
 
 
 <!-- Modal registrar reserva -->
-<div class="modal modal-xl fade" id="registro-reserva" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+<div style="margin-top:15vh; height:80vh" class="modal modal-xl fade" id="registro-reserva" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
     <div class="modal-dialog modal-lg modal-dialog-centered">
         <div class="modal-content rounded-4 p-5">
 
@@ -253,9 +315,9 @@
                     <p class="text-danger visor-de-error-general"></p>
 
                     <div class="mb-3">
-                        <label for="numero_personas" class="form-label">Número de personas</label>
-                        <input data-codigo="0" type="number" min="1" class="form-control" name="numero_personas" id="numero_personas">
-                        <ul style="list-style-type: none" class="text-start mt-1 text-danger" data-para-el-codigo="0"></ul>
+                        <!-- <label for="numero_personas" class="form-label">Número de personas</label> -->
+                        <input class="d-none" value="1" data-codigo="0" type="number" min="1" max="1" class="form-control" name="numero_personas" id="numero_personas">
+                        <!-- <ul style="list-style-type: none" class="text-start mt-1 text-danger" data-para-el-codigo="0"></ul> -->
                     </div>
 
                     <div class="mb-3">
@@ -279,7 +341,7 @@
                     <div>
 
                         <button type="button" onclick="InsertarReserva(this.form)" id="btn-registrar-reserva" class="btn bg-secondary">Reservar</button>
-                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
 
 
                     </div>

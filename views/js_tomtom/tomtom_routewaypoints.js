@@ -12,7 +12,6 @@ if ($("#map").length > 0) {
     if (!startPoint) {
       // Si no hay un punto de inicio, establecer el punto clicado como punto de inicio
       startPoint = addMarker(clickedPoint);
-      // console.log("Punto de inicio establecido en:", startPoint.getLngLat());
 
       let JsonDatosCiudadOrigen =
         "https://api.openrouteservice.org/geocode/reverse?api_key=5b3ce3597851110001cf62489e58b976cac14020908ab15d726b2545&point.lon=" +
@@ -23,7 +22,6 @@ if ($("#map").length > 0) {
       fetch(JsonDatosCiudadOrigen)
         .then((response) => response.json())
         .then((data) => {
-          // console.log(data);
 
           if (!("locality" in data.features[0].properties)) {
             startPoint = null;
@@ -68,7 +66,6 @@ if ($("#map").length > 0) {
     } else if (!endPoint) {
       // Si hay un punto de inicio pero no hay un punto final, establecer el punto clicado como punto final
       endPoint = addMarker(clickedPoint);
-      // console.log("Punto final establecido en:", endPoint.getLngLat());
 
       let JsonDatosCiudadOrigen =
         "https://api.openrouteservice.org/geocode/reverse?api_key=5b3ce3597851110001cf62489e58b976cac14020908ab15d726b2545&point.lon=" +
@@ -79,16 +76,12 @@ if ($("#map").length > 0) {
       fetch(JsonDatosCiudadOrigen)
         .then((response) => response.json())
         .then((data) => {
-          // console.log(data);
 
           if (!("locality" in data.features[0].properties)) {
             endPoint = null;
             markers[1].remove();
-            // console.log(markers);
             markers.pop();
-            // console.log(markers);
           } else {
-            // console.log(markers);
 
             $("#formularioNuevaPublicacion")
               .find("#x_destino")
@@ -102,7 +95,6 @@ if ($("#map").length > 0) {
               .find("#destino")
               .val(data.features[0].properties.label);
 
-            // let JsonDatosRuta = "http://router.project-osrm.org/route/v1/driving/" + startPoint.getLngLat().lng.toFixed(5) + "," + startPoint.getLngLat().lat.toFixed(5) + ";" + endPoint.getLngLat().lng.toFixed(5) + "," + endPoint.getLngLat().lat.toFixed(5) + "?geometries=geojson&steps=true"
             let JsonDatosRuta =
               "https://api.openrouteservice.org/v2/directions/driving-car?api_key=5b3ce3597851110001cf62489e58b976cac14020908ab15d726b2545&start=" +
               startPoint.getLngLat().lng.toFixed(5) +
@@ -117,7 +109,6 @@ if ($("#map").length > 0) {
             fetch(JsonDatosRuta)
               .then((response) => response.json())
               .then((data) => {
-                // console.log(data);
                 // Obtener las coordenadas de la ruta original
                 var coordenadas = data.features[0].geometry.coordinates;
 
@@ -242,7 +233,6 @@ if ($("#map").length > 0) {
 
     $("#formularioNuevaPublicacion").find("#origen").val("");
 
-    // console.log("Marcadores y líneas limpiados");
   }
 
   // Manejar clic en el botón para limpiar marcadores y la línea

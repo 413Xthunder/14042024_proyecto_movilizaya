@@ -20,13 +20,17 @@ $data = json_decode(file_get_contents("php://input"));
 $usuario = $data->usuario;
 $password = $data->password;
 
-$where = array(
-    'usuario' => $usuario,
-    'password' => $password,
-    'admin' => 1,
-);
+$sql = "
+    SELECT usuarios.*, rol  
+    FROM usuarios LEFT JOIN roles ON usuarios.rol_id = roles.id 
+    WHERE usuario LIKE '$usuario' 
+    AND password LIKE '$password' 
+    AND admin = 1 
+";
 
-$user = $usuarios->ctrGetWhere($where);
+$user = $usuarios->ctrRaw($sql);
+
+// $user = $usuarios->ctrGetWhere($where);
 
 if (count($user) != 1) {
 
@@ -44,8 +48,15 @@ else {
 
     $_SESSION['usuario_id'] = $user[0]->id;
     $_SESSION['usuario_nombre'] = $user[0]->usuario;
-    $_SESSION['premium'] = $user[0]->premium;
     $_SESSION['activo'] = $user[0]->activo;
+
+    if ($user[0]->rol != "") {
+
+        $_SESSION['rol'] = $user[0]->rol;
+        
+    }
+
+    $respuesta['rol'] = $user[0]->rol;
 
 }
 

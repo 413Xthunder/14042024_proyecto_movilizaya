@@ -32,7 +32,7 @@ function ValidarFormulario(formulario, inputs_names, ids_expresiones) {
   
         // No admite ningún espacio en blanco
         if (id == "sin_espacios") {
-          if (!/^\S+$/.test(formulario[inputs_names[i]].value)) {
+          if (!/^\S+$/.test(formulario[inputs_names[i]].value) && formulario[inputs_names[i]].value != "") {
             validacion.estado = false;
             validacion.errores[i].push(
               "El campo " + inputs_names[i] + " no admite espacios en blanco"

@@ -18,12 +18,6 @@ $adjusted_users = array_map(function ($user) {
     $condicional_1 = ($user->admin == 1 && $user->activo == 0);
     $condicional_2 = ($user->admin == 1 && $user->activo == 1) || ($user->admin == 0 && $user->activo == 0);
 
-    $user->premium = '
-        <button id="usuarios-premiumbutton-' . $user->id . '" class="bg-none border-0 ' . ($condicional_1 ? "d-inline" : 'd-none') . '" onclick="AlternarPremium(' . $user->id . ')" title="Establece/Quita premium">' . ($user->premium == 0 ? "<i class='fa-solid fa-circle' style='color: #00ff00;'></i>" : "<i class='fa-solid fa-circle' style='color: #ff0000;'></i>") . '</button>
-        <button id="usuarios-disabled-premiumbutton-' . $user->id . '" class="bg-none border-0 ' . ($condicional_2 ? "d-inline" : 'd-none') . '" title="Deshabilitado"><i class="fa-solid fa-circle" style="color: #efd58d;"></i></button>
-        <input id="usuarios-premium-' . $user->id . '" type="hidden" value="' . $user->premium . '">
-    ';
-
     $activo = $user->activo;
 
     $user->activo = '

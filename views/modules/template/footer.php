@@ -8,44 +8,105 @@
                         <a class="navbar-brand me-lg-auto cursor-pointer" href="#page-top"><img class="w-50 w-sl-100 img-fluid" src="views/img/Logo.png" alt="" /></a>
                     </div>
                     <div>
-                        <div class="mb-2"> <a class="links" href="#">home</a></div>
-                        <div class="mb-2"> <a class="links" href="#about">about</a></div>
-                        <div class="mb-2"> <a class="links" href="#products">catalog</a></div>
-                        <div class="mb-2"> <a class="links" href="#review">
-                                review
-                            </a></div><a class="links" href="#support">
-                            support
-                        </a>
+
+
+                        <?php if (isset($_SESSION['usuario_id'])) : ?>
+
+                            <?php if (isset($_SESSION['rol']) || isset($_POST['rol'])) : ?>
+
+                                <?php if ($modulo == "chat") : ?>
+
+                                    <!-- <li class="nav-item"> <a class="nav-link nav-bar-item px-0" href="#ir-abajo" title="Ir abajo">Ir abajo</a></li> -->
+
+                                <?php else : ?>
+
+                                    <?php $rol = (isset($_SESSION['rol'])) ? $_SESSION['rol'] : $_POST['rol']; ?>
+
+                                    <?php if ($rol == "conductor") : ?>
+
+
+                                        <div class="mb-2"> <a class="links" href="#vehiculos">Vehículos</a></div>
+                                        <div class="mb-2"> <a class="links" href="#mis-publicaciones">Mis publicaciones</a></div>
+
+                                        <form id="cambiar_rol" class="d-inline-block cursor-pointer" action="inicio" method="post">
+
+                                            <div class="mb-2"> <a class="links" onclick="$('#cambiar_rol').submit()">Cambiar a cliente</a></div>
+
+                                            <input value="cliente" type="hidden" name="rol">
+                                            <input type="hidden" name="rol_id" id="rol_id" value="2">
+
+                                        </form>
+
+
+                                    <?php elseif ($rol == "cliente") : ?>
+
+                                        <div class="mb-2"> <a class="links" href="#publicaciones">Publicaciones</a></div>
+                                        <div class="mb-2"> <a class="links" href="#reservas">Reservas</a></div>
+                                        <form id="cambiar_rol" class="d-inline-block cursor-pointer" action="inicio" method="post">
+
+                                            <div class="mb-2"> <a class="links" onclick="$('#cambiar_rol').submit()">Cambiar a conductor</a></div>
+                                            <input value="conductor" type="hidden" name="rol">
+                                            <input type="hidden" name="rol_id" id="rol_id" value="1">
+
+                                        </form>
+
+
+                                    <?php endif ?>
+
+                                <?php endif ?>
+
+                            <?php else : ?>
+
+                                <div class="mb-2"> <a class="links" href="#conecta-con-otros">Conecta con otros</a></div>
+                                <div class="mb-2"> <a class="links" href="#sobre-nosotros">Sobre nosotros</a></div>
+                                <div class="mb-2"> <a class="links" onclick="$('#SelecciónRolUsuario').modal('show')">Seleccionar rol</a></div>
+
+                            <?php endif ?>
+
+
+                        <?php else : ?>
+
+                            <div class="mb-2"> <a class="links" href="#conecta-con-otros">Conecta con otros</a></div>
+                            <div class="mb-2"> <a class="links" href="#sobre-nosotros">Sobre nosotros</a></div>
+
+                        <?php endif ?>
+
+
+
+
                     </div>
                 </div>
                 <div class="col-6 col-md-4">
                     <div class="mb-3 mb-md-5">
-                        <h3 class="fs-9 fs-md-8 fw-bold mb-0" style="color: #FFF0D3;">User Account</h3>
+                        <h3 class="fs-9 fs-md-8 fw-bold mb-0" style="color: #FFF0D3;">Cuenta de usuario</h3>
                     </div>
                     <div>
-                        <div class="mb-2"> <a class="links" href="#!">sign up</a></div>
-                        <div class="mb-2"> <a class="links" href="#!">log in </a></div>
-                        <div class="mb-2"> <a class="links" href="#!">edit profile</a></div>
-                        <div class="mb-2"> <a class="links" href="#!">
-                                history
-                            </a></div><a class="links" href="#!">
-                            refund
-                        </a>
+
+                        <?php if (isset($_SESSION['usuario_id'])) : ?>
+
+                            <div class="mb-2"> <a class="links" href="cerrar-sesion">Cerrar sesión</a></div>
+
+                        <?php else : ?>
+
+                            <div class="mb-2"> <a class="links" onclick="$('#Registro-Logueo').modal('show')">Registro/Login</a></div>
+
+                        <?php endif ?>
+
                     </div>
                 </div>
                 <div class="col-12 col-md-4">
                     <div class="row g-4 g-sm-6 g-md-0">
                         <div class="col-6 col-md-12 mb-md-7">
-                            <h3 class="fs-9 fs-md-8 fw-bold mb-3" style="color: #FFF0D3;">Follow Us At</h3>
+                            <h3 class="fs-9 fs-md-8 fw-bold mb-3" style="color: #FFF0D3;">Siguenos</h3>
                             <div class="d-flex align-items-center"> <a class="social-icon me-2" href="#!"><span class="uil uil-facebook fs-8"></span></a><a class="social-icon me-2" href="#!"><span class="uil uil-linkedin fs-8"></span></a><a class="social-icon me-2" href="#!"><span class="uil uil-youtube fs-8"></span></a><a class="social-icon" href="#!"><span class="uil uil-twitter fs-8"></span></a></div>
                         </div>
                         <div class="col-6 col-md-12">
                             <div class="mb-3">
-                                <p class="fs-9 fs-md-8 fw-bold lh-nomal mb-0" style="color: #FFF0D3;"> Contact </p>
+                                <p class="fs-9 fs-md-8 fw-bold lh-nomal mb-0" style="color: #FFF0D3;"> Contacto </p>
                             </div>
                             <div class="fs-10 fs-md-9">
-                                <p class="mb-0 text-white opacity-70"> Obito Uchiha</p>
-                                <p class="mb-0 text-white opacity-70"> Konoha, Leaf Village</p>
+                                <p class="mb-0 text-white opacity-70"> email: alexander.martin.lopez@gmail.com </p>
+                                <p class="mb-0 text-white opacity-70"> tlf: 123456789</p>
                             </div>
                         </div>
                     </div>
@@ -55,7 +116,7 @@
     </div>
     <div class="bg-success py-2 py-md-3 position-relative terms-condition">
         <div class="overley-background"></div>
-        <div class="container py-12 text-div text-md-end"><a class="links ms-md-4" href="#!" title="F.A.Q"> F.A.Q </a><a class="links ms-3 ms-md-4" href="#!" title="Cookies Policy"> Cookies Policy</a><a class="links ms-3 ms-md-4" href="#!" title="Legal Terms"> Legal Terms </a><a class="links ms-3 ms-md-4" href="#!" title="Privacy Policy"> Privacy Policy</a></div>
+        <div class="container py-12 text-div text-md-center"><a class="links ms-md-4"> Web creada por Alexander Martín López </a></div>
     </div>
 </footer>
 </div>
@@ -106,9 +167,9 @@
 
 <script>
     $(document).ready(function() {
-      $('#registrar-publicacion').fadeOut(1);
+        $('#registrar-publicacion').fadeOut(1);
     });
-  </script>
+</script>
 
 <!-- Mi script -->
 <script type="text/javascript" src="views/js/myjs_inicio.js"></script>

@@ -27,7 +27,7 @@ $sql = "
     SELECT * FROM usuarios 
     WHERE usuario LIKE '$usuario' 
     OR email LIKE '$email' 
-    OR tlf LIKE '$tlf' 
+    OR (tlf LIKE '$tlf' AND tlf IS NOT NULL)  
 ";
 
 $user = $usuarios->ctrRaw($sql);

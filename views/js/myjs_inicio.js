@@ -24,7 +24,7 @@ function MostrarFormulario(formulario_a_mostrar) {
 
             <div class="mb-3">
                 <label for="email" class="form-label">Email</label>
-                <input data-codigo="2" type="text" class="form-control" name="email" id="email" autocomplete="username>
+                <input data-codigo="2" type="text" class="form-control" name="email" id="email" autocomplete="username">
                 <ul style="list-style-type: none" class="text-start mt-1 text-danger" data-para-el-codigo="2"></ul>
             </div>
 
@@ -115,6 +115,11 @@ $(document).ready(function () {
   $("#btn-registrase").on("click", Registrase);
 });
 
+// Función que determina el formulario que se va a mostrar por defecto
+$(document).ready(function () {
+  MostrarFormulario(1);
+});
+
 function Registrase() {
   // console.log(this.form.usuario.value);
   // Recojo el formulario...
@@ -128,7 +133,7 @@ function Registrase() {
       ["texto_y_numeros", "requerido"],
       ["texto_y_numeros", "sin_espacios", "requerido"],
       ["email", "requerido"],
-      ["telefono", "requerido"],
+      ["telefono"],
     ]
   );
 
@@ -142,7 +147,7 @@ function Registrase() {
       usuario: formulario.usuario.value,
       password: formulario.password.value,
       email: formulario.email.value,
-      tlf: formulario.tlf.value,
+      tlf: formulario.tlf.value.trim() != "" ? formulario.tlf.value : null,
     };
 
     //   Paso los datos a cadena
@@ -165,8 +170,8 @@ function Registrase() {
           // vacío los inputs del formulario
           $(formulario).find(":input").val("");
 
-          // Se esconde el modal de logueo/registro
-          $("#Registro-Logueo").modal("hide");
+          // Se cambia el formulario de registro por el de login...
+          MostrarFormulario(1);
 
           Swal.fire({
             title: "Éxito",
@@ -196,12 +201,6 @@ function Registrase() {
 }
 
 function Loguearse() {
-  // console.log(this.form.usuario);
-
-  // Le envio this.form
-  // Puedo enviar el nombre para construir el objeto inputs
-  // Le envio las expresones regulares
-
   // Recojo el formulario en una variable, ya dentro de la petición ajax this cambia de significado
   var formulario = this.form;
 
@@ -236,51 +235,53 @@ function Loguearse() {
       type: "POST",
       data: formDataJSON,
       success: function (data) {
-        // console.log(data);
-
         // Quito cualquier emnsaje de error que pueda haber
         $(formulario).find("p.visor-de-error-general").html("");
 
         // Si el estado es true, y por lo tanto no hay error...
         if (data.respuesta.estado) {
-          var html_boton_modal_selector_de_rol = `
-            <button type="button" class="border-0 bg-transparent col-6 d-block m-auto" data-bs-toggle="modal" data-bs-target="#SelecciónRolUsuario">
-                <div class="card border border-dark text-center card-rol" style="width:100%">
-                    <img style="width:8vw; padding-top: 20px" src="https://cdn-icons-png.flaticon.com/256/6101/6101519.png" class="card-img-top m-auto" alt="...">
-                    <div class="card-body">
-                        <h3 class="titulo p-2">Elegir rol</h3> 
-                    </div>
-                </div>
-            </button>
-          `;
+          if (data.respuesta.rol != null) {
+            window.location = "inicio";
+          } else {
+            var html_boton_modal_selector_de_rol = `
+              <button type="button" class="border-0 bg-transparent col-6 d-block m-auto" data-bs-toggle="modal" data-bs-target="#SelecciónRolUsuario">
+                  <div class="card border border-dark text-center card-rol" style="width:100%">
+                      <img style="width:8vw; padding-top: 20px" src="https://cdn-icons-png.flaticon.com/256/6101/6101519.png" class="card-img-top m-auto" alt="...">
+                      <div class="card-body">
+                          <h3 class="titulo p-2">Elegir rol</h3> 
+                      </div>
+                  </div>
+              </button>
+            `;
 
-          // Cambio el formulario por un botón que habrirá el modal, ya que en este punto el usuario estará logueado
-          $("#registro-login").html(html_boton_modal_selector_de_rol);
+            // Cambio el formulario por un botón que habrirá el modal, ya que en este punto el usuario estará logueado
+            $("#registro-login").html(html_boton_modal_selector_de_rol);
 
-          // Cambio el contenido del navbar
-          $("#navbar-list").html(
-            `
-            <li class="nav-item"> <a class="nav-link nav-bar-item px-0" href="#conecta-con-otros" title="conecta-con-otros">Conecta con otros</a></li>
-            <li class="nav-item"> <a class="nav-link nav-bar-item px-0" href="#sobre-nosotros" title="sobre-nosotros">Sobre nosotros</a></li>
-            <li class="nav-item"> <a class="nav-link nav-bar-item px-0" onclick="$('#SelecciónRolUsuario').modal('show')" title="registro-login">Seleccionar rol</a></li>
-            <li class="nav-item"> <a class="nav-link nav-bar-item px-0" href="cerrar-sesion">Cerrar sesión</a></li>
-            <li class="nav-item"> <a class="nav-link nav-bar-item px-0" href="#page-top"><span style="color:#e8a474;">${formData.usuario}</span></a></li>
-            `
-          );
+            // Cambio el contenido del navbar
+            $("#navbar-list").html(
+              `
+              <li class="nav-item"> <a class="nav-link nav-bar-item px-0" href="#conecta-con-otros" title="conecta-con-otros">Conecta con otros</a></li>
+              <li class="nav-item"> <a class="nav-link nav-bar-item px-0" href="#sobre-nosotros" title="sobre-nosotros">Sobre nosotros</a></li>
+              <li class="nav-item"> <a class="nav-link nav-bar-item px-0" onclick="$('#SelecciónRolUsuario').modal('show')" title="registro-login">Seleccionar rol</a></li>
+              <li class="nav-item"> <a class="nav-link nav-bar-item px-0" href="cerrar-sesion">Cerrar sesión</a></li>
+              <li class="nav-item"> <a class="nav-link nav-bar-item px-0" href="#page-top"><span style="color:#e8a474;">${formData.usuario}</span></a></li>
+              `
+            );
 
-          // Elimina el atributo onclick del botón, por lo que se elimina el evento
-          $("#btn-entrar").removeAttr("onclick");
+            // Elimina el atributo onclick del botón, por lo que se elimina el evento
+            $("#btn-entrar").removeAttr("onclick");
 
-          // Le añado el nuevo evento para abrir el modal de rol
-          $("#btn-entrar").on("click", function () {
+            // Le añado el nuevo evento para abrir el modal de rol
+            $("#btn-entrar").on("click", function () {
+              $("#SelecciónRolUsuario").modal("show");
+            });
+
+            // Se esconde el modal de logueo/registro
+            $("#Registro-Logueo").modal("hide");
+
+            // Se muestra el modal de selección de rol
             $("#SelecciónRolUsuario").modal("show");
-          });
-
-          // Se esconde el modal de logueo/registro
-          $("#Registro-Logueo").modal("hide");
-
-          // Se muestra el modal de selección de rol
-          $("#SelecciónRolUsuario").modal("show");
+          }
         }
         // Si es false...
         else {
@@ -300,13 +301,9 @@ function Loguearse() {
       },
     });
   }
-
-  // console.log(validacion);
 }
 
 function ValidarFormulario(formulario, inputs_names, ids_expresiones) {
-  // console.log(formulario[inputs_names[0]].value)
-
   var validacion = {
     estado: true,
     errores: [],
@@ -500,8 +497,10 @@ function FijarRol(rol) {
 
   if (rol == 0) {
     $("#card-rol-" + (rol + 1)).removeClass("fijar-card-rol");
+    $("#rol_id").val("1");
   } else {
     $("#card-rol-" + (rol - 1)).removeClass("fijar-card-rol");
+    $("#rol_id").val("2");
   }
 }
 
@@ -1351,13 +1350,13 @@ function RegistrarPublicacion(formulario, usuario) {
           $("#btn-publicacion-in").removeClass("d-none").addClass("d-block");
 
           var card_html = `
-          <div id="card-publicacion-${data.respuesta.requerido.last_insert_post}" class="product-card swiper-slide col-3 mx-5 p-0" style="background:cornsilk; min-height: 35vh">
+          <div id="card-publicacion-${data.respuesta.requerido.last_insert_post}" class="product-card swiper-slide col-xl-3 col-lg-5 col-md-12 mx-5 p-0" style="background:cornsilk; min-height: 35vh">
           <div class="product-card-top pb-1" style="min-height: 35vh">
               <img style="width: 90%; height:27vh" class="rounded-3 my-auto mx-auto" src="views/img/vehiculos/${vehiculo_img}" alt="">
-              <div class="add-section bg-secondary"> 
+              <div class="d-flex bg-secondary justify-content-center p-2 ps-3 pe-3"> 
 
-                <a onclick="$('#${data.respuesta.requerido.last_insert_post}').modal('show')" class="cursor-pointer text-light fw-bolder"><span class="uil uil-info-circle me-1 align-middle"></span>+info</a>
-                <a class="fs-10 fs-md-9 d-flex flex-column flex-xl-row align-items-center text-light fw-bold cursor-pointer" onclick="EliminarPublicacion('${data.respuesta.requerido.last_insert_post}')"><span class="uil uil-trash-alt me-1 align-middle"></span>Eliminar</a>
+                <a style="font-size: 100%;" onclick="$('#${data.respuesta.requerido.last_insert_post}').modal('show')" class="titulo-hover cursor-pointer text-light fw-bolder d-flex mx-auto"><span style="font-size: 100%;" class="uil uil-info-circle me-1 align-middle"></span>+info</a>
+                <a style="font-size: 100%;" class="titulo-hover cursor-pointer text-light fw-bolder d-flex mx-auto" onclick="EliminarPublicacion('${data.respuesta.requerido.last_insert_post}')"><span style="font-size: 100%;" class="uil uil-trash-alt me-1 align-middle"></span>Eliminar</a>
 
               </div>
           </div>
@@ -1593,13 +1592,11 @@ function InsertarReserva(formulario) {
     $(formulario)
       .find("p.visor-de-error-general")
       .html("Primero debes realizar el pago");
-  } 
-  else {
-
+  } else {
     // Reseteo todo lo relacionado con la lógica de paypal
-    $("#visor-paypal").text("")
+    $("#visor-paypal").text("");
     $("#pagado").prop("checked", false);
-    $("#paypal-button-container").fadeIn(1000)
+    $("#paypal-button-container").fadeIn(1000);
 
     var campos = ["numero_personas"];
 
@@ -1655,18 +1652,19 @@ function InsertarReserva(formulario) {
             }
 
             var card_reserva = `
-            <div id="card-reserva-${data.bookin[0].reserva_id}" class="product-card swiper-slide col-lg-3 col-md-12 mx-5 p-0" style="background:cornsilk; min-height: 35vh">
+            <div id="card-reserva-${data.bookin[0].reserva_id}" class="product-card swiper-slide col-xl-3 col-lg-5 col-md-12 mx-5 p-0" style="background:cornsilk; min-height: 35vh">
+            <span id="card-publicaciones-mensajes-sin-leer-${publicador_id}"> </span>
               <div class="product-card-top pb-1" style="min-height: 35vh">
                   <img style="width: 90%; height:27vh" class="rounded-3 my-auto mx-auto" src="views/img/vehiculos/${data.bookin[0].vehiculo_imagen}" alt="">
-                  <div class="add-section bg-secondary">
+                  <div class="d-flex bg-secondary justify-content-center p-2 ps-3 pe-3">
   
-                  <form id="btn-open-chat-${data.bookin[0].reserva_id}" target="blank" class="d-inline" action="chat" method="post">
+                  <form id="btn-open-chat-${data.bookin[0].reserva_id}" target="blank" class="d-inline-block mx-auto" action="chat" method="post">
                       <input type="hidden" name="receptor" value="${publicador_id}">
                       <input type="hidden" name="receptor_usuario" value="${publicador}">
-                      <a onclick="$('#btn-open-chat-${data.bookin[0].reserva_id}').submit()" class="cursor-pointer text-light fw-bolder"><span class="uil uil-chat me-1 align-middle"></span>Chat</a>
+                      <a style="font-size: 100%;" onclick="$('#btn-open-chat-${data.bookin[0].reserva_id}').submit()" class="titulo-hover cursor-pointer text-light fw-bolder d-flex mx-auto"><span style="font-size: 100%;" class="uil uil-chat me-1"></span>Chat</a>
                   </form>
   
-                      <a onclick="$('#modal-info-${data.bookin[0].reserva_id}').modal('show')" class="cursor-pointer text-light fw-bolder"><span class="uil uil-info-circle me-1 align-middle"></span>+info</a>
+                      <a style="font-size: 100%;" onclick="$('#modal-info-${data.bookin[0].reserva_id}').modal('show')" class="titulo-hover cursor-pointer text-light fw-bolder d-flex mx-auto"><span style="font-size: 100%;" class="uil uil-info-circle me-1"></span>+info</a>
   
                   </div>
               </div>
@@ -1911,4 +1909,107 @@ function DeleteReserva(reserva_id) {
       console.log("Error al obtener datos", error);
     },
   });
+}
+
+// Función para sacar los mensajes sin leer del usuario
+$(document).ready(function () {
+  //   Recojo los datos del formulario
+  var formData = new FormData();
+
+  setInterval(function () {
+    if (
+      $(document).find("span[id^='card-publicaciones-mensajes-sin-leer-']")
+        .length > 0
+    ) {
+      //   Petición para registrase
+      $.ajax({
+        url: "views/ajax/GetMensajesSinLeer.php",
+        contentType: false,
+        processData: false,
+        type: "POST",
+        data: formData,
+        success: function (data) {
+          // console.log(data);
+
+          var aux = {};
+          data.forEach(function (elemento) {
+            if (!(elemento.usuario_id in aux)) {
+              aux[elemento.usuario_id] = 0;
+            }
+
+            if (elemento.visto == 0) {
+              aux[elemento.usuario_id]++;
+            }
+          });
+
+          console.log(aux);
+
+          for (let usuario_id in aux) {
+            // console.log(usuario_id, aux[usuario_id])
+
+            if (aux[usuario_id] > 0) {
+              // console.log(usuario_id)
+
+              $("#card-publicaciones-mensajes-sin-leer-" + usuario_id).html(
+                `<b class="text-light rounded-3 bg-danger ms-3 p-1 float-end position-absolute" style="width:fit-content"> Mensajes sin leer (${aux[usuario_id]})</b>`
+              );
+            } else {
+              $("#card-publicaciones-mensajes-sin-leer-" + usuario_id).html(``);
+            }
+          }
+        },
+        error: function (error) {
+          console.log("Error al obtener los mensajes sin leer", error);
+        },
+      });
+    }
+  }, 1000);
+});
+
+// Función para actualizar periodicamente los contadores de la página de inicio
+$(document).ready(function () {
+  setInterval(function () {
+    // Si existe los contenedores de los contadores...
+    if ($("#contador-viajes-totales").length > 0) {
+      $.ajax({
+        url: "views/ajax/GetContadores.php",
+        contentType: false,
+        processData: false,
+        success: function (data) {
+          // console.log(data);
+
+          // Si el estado es true, y por lo tanto no hay error...
+          if (data.estado) {
+            $("#contador-viajes-totales").text(data.contadores[0].contadores);
+            $("#contador-usuarios").text(data.contadores[1].contadores);
+            $("#contador-vehiculos").text(data.contadores[2].contadores);
+          }
+          // Si es false...
+          else {
+            console.log(data.error);
+          }
+        },
+        error: function (error) {
+          console.log("Error al obtener datos", error);
+        },
+      });
+    }
+  }, 10000);
+});
+
+function VerMas(id_elemento_padre) {
+  // Selecciono todos los elementos que queden sin mostrar
+  var elementos_restantes = $("#" + id_elemento_padre).find(".limitado.d-none");
+
+  for (var i = 0; i < 3; i++) {
+    $(elementos_restantes[i]).removeClass("d-none");
+  }
+
+  console.log(i);
+
+  if (elementos_restantes.length <= 3) {
+    $("#" + id_elemento_padre)
+      .find(".btn-vermas")
+      .fadeOut();
+  }
 }

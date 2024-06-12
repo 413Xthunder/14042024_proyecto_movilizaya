@@ -17,7 +17,6 @@ $(document).ready(function () {
       type: "POST",
       data: formData,
       success: function (data) {
-        // console.log(data);
 
         $("#mensaje-container").empty();
 
@@ -37,14 +36,10 @@ $(document).ready(function () {
 
           aux_fecha = date.getDate().toString().padStart(2,"0") + "/" + (date.getMonth() + 1).toString().padStart(2,"0") + "/" + date.getFullYear();
           
-          
-          
-          
           html = "";
           
           if (aux_fecha != fecha_actual) {
 
-            // console.log(aux_fecha);
 
             html += `
             <div class="bg-secondary p-2 rounded-1 mx-auto mt-8 text-center" style="width: 25vw">

@@ -93,6 +93,7 @@
 /* Poner a la izquierda el serachbox */
 .dataTables_wrapper .dataTables_filter {
     width:25%;
+    margin-right: 10px;
 }
 
 /* estilos serachbox */

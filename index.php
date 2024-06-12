@@ -24,6 +24,7 @@ include_once 'controllers/ErrorController.php';
     include_once 'models/EspecificacionModel.php';
     include_once 'models/PublicacionModel.php';
     include_once 'models/ReservaModel.php';
+        include_once 'models/MensajeModel.php';
 
     // CONTROLADORES
     include_once 'controllers/UsuarioController.php';
@@ -33,6 +34,7 @@ include_once 'controllers/ErrorController.php';
     include_once 'controllers/EspecificacionController.php';
     include_once 'controllers/PublicacionController.php';
     include_once 'controllers/ReservaController.php';
+        include_once 'controllers/MensajeController.php';
 
     $template = new TemplateController;
     return $template->ctrGoTemplate();

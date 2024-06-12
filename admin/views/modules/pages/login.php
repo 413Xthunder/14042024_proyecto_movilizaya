@@ -1,72 +1,48 @@
 <?php
 
-    $usu = new UsuarioController;
-    echo $usu->ctrLogin();
-    echo $usu->ctrRegistrarse();
+$error_general = "";
 
-?>
+if (isset($_POST['usuario'])) {
 
-<!--::regervation_part start::-->
-<section class="regervation_part section_padding">
-        <div class="container">
-            <div class="row align-items-center regervation_content">
-                <div class="col-lg-8">
-                    <div class="regervation_part_iner">
-                        <form method="POST">
-                            <h2>Login</h2>
-                                <div class="form-group col-md-8">
-                                    <p>Usuario</p>
-                                    <input name="usuario" type="text" class="form-control" placeholder="Usuario">
+    $usuarios = new UsuarioController();
 
-                                </div>
+    $where = [
+        'usuario' => $_POST['usuario'],
+        'password' => $_POST['password'],
+    ];
 
-                                <div class="form-group col-md-8">
-                                    <p>Password</p>
-                                    <input name="password" type="text" class="form-control" placeholder="Password">
+    $user = $usuarios->ctrGetWhere($where);
 
-                                </div>
 
-                            <div class="regerv_btn">
-                                <button name="login" class="btn_2">Login</button>
-                            </div>
-                            
-                        </form>
-                    </div>
-                </div>
-                <div class="col-lg-8">
-                    <hr>
-                    <div class="regervation_part_iner">
-                        <form method="POST">
-                            <h2>Registro</h2>
+    if (count($user) != 1) {
 
-                                <div class="form-group col-md-8">
-                                    <p>Nombre</p>
-                                    <input name="nombre" type="text" class="form-control" placeholder="Usuario">
-                                </div>
-                            
-                                <div class="form-group col-md-8">
-                                    <p>Usuario</p>
-                                    <input name="usuario" type="text" class="form-control" placeholder="Usuario">
-                                </div>
+        $error_general = "Estas credenciales no coinciden con ningún usuario";
 
-                                <div class="form-group col-md-8">
-                                    <p>Password</p>
-                                    <input name="password" type="text" class="form-control" placeholder="Password">
-                                </div>
+    }
+    else {
 
-                            <div class="regerv_btn">
-                                <button name="registro" class="btn_2">Registrarse</button>
-                            </div>
-                            
-                        </form>
-                    </div>
-                </div>
-                <div class="col-lg-4 col-md-6">
-                    <div class="reservation_img">
-                        <img src="views/img/reservation.png" alt="" class="reservation_img_iner">
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-    <!--::regervation_part end::-->
+        $_SESSION['usuario_id'] = $user[0]->id;
+        $_SESSION['usuario'] = $user[0]->usuario;
+        $_SESSION['admin'] = $user[0]->admin;
+
+    }
+
+    
+}
+
+if (isset($_SESSION['usuario_id']) && isset($_SESSION['admin']) && $_SESSION['admin'] == 0) {
+
+    Go('inicio');
+    
+}
+elseif (isset($_SESSION['usuario_id']) && !isset($_SESSION['admin'])) {
+
+    Go('../inicio');
+
+}
+else {
+    
+    TemplateController::ctrIncludeSelfPartial(__FILE__, compact('error_general'));
+
+}
+

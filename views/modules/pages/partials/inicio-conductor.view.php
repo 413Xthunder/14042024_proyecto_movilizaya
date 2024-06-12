@@ -98,23 +98,34 @@
 
                 <?php foreach ($posts as $post) : ?>
 
-                    <div id="card-publicacion-<?= $post->id ?>" class="product-card swiper-slide col-lg-3 col-md-12 mx-5 p-0" style="background:cornsilk; min-height: 35vh">
+                    <div id="card-publicacion-<?= $post->id ?>" class="product-card swiper-slide col-xl-3 col-lg-5 col-md-12 mx-5 p-0" style="background:cornsilk; min-height: 35vh">
+                        <?php if (isset($bookin[$post->id])) : ?>
+
+                            <span id="card-publicaciones-mensajes-sin-leer-<?= $bookin[$post->id]->usuario_id ?>"> </span>
+
+                        <?php endif ?>
+
                         <div class="product-card-top pb-1" style="min-height: 35vh">
                             <img style="width: 90%; height:27vh" class="rounded-3 my-auto mx-auto" src="views/img/vehiculos/<?= $post->vehiculo_imagen ?>" alt="">
-                            <div class="add-section bg-secondary">
+
+                            <div class="d-flex bg-secondary justify-content-center p-2 ps-3 pe-3">
 
                                 <?php if (isset($bookin[$post->id])) : ?>
 
-                                    <form id="btn-open-chat" target="blank" class="d-inline" action="chat" method="post">
+                                    <form id="btn-open-chat" target="blank" class="d-inline-block mx-auto" action="chat" method="post">
                                         <input type="hidden" name="receptor" value="<?= $bookin[$post->id]->usuario_id ?>">
                                         <input type="hidden" name="receptor_usuario" value="<?= $bookin[$post->id]->usuario ?>">
-                                        <a onclick="$('#btn-open-chat').submit()" class="cursor-pointer text-light fw-bolder"><span class="uil uil-chat me-1 align-middle"></span>Chat</a>
+                                        <a style="font-size: 100%;" onclick="$('#btn-open-chat').submit()" class="titulo-hover cursor-pointer text-light fw-bolder d-flex"><span style="font-size: 100%;" class="uil uil-chat me-1 align-middle"></span>Chat </a>
+                                        <!-- <div class="d-inline-block float ">
+                                            
+                                            </div> -->
                                     </form>
+
 
                                 <?php endif ?>
 
-                                <a onclick="$('#<?= $post->id ?>').modal('show')" class="cursor-pointer text-light fw-bolder"><span class="uil uil-info-circle me-1 align-middle"></span>+info</a>
-                                <a class="fs-10 fs-md-9 d-flex flex-column flex-xl-row align-items-center text-light fw-bold cursor-pointer" onclick="EliminarPublicacion('<?= $post->id ?>')"><span class="uil uil-trash-alt me-1 align-middle"></span>Eliminar</a>
+                                <a style="font-size: 100%;" onclick="$('#<?= $post->id ?>').modal('show')" class="titulo-hover cursor-pointer text-light fw-bolder d-flex mx-auto"><span style="font-size: 100%;" class="uil uil-info-circle me-1"></span>+info</a>
+                                <a style="font-size: 100%;" class="titulo-hover cursor-pointer text-light fw-bolder d-flex mx-auto" onclick="EliminarPublicacion('<?= $post->id ?>')"><span style="font-size: 100%;" class="uil uil-trash-alt me-1 align-middle"></span>Eliminar</a>
 
                             </div>
                         </div>
@@ -134,8 +145,8 @@
                             </h6>
 
 
-                            <div class="modal modal-xl fade" style="margin-top:30vh" id="<?= $post->id ?>" tabindex="-1" aria-labelledby="<?= $post->id ?>Label" aria-hidden="true">
-                                <div class="modal-dialog">
+                            <div class="modal modal-xl fade" style="margin-top:24vh; height: 80vh" id="<?= $post->id ?>" tabindex="-1" aria-labelledby="<?= $post->id ?>Label" aria-hidden="true">
+                                <div class="modal-dialog modal-dialog-scrollable">
                                     <div class="modal-content">
                                         <div class="modal-body p-3">
 
@@ -179,7 +190,7 @@
 
                                         </div>
                                         <div class="modal-footer p-1">
-                                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
                                         </div>
                                     </div>
                                 </div>
@@ -413,7 +424,7 @@
                     <div>
 
                         <button type="button" id="btn-registrar-vehiculo" class="btn bg-secondary">Registrar</button>
-                        <button type="button" class="btn bg-secondary" data-bs-dismiss="modal">Close</button>
+                        <button type="button" class="btn bg-secondary" data-bs-dismiss="modal">Cerrar</button>
 
 
                     </div>
@@ -502,7 +513,7 @@
                     <div>
 
                         <button type="button" id="btn-editar-vehiculo" class="btn bg-secondary">Editar</button>
-                        <button type="button" class="btn bg-secondary" data-bs-dismiss="modal">Close</button>
+                        <button type="button" class="btn bg-secondary" data-bs-dismiss="modal">Cerrar</button>
 
 
                     </div>
